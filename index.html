@@ -285,7 +285,33 @@ body.modo-app #app{display:flex;flex-direction:column;position:fixed;inset:0;hei
 #app .sheet .tx.m{color:var(--muted);font-size:13px}
 #app .sheet .acoes{display:flex;gap:8px}
 #app .sheet .acoes a,#app .sheet .acoes button{flex:1;text-align:center;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--soft);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+#app .sheet .acoes button.pri{background:#123b36;border-color:#123b36;color:#fff}
 #app .sheet .acoes a.pri{background:#123b36;border-color:#123b36;color:#fff}
+#app .sheet.cal{gap:10px;padding-top:10px}
+#app .cal .mes{display:flex;align-items:center;gap:8px}
+#app .cal .mes b{flex:1;font-family:var(--fd);font-size:18px;font-weight:700;color:#123b36;text-transform:capitalize}
+#app .cal .mes button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:18px;padding:0;display:grid;place-items:center}
+#app .cal .mes button:active{background:var(--soft)}
+#app .cal .sem,#app .cal .grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#app .cal .sem span{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;padding:2px 0}
+#app .cal .sem span:first-child,#app .cal .sem span:last-child{opacity:.55}
+#app .cal .grade{touch-action:pan-y}
+#app .cal .d{position:relative;height:44px;border-radius:13px;border:0;background:var(--soft);font-family:var(--fm);font-size:14.5px;font-weight:600;padding:0;display:grid;place-items:center}
+#app .cal .d:active{transform:scale(.94)}
+#app .cal .d.vz{visibility:hidden}
+#app .cal .d.nu{background:none;color:var(--muted);opacity:.45;font-weight:400;cursor:default}
+#app .cal .d.fer{text-decoration:line-through;text-decoration-thickness:1px}
+#app .cal .d.hj{box-shadow:inset 0 0 0 2px #1f6f78}
+#app .cal .d.sel{background:#123b36;color:#fff;box-shadow:0 8px 16px -10px rgba(18,59,54,.9)}
+#app .cal .d .mk{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);display:flex;gap:3px}
+#app .cal .d .mk i{width:5px;height:5px;border-radius:50%}
+#app .cal .mk .r{background:#8c1c2e}#app .cal .mk .o{background:#c2410c}#app .cal .mk .a{background:#d69e2e}
+#app .cal .d.sel .mk i{box-shadow:0 0 0 1.5px #fff}
+#app .cal .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--muted);justify-content:center}
+#app .cal .leg span{display:flex;align-items:center;gap:5px}
+#app .cal .leg i{width:7px;height:7px;border-radius:50%;display:inline-block}
+#app .cal .leg .hjk{width:12px;height:12px;border-radius:4px;box-shadow:inset 0 0 0 2px #1f6f78}
+@media (prefers-color-scheme:dark){#app .cal .mes b{color:#7fc4b8}#app .cal .d.sel{background:#7fc4b8;color:#0f2f2b}}
 @keyframes veu{from{opacity:0}}
 @keyframes sobe{from{transform:translateY(40px);opacity:.4}}
 @media (prefers-color-scheme:dark){#app .bar{background:#0f2f2b}#app .aitem .num{color:#7fc4b8}#app .adia.sel,#app .paginas .pt i.on{background:#7fc4b8}#app .adia.sel small,#app .adia.sel b{color:#0f2f2b}#app .astat.zero{background:color-mix(in srgb,var(--c) 22%,#1d1a20);color:#efecf1}}
@@ -766,6 +792,52 @@ function detalhe(i, loc){
   const b = el("button", null, "Fechar"); b.type = "button"; b.addEventListener("click", fecha); ac.appendChild(b);
   sh.appendChild(ac); veu.appendChild(sh); app.appendChild(veu);
 }
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const ICAL = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><rect x="7.2" y="13" width="3" height="3" rx=".8" fill="#fff" stroke="none"/></svg>';
+// calendário próprio (bottom sheet) na paleta do app: só dias úteis clicáveis, com as marcas de pendência de cada dia
+function calendario(){
+  const app = $("app"); const veu = el("div", "veu"); const sh = el("div", "sheet cal");
+  const fecha = () => veu.remove();
+  veu.addEventListener("click", e => { if (e.target === veu) fecha(); });
+  const marcas = {}; for (const x of appDias) marcas[x.d] = x;
+  let [ano, mes] = sel.split("-").map(Number); mes--;
+  const cab = el("div", "mes"), tit = el("b");
+  const ant = el("button", null, "‹"), prox = el("button", null, "›"); ant.type = prox.type = "button"; ant.setAttribute("aria-label", "Mês anterior"); prox.setAttribute("aria-label", "Próximo mês");
+  cab.append(tit, ant, prox);
+  const sem = el("div", "sem"); for (const w of ["D","S","T","Q","Q","S","S"]) sem.appendChild(el("span", null, w));
+  const grade = el("div", "grade");
+  const pad = n => String(n).padStart(2, "0");
+  function desenha(dir){
+    tit.textContent = MESES[mes] + " " + ano; grade.textContent = "";
+    const ini = new Date(Date.UTC(ano, mes, 1)).getUTCDay(), nd = new Date(Date.UTC(ano, mes + 1, 0)).getUTCDate();
+    for (let k = 0; k < ini; k++) grade.appendChild(el("span", "d vz"));
+    for (let n = 1; n <= nd; n++) {
+      const d = ano + "-" + pad(mes + 1) + "-" + pad(n), util = ehUtil(d), w = new Date(d + "T12:00:00Z").getUTCDay();
+      const b = el("button", "d" + (util ? "" : " nu" + (w !== 0 && w !== 6 ? " fer" : "")) + (d === hoje ? " hj" : "") + (d === sel ? " sel" : ""), String(n)); b.type = "button";
+      if (!util) { b.disabled = true; b.title = w === 0 || w === 6 ? "Fim de semana" : "Feriado ou recesso"; }
+      const m = marcas[d];
+      if (m && (m.div || m.pend || m.esp)) { const mk = el("span", "mk"); if (m.div) mk.appendChild(el("i", "r")); if (m.pend) mk.appendChild(el("i", "o")); if (m.esp) mk.appendChild(el("i", "a")); b.appendChild(mk); }
+      if (util) b.addEventListener("click", () => { fecha(); if (d !== sel) { sel = d; $("data").value = d; load(); } });
+      grade.appendChild(b);
+    }
+    if (dir && grade.animate) grade.animate([{ transform: "translateX(" + (dir * 30) + "px)", opacity: .3 }, { transform: "none", opacity: 1 }], { duration: 170, easing: "ease-out" });
+  }
+  const muda = d => { mes += d; if (mes < 0) { mes = 11; ano--; } if (mes > 11) { mes = 0; ano++; } desenha(d); };
+  ant.addEventListener("click", () => muda(-1)); prox.addEventListener("click", () => muda(1));
+  let x0 = null, y0 = 0;
+  grade.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  grade.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) muda(dx < 0 ? 1 : -1); }, { passive: true });
+  const leg = el("div", "leg");
+  const li = (cls, t) => { const s = el("span"); const i = el("i", cls); s.append(i, t); leg.appendChild(s); };
+  li("hjk", "hoje"); li("r", "divergente"); li("o", "pendente"); li("a", "aguardando");
+  leg.querySelector(".r").style.background = "#8c1c2e"; leg.querySelector(".o").style.background = "#c2410c"; leg.querySelector(".a").style.background = "#d69e2e";
+  const ac = el("div", "acoes");
+  const bh = el("button", "pri", "Hoje"); bh.type = "button"; bh.addEventListener("click", () => { fecha(); const d = proxUtil(hoje); if (d !== sel) { sel = d; $("data").value = d; load(); } });
+  const bf = el("button", null, "Fechar"); bf.type = "button"; bf.addEventListener("click", fecha);
+  ac.append(bh, bf);
+  sh.append(el("span", "grab"), cab, sem, grade, leg, ac); veu.appendChild(sh); app.appendChild(veu);
+  desenha(0);
+}
 function appRender(){
   const on = appAtivo(); document.body.classList.toggle("modo-app", on); if (!on) return;
   let app = $("app"); if (!app) { app = el("div"); app.id = "app"; document.body.prepend(app); }
@@ -778,8 +850,7 @@ function appRender(){
   // ----- tela inicial: dias, contadores e seções -----
   if (tela.t === "home") {
     const lg = el("span", "ic logo"); lg.innerHTML = ICONE;
-    const cal = el("label", "ic", "📅"); cal.title = "Escolher a data"; const inp = el("input"); inp.type = "date"; inp.value = sel; inp.setAttribute("aria-label", "Data");
-    inp.addEventListener("change", () => { if (inp.value) { sel = proxUtil(inp.value); $("data").value = sel; load(); } }); cal.appendChild(inp);
+    const cal = appBtn("", calendario, "Escolher a data"); cal.innerHTML = ICAL;
     const rod = appBtn("↻", () => { $("rodar").click(); rod.disabled = true; rod.style.opacity = .5; }, "Conferir agora"); if ($("rodar").disabled) { rod.disabled = true; rod.style.opacity = .5; }
     bar.append(lg, tt("MATE", "Matérias em Tramitação · " + dt), cal, rod);
     const ds = el("div", "adias");
