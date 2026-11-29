@@ -243,10 +243,18 @@ if (/^\d{4}-\d{2}-\d{2}$/.test(sel)) sel = proxUtil(sel); else sel = proxUtil(ho
 const fmtD = s => { const [y,m,d] = s.split("-"); return d + "/" + m; };
 const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
 const wd = s => WD[new Date(s + "T12:00:00Z").getUTCDay()];
-const BASE = /workers\.dev$/.test(location.hostname) ? "" : "https://mate.diogocascimiro.workers.dev";
+// robô da Cloudflare: endereço próprio primeiro (api.almg.digital); o workers.dev fica de reserva, porque algumas redes bloqueiam *.workers.dev
+const BASES = /workers\.dev$/.test(location.hostname) ? [""] : ["https://api.almg.digital", "https://mate.diogocascimiro.workers.dev"];
+let baseOk = null;
+async function buscar(u){
+  const ordem = baseOk === null ? BASES : [baseOk, ...BASES.filter(b => b !== baseOk)];
+  let erro = null;
+  for (const b of ordem) { try { const r = await fetch(b + u, { cache:"no-store" }); if (!r.ok && r.status >= 500) throw new Error("HTTP " + r.status); const j = await r.json(); baseOk = b; return j; } catch (e) { erro = e; } }
+  throw erro;
+}
 // "não cadastrada" (proposição ainda inexistente no portal após o prazo) é exibida como "pendente": para quem confere, é o mesmo caso
 async function get(u){
-  const j = await (await fetch(BASE + u, { cache:"no-store" })).json();
+  const j = await buscar(u);
   if (j && j.itens) for (const i of j.itens) if (i.status === "nao_cadastrada") i.status = "pendente";
   if (j && j.dias) { const m = new Map(); for (const r of j.dias) { const st = r.status === "nao_cadastrada" ? "pendente" : r.status, k = r.data + "|" + st; if (m.has(k)) m.get(k).n += r.n; else m.set(k, { ...r, status: st }); } j.dias = [...m.values()]; }
   return j;
