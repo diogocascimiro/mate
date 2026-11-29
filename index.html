@@ -262,6 +262,7 @@ body.modo-app #app{display:flex;flex-direction:column;position:fixed;inset:0;hei
 #app .arow .chev{flex:none;width:12px;color:var(--muted);font-size:20px;line-height:1}
 #app .aitem{flex:none;border-radius:14px;background:var(--paper);padding:9px 12px;display:flex;flex-direction:column;gap:5px;overflow:hidden;box-shadow:0 8px 18px -16px rgba(18,59,54,.7);border-left:4px solid var(--line);transition:transform .1s}
 #app .aitem .loc{margin-top:2px}
+#app .aitem .obs{font-size:11.5px;color:#c2410c;font-weight:600}
 #app .aitem.st-ok{border-left-color:var(--faixa-ok)}
 #app .aitem.st-divergente,#app .aitem.st-pendente,#app .aitem.st-revisar,#app .aitem.st-nao_cadastrada{border-left-color:var(--faixa-prob)}
 #app .aitem.st-aguardando{border-left-color:var(--faixa-esp)}
@@ -318,6 +319,7 @@ body.modo-app #app{display:flex;flex-direction:column;position:fixed;inset:0;hei
 @keyframes veu{from{opacity:0}}
 @keyframes sobe{from{transform:translateY(40px);opacity:.4}}
 @media (prefers-color-scheme:dark){#app .bar{background:#0f2f2b}#app .aitem .num{color:#7fc4b8}#app .adia.sel,#app .paginas .pt i.on{background:#7fc4b8}#app .adia.sel small,#app .adia.sel b{color:#0f2f2b}#app .astat.zero{background:color-mix(in srgb,var(--c) 22%,#1d1a20);color:#efecf1}}
+td.m.obs{color:#c2410c;font-style:italic}
 </style>
 </head>
 <body>
@@ -336,7 +338,7 @@ body.modo-app #app{display:flex;flex-direction:column;position:fixed;inset:0;hei
 <span><span class="pill s-ok">ok</span> publicado no portal e confere</span>
 <span><span class="pill s-divergente">divergente</span> há lançamento na data, mas o texto ou o relator não bate</span>
 <span><span class="pill s-pendente">pendente</span> prazo vencido sem lançamento no portal (ou proposição ainda não cadastrada)</span>
-<span><span class="pill s-aguardando">aguardando</span> diários: dentro do prazo de 2 dias úteis; RQC até a publicação</span>
+<span><span class="pill s-aguardando">aguardando</span> dentro do prazo: diários e RQC até 2 dias úteis (RQC fora do portal depois disso = pendente, em geral assunto não revisado)</span>
 </div>
 <footer><span id="rodadaInfo"></span><span>Fontes públicas: dados abertos, portal e diários publicados da ALMG. Não substitui a conferência interna pelo Silegis.</span></footer>
 </div>
@@ -539,7 +541,7 @@ function renderTab(){
       const x = el("tr");
       x.appendChild(propCell(i.prop));
       x.appendChild(el("td", null, /^plen/i.test(i.acao) ? i.detalhe : i.acao + (i.detalhe ? " · " + i.detalhe : "")));
-      x.appendChild(el("td", "m", i.mate || "—"));
+      x.appendChild(el("td", "m" + (!i.mate && obsPortal(i) ? " obs" : ""), i.mate || obsPortal(i) || "—"));
       const s = el("td"); s.appendChild(el("span", "pill s-" + i.status, LBL[i.status] || i.status)); x.appendChild(s);
       it.appendChild(x);
     }
@@ -617,10 +619,17 @@ function renderTab(){
 
 // reconferência no navegador dos "Parecer aprovado" marcados como divergentes, pelo texto do portal já trazido pela API
 // (aprovação conclusiva "Aprovada a proposição em turno único"; relator com "Dr."/"Dra." no nome)
+// dia de implantar o RQC: 2 dias úteis depois da reunião; vence quando hoje já passou desse dia
+const somaUteis = (d, n) => { let s = d; while (n > 0) { s = new Date(new Date(s + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10); if (ehUtil(s)) n--; } return s; };
+const rqcVencido = i => hoje > somaUteis(i.data, 2);
+const ausentes = new Set();   // proposição que ainda não aparece na base pública do portal
+const obsPortal = i => i.mate ? "" : ausentes.has(i.prop) ? (/^RQC /.test(i.prop) ? "Ainda não aparece no portal — provável assunto não revisado" : "Ainda não aparece no portal") : "";
 const normC = s => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 function reconferir(i){
   if (!i._de) i._de = i.status;
-  if (i.status === "pendente" && !i.mate && /^RQC /.test(i.prop)) { i.status = "aguardando"; return false; }   // RQC: lançamento só aparece no portal após a publicação da ata
+  // RQC sem lançamento: aguardando até o dia de implantar (2 dias úteis após a reunião); passado esse dia, pendente
+  // (fora da base pública do portal = em geral assunto ainda não revisado)
+  if ((i.status === "pendente" || i.status === "aguardando") && !i.mate && /^RQC /.test(i.prop) && !ehDesig(i)) { i.status = rqcVencido(i) ? "pendente" : "aguardando"; return false; }
   if (i.status === "aguardando" && !i.mate && i.reuniao_id && !/^RQC /.test(i.prop) && !ehDesig(i)) { i.status = "pendente"; return false; }   // reunião com resultado publicado: o lançamento já é devido (sem carência de 2 dias úteis)
   if (i.status === "revisar" && i.mate && normC(i.acao).length > 8 && normC(i.mate).includes(normC(i.acao))) { i.status = "ok"; return true; }   // ação sem regra própria, com o mesmo texto no portal ("Concedida vista do parecer")
   if (i.status === "revisar" && i.mate && /^rejeitad/.test(normC(i.acao))) { const ok = /rejeitad/.test(normC(i.mate)); if (ok) i.status = "ok"; return ok; }   // "Rejeitado": parecer rejeitado na reunião
@@ -656,6 +665,7 @@ async function especiais(itens){
       let mate = achados.get(ck + "|" + com);
       if (!mate) {
         const j = await (await fetch(`https://dadosabertos.almg.gov.br/api/v2/proposicoes/${tp}/${n}/${a}?formato=json`)).json();
+        if (j && j.resultado && !(j.resultado.listaItem || []).length) ausentes.add(i.prop); else ausentes.delete(i.prop);
         const h = (((j.resultado.listaItem || [])[0] || {}).listaHistoricoTramitacoes || []).filter(x => (x.data === i.data && (!x.local || normC(x.local).includes(com) || (/^comissao especial/.test(com) && normC(x.local) === "comissao especial"))) || (/redacao final/.test(normC(i.acao)) && x.data <= i.data && /redacao final/.test(normC(x.historico))));   // redação final já aprovada antes (ex.: na Comissão de Redação) e repetida no resultado da reunião
         if (!h.length) { semLanc.set(ck, Date.now()); return; }
         mate = h.map(x => String(x.historico || "").replace(/\s+/g, " ").trim()).join(" ‖ "); achados.set(ck + "|" + com, mate);
@@ -764,6 +774,7 @@ function itemCard(i, loc){
   l1.append(sg, el("span", "num", na || ""), el("span", "pill s-" + i.status, LBL[i.status] || i.status));
   const ac = /^plen/i.test(i.acao) ? i.detalhe : i.acao + (i.detalhe ? " · " + i.detalhe : "");
   c.append(l1, el("div", "ac", ac || "—"));
+  if (!i.mate && obsPortal(i)) c.appendChild(el("div", "obs", obsPortal(i)));
   if (loc) c.appendChild(el("div", "loc", loc));
   c.addEventListener("click", () => detalhe(i, loc));
   return c;
@@ -776,7 +787,7 @@ function detalhe(i, loc){
   sh.append(el("span", "grab"), cab);
   if (loc) { sh.append(el("div", "rot2", "Onde"), el("div", "tx m", loc)); }
   sh.append(el("div", "rot2", "Resultado / publicação"), el("div", "tx", (/^plen/i.test(i.acao) ? i.detalhe : i.acao + (i.detalhe ? " · " + i.detalhe : "")) || "—"));
-  sh.append(el("div", "rot2", "Lançamento no portal"), el("div", "tx m", i.mate || "— sem lançamento encontrado"));
+  sh.append(el("div", "rot2", "Lançamento no portal"), el("div", "tx m", i.mate || obsPortal(i) || "— sem lançamento encontrado"));
   const ac = el("div", "acoes");
   if (pc.href) { const a = el("a", "pri", "Abrir no portal"); a.href = pc.href; a.target = "_blank"; a.rel = "noopener"; ac.appendChild(a); }
   const b = el("button", null, "Fechar"); b.type = "button"; b.addEventListener("click", fecha); ac.appendChild(b);
