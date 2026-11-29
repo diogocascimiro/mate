@@ -202,6 +202,93 @@ table.grade tr:hover a.rlink{opacity:1}
 table.grade a.rlink:hover{color:var(--accent)}
 table.grade tr.edc td{padding:4px 12px;font-size:12px;color:var(--muted);border-top:0}
 table.grade tr.edc a{color:inherit}
+
+/* ---------- modo app (celular): telas cheias, sem rolagem, navegação por toques ---------- */
+#app{display:none}
+body.modo-app{overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body.modo-app>.band,body.modo-app>.wrap{display:none}
+body.modo-app #app{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#app button{font:inherit;color:inherit;cursor:pointer}
+#app .bar{flex:none;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#123b36;color:#fff;box-shadow:0 8px 18px -14px rgba(0,0,0,.6);z-index:2}
+#app .bar .ic{flex:none;position:relative;width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;text-decoration:none}
+#app .bar .ic:active{background:rgba(255,255,255,.25)}
+#app .bar .ic.logo{background:none}
+#app .bar .ic input{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0;padding:0}
+#app .bar .tt{flex:1;min-width:0;display:grid;line-height:1.18}
+#app .bar .tt b{font-family:var(--fd);font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .bar .tt small{font-size:12px;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .bar.sec{background:var(--sc,#123b36)}
+#app .corpo{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 12px max(10px,env(safe-area-inset-bottom));overflow:hidden;position:relative}
+#app .adias{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:2px 12px 4px}
+#app .adias::-webkit-scrollbar{display:none}
+#app .adia{flex:none;min-width:58px;padding:6px 6px 5px;border-radius:13px;border:1px solid var(--line);background:var(--paper);display:grid;justify-items:center;gap:2px}
+#app .adia small{font-size:10.5px;color:var(--muted)}
+#app .adia b{font-family:var(--fm);font-size:13px}
+#app .adia.sel{background:#123b36;border-color:#123b36}
+#app .adia.sel small,#app .adia.sel b{color:#fff}
+#app .adia.tem-prob:not(.sel){border-color:#e9b8b3}
+#app .adia .dots{min-height:15px}
+#app .astats{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#app .astat{border:0;border-radius:15px;padding:9px 11px 8px;text-align:left;color:#fff;background:var(--c);display:grid;position:relative;overflow:hidden}
+#app .astat::after{content:"";position:absolute;right:-16px;bottom:-24px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.11)}
+#app .astat .k{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.88}
+#app .astat .v{font-family:var(--fm);font-size:23px;font-weight:600;line-height:1.15}
+#app .astat.zero{background:var(--t);color:var(--c)}
+#app .astat.zero .v{opacity:.5}
+#app .astat:active,#app .asec:active,#app .arow.clic:active,#app .aitem:active{transform:scale(.98)}
+#app .rot{flex:none;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:2px 2px -4px}
+#app .asecs{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px}
+#app .asec{border:0;border-radius:16px;background:var(--paper);box-shadow:0 10px 22px -18px rgba(18,59,54,.7);padding:11px 12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;border-top:4px solid var(--sc);min-height:0;overflow:hidden;transition:transform .1s}
+#app .asec b{font-family:var(--fd);font-size:13.5px;font-weight:700;line-height:1.15;color:var(--sc);letter-spacing:.02em}
+#app .asec .sub{font-size:12px;color:var(--muted);line-height:1.3}
+#app .asec.um{grid-column:1/-1}
+#app .apills{display:flex;gap:4px;flex-wrap:wrap}
+#app .apills .pill{font-size:11.5px;padding:1px 8px;min-width:2.2em;text-align:center}
+#app .pill.s-ok{background:var(--ok-s)}
+#app .rodape{flex:none;font-size:10.5px;color:var(--muted);text-align:center;line-height:1.3}
+#app .pag{flex:1;min-height:0;overflow:hidden;position:relative;touch-action:pan-y}
+#app .folha{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px}
+#app .arow{flex:none;height:64px;border-radius:14px;background:var(--paper);display:flex;align-items:center;gap:10px;padding:0 10px 0 8px;border-left:4px solid var(--line);box-shadow:0 8px 18px -16px rgba(18,59,54,.7);overflow:hidden;transition:transform .1s}
+#app .arow.prob{border-left-color:var(--faixa-prob);background:var(--prob-bg)}
+#app .arow.esp{border-left-color:var(--faixa-esp);background:var(--esp-bg)}
+#app .arow.okk{border-left-color:var(--faixa-ok)}
+#app .arow.off{opacity:.55}
+#app .arow .h{flex:none;width:50px;font-family:var(--fm);font-size:11.5px;color:var(--muted);text-align:center;line-height:1.15}
+#app .arow .n{flex:1;min-width:0;font-size:12.5px;font-weight:600;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#app .arow .d{flex:none;display:grid;justify-items:end;gap:4px}
+#app .arow .chev{flex:none;width:12px;color:var(--muted);font-size:20px;line-height:1}
+#app .aitem{flex:none;height:86px;border-radius:14px;background:var(--paper);padding:9px 12px;display:flex;flex-direction:column;gap:5px;overflow:hidden;box-shadow:0 8px 18px -16px rgba(18,59,54,.7);border-left:4px solid var(--line);transition:transform .1s}
+#app .aitem.alto{height:102px}
+#app .aitem.st-ok{border-left-color:var(--faixa-ok)}
+#app .aitem.st-divergente,#app .aitem.st-pendente,#app .aitem.st-revisar,#app .aitem.st-nao_cadastrada{border-left-color:var(--faixa-prob)}
+#app .aitem.st-aguardando{border-left-color:var(--faixa-esp)}
+#app .aitem .l1{display:flex;align-items:center;gap:8px;min-width:0}
+#app .aitem .sg{flex:none;min-width:34px;height:22px;padding:0 5px;display:grid;place-items:center;border-radius:4px;color:#fff;font-size:11px;font-weight:600}
+#app .aitem .num{font-weight:600;font-size:14px;color:#2f7d6d;white-space:nowrap}
+#app .aitem .l1 .pill{margin-left:auto;flex:none}
+#app .aitem .ac{font-size:12.5px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#app .aitem .loc{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:auto}
+#app .paginas{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;height:38px}
+#app .paginas button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:18px;padding:0;display:grid;place-items:center}
+#app .paginas button:disabled{opacity:.35;cursor:default}
+#app .paginas .pt{display:flex;align-items:center;gap:5px;font-family:var(--fm);font-size:12.5px;color:var(--muted)}
+#app .paginas .pt i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .15s}
+#app .paginas .pt i.on{background:#123b36;width:18px}
+#app .vazio{margin:auto;text-align:center;color:var(--muted);font-size:14px;padding:24px;line-height:1.4}
+#app .veu{position:absolute;inset:0;background:rgba(10,20,18,.42);z-index:5;display:flex;align-items:flex-end;animation:veu .15s ease}
+#app .sheet{width:100%;max-height:82%;background:var(--paper);border-radius:22px 22px 0 0;padding:10px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;overflow:auto;animation:sobe .2s ease;-webkit-user-select:text;user-select:text}
+#app .sheet .grab{align-self:center;width:40px;height:5px;border-radius:3px;background:var(--line)}
+#app .sheet .cab{display:flex;align-items:center;gap:10px}
+#app .sheet .cab .pill{margin-left:auto}
+#app .sheet .rot2{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:-8px}
+#app .sheet .tx{font-size:14px;line-height:1.45}
+#app .sheet .tx.m{color:var(--muted);font-size:13px}
+#app .sheet .acoes{display:flex;gap:8px}
+#app .sheet .acoes a,#app .sheet .acoes button{flex:1;text-align:center;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--soft);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+#app .sheet .acoes a.pri{background:#123b36;border-color:#123b36;color:#fff}
+@keyframes veu{from{opacity:0}}
+@keyframes sobe{from{transform:translateY(40px);opacity:.4}}
+@media (prefers-color-scheme:dark){#app .bar{background:#0f2f2b}#app .aitem .num{color:#7fc4b8}#app .adia.sel,#app .paginas .pt i.on{background:#7fc4b8}#app .adia.sel small,#app .adia.sel b{color:#0f2f2b}#app .astat.zero{background:color-mix(in srgb,var(--c) 22%,#1d1a20);color:#efecf1}}
 </style>
 </head>
 <body>
@@ -342,7 +429,7 @@ async function reconfPZ(e, j){
 }
 
 function renderDays(){
-  const box = $("days"); box.textContent = "";
+  const box = $("days"); box.textContent = ""; appDias = [];
   const by = {};
   for (const r of (resumo && resumo.dias) || []) { const d = diaTrab(r.data), o = (by[d] = by[d] || {}); o[r.status] = (o[r.status] || 0) + r.n; }
   for (const e of (indice && indice.edicoes) || []) { const d = diaTrab(e.data), o = (by[d] = by[d] || {}); for (const [k, n] of Object.entries(e.contagem || {})) o[k] = (o[k] || 0) + n; }
@@ -353,6 +440,7 @@ function renderDays(){
     const dots = el("span", "dots"); const s = by[d] || {};
     // divergentes (vinho) e pendentes (laranja) em bolinhas separadas, como nos cartões de cima
     const div = (s.divergente || 0) + (s.revisar || 0), pend = (s.pendente || 0) + (s.nao_cadastrada || 0), prob = div + pend, esp = (s.aguardando || 0);
+    appDias.push({ d, div, pend, esp });
     if (div) { const x = el("i", "dd", String(div)); x.title = div + (div === 1 ? " divergente" : " divergentes"); dots.appendChild(x); }
     if (pend) { const x = el("i", "dp", String(pend)); x.title = pend + (pend === 1 ? " pendente" : " pendentes"); dots.appendChild(x); }
     if (esp) { const x = el("i", "de", String(esp)); x.title = esp + " aguardando"; dots.appendChild(x); }
@@ -374,11 +462,13 @@ const URLS = {
   reuCom: r => { const [y, m, d] = r.data.split("-"); return "https://www.almg.gov.br/atividade-parlamentar/comissoes/reuniao/?idTipo=" + (r.tipo_id || 1) + "&idCom=" + r.comissao_id + "&dia=" + (+d) + "&mes=" + (+m) + "&ano=" + y + "&hr=" + r.hora + "&tpCom=2&aba=js_tabResultado"; },
 };
 
-function render(){
+function render(){ renderTab(); appCarregou = true; appRender(); }
+function renderTab(){
   const itsD = diarios.flatMap(d => d.itens);
   const ocorreu = new Set((dia ? dia.reunioes : []).filter(r => r.ocorrida === "S").map(r => r.id));   // só reuniões com resultado publicado
   const its = (dia ? dia.itens : []).filter(i => !ehDesig(i) && ocorreu.has(i.reuniao_id)).concat(itsD);
   const cnt = { todos: its.length }; its.forEach(i => { const k = i.status === "nao_cadastrada" ? "pendente" : i.status === "revisar" ? "divergente" : i.status; cnt[k] = (cnt[k] || 0) + 1; if (i.status === "ok" || i.status === "divergente") cnt.lancados = (cnt.lancados || 0) + 1; });
+  appCnt = cnt; appModelo = [];
   const sm = $("summary"); sm.textContent = "";
   for (const [k, l] of ST) {
     const b = el("button", "stat" + (filtro === k ? " on" : "")); b.type = "button";
@@ -400,8 +490,9 @@ function render(){
   // três colunas fixas (problemas · em espera · conferidos), para os números ficarem alinhados entre as linhas
   const SLOT = k => (k === "divergente" || k === "pendente" || k === "nao_cadastrada") ? 0 : k === "ok" ? 2 : 1;
   function pills(todas){ const sc = el("td", "s"); const cnt = {}; todas.forEach(i => { const k = i.status === "revisar" ? "divergente" : i.status; cnt[k] = (cnt[k] || 0) + 1; }); if (!todas.length) return sc; const g = el("span", "slots"); const sl = [0, 1, 2].map(() => g.appendChild(el("span", "slot"))); for (const k of ORD) if (cnt[k]) { const p = el("span", "pill s-" + k, String(cnt[k])); p.title = cnt[k] + " " + (k === "ok" ? "conferidos" : (LBL[k] || k)); sl[SLOT(k)].appendChild(p); } sc.appendChild(g); return sc; }
-  function secao(titulo, qtd, cls, lanc, href, todas){ secAtual = titulo; const f = fechadas.has(titulo); const cap = el("tr", "cap " + (cls || "") + (f ? " fechada" : "")); const ct = el("td"); ct.colSpan = 2; const bul = el("i", "bul"); bul.title = f ? "Mostrar a seção" : "Esconder a seção"; const tb = el("b", null, titulo); if (href) { const a = el("a", "tlink"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.title = "Abrir a fonte"; a.appendChild(tb); ct.append(bul, a); } else ct.append(bul, tb); ct.append(el("span", "cnt", qtd)); cap.appendChild(ct); const cq = el("td", "q"); if (lanc != null) cq.appendChild(el("span", "lanc", lanc)); cap.append(cq, pills(todas || [])); bul.addEventListener("click", () => { if (fechadas.has(titulo)) fechadas.delete(titulo); else fechadas.add(titulo); try { localStorage.setItem("mate_fechadas", JSON.stringify([...fechadas])); } catch (e) {} render(); }); t.appendChild(cap); }
+  function secao(titulo, qtd, cls, lanc, href, todas){ appModelo.push({ titulo, qtd, cls, lanc, href, todas: todas || [], linhas: [] }); secAtual = titulo; const f = fechadas.has(titulo); const cap = el("tr", "cap " + (cls || "") + (f ? " fechada" : "")); const ct = el("td"); ct.colSpan = 2; const bul = el("i", "bul"); bul.title = f ? "Mostrar a seção" : "Esconder a seção"; const tb = el("b", null, titulo); if (href) { const a = el("a", "tlink"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.title = "Abrir a fonte"; a.appendChild(tb); ct.append(bul, a); } else ct.append(bul, tb); ct.append(el("span", "cnt", qtd)); cap.appendChild(ct); const cq = el("td", "q"); if (lanc != null) cq.appendChild(el("span", "lanc", lanc)); cap.append(cq, pills(todas || [])); bul.addEventListener("click", () => { if (fechadas.has(titulo)) fechadas.delete(titulo); else fechadas.add(titulo); try { localStorage.setItem("mate_fechadas", JSON.stringify([...fechadas])); } catch (e) {} render(); }); t.appendChild(cap); }
   function linha(id, hora, nome, qtdTxt, todas, off, href){
+    if (appModelo.length) appModelo[appModelo.length - 1].linhas.push({ id, hora, nome, qtdTxt, todas, off, href });
     const ri = todas.filter(passa);
     if (filtro !== "todos" && !ri.length) return;
     mostradas++;
@@ -579,7 +670,7 @@ const cacheDia = new Map();
 // a cópia guardada do dia só vale se as contagens por situação ainda batem com o resumo (senão a rodada já mudou algo)
 function bate(d, s){ const x = JSON.parse(s), oc = new Set((x.reunioes || []).filter(r => r.ocorrida === "S").map(r => r.id)), n = {}; for (const i of (x.itens || [])) if (oc.has(i.reuniao_id) && i.acao !== "Designação de relatoria") n[i.status] = (n[i.status] || 0) + 1; return resumo.dias.filter(r => r.data === d).every(r => (n[r.status] || 0) === r.n); }
 async function load(){
-  history.replaceState(null, "", "?data=" + sel);
+  history.replaceState(history.state, "", "?data=" + sel + (appQ ? "&app=" + appQ : ""));
   try { [dia, resumo] = await Promise.all([get("/api/dia?data=" + sel), get("/api/resumo")]); } catch (e) { dia = null; }
   // Plenário: a API marca "com quórum" antes da hora da reunião; até a hora marcada, ainda não houve
   adiar(dia); tirarDesig(dia);
@@ -603,6 +694,164 @@ $("rodar").addEventListener("click", async () => {
   try { const j = await get("/api/rodar"); b.textContent = j.ok ? "Iniciado; atualiza em 1 min" : j.msg; } catch { b.textContent = "Erro"; }
   setTimeout(() => { load(); b.disabled = false; b.textContent = "↻ Conferir agora"; }, 60000);
 });
+let appModelo = [], appCnt = {}, appDias = [];
+// ---------- modo app (celular): telas cheias, sem rolagem; avança de tela conforme o que se quer consultar ----------
+// ?app=1 força o modo app (útil no computador); ?app=0 força o painel normal no celular
+const appQ = new URLSearchParams(location.search).get("app");
+const appMq = matchMedia("(max-width: 700px)");
+const appAtivo = () => appQ === "1" || (appQ !== "0" && appMq.matches);
+let tela = { t: "home" }, pagina = 0, appCarregou = false;
+const SECOR = { "sec-de":"#7a5a12", "sec-dl":"#3b4f8c", "sec-plen":"#8c1c2e", "sec-com":"#123b36", "sec-rqc":"#1f6f78", "sec-pz":"#5b4b8a" };
+const STCOR = { todos:["#123b36","#e3ecea"], lancados:["#1f6f78","#e1f0f2"], ok:["#1e7a4c","#e2f3ea"], divergente:["#8c1c2e","#f6e3e6"], pendente:["#c2410c","#fbe9df"], aguardando:["#b7791f","#fbf1dc"] };
+const ICONE = '<svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="18.7" fill="#1f5f4a"/><path d="M29 8h6v5h5v5h-5v4h-6v-4h-5v-5h5z" fill="#fff"/><path d="M22 24h20l-3 14h-14z" fill="#fff"/><path d="M24 40h16l3 8H21z" fill="#fff"/><rect x="16" y="50" width="32" height="6" rx="2" fill="#fff"/></svg>';
+const stNorm = s => s === "revisar" ? "divergente" : s === "nao_cadastrada" ? "pendente" : s;
+const passaSt = (i, k) => k === "todos" || stNorm(i.status) === k || (k === "lancados" && (i.status === "ok" || i.status === "divergente"));
+const titSec = t => t.replace(/^REUNIÕES DE /, "").replace(/^REQUERIMENTOS DE COMISSÕES$/, "REQUERIMENTOS DE COMISSÕES");
+function appIr(nova){ tela = nova; pagina = 0; try { history.pushState({ app: nova }, "", location.search); } catch (e) {} appRender(); }
+addEventListener("popstate", e => { if (!appAtivo()) return; tela = (e.state && e.state.app) || { t: "home" }; pagina = 0; appRender(); });
+let appRz = 0; addEventListener("resize", () => { if (!appAtivo() && !document.body.classList.contains("modo-app")) return; clearTimeout(appRz); appRz = setTimeout(appRender, 150); });
+function miniPills(l){
+  const c = {}; l.forEach(i => { const k = stNorm(i.status); c[k] = (c[k] || 0) + 1; });
+  const box = el("span", "apills");
+  for (const k of ["divergente", "pendente", "aguardando", "ok"]) if (c[k]) { const p = el("span", "pill s-" + k, String(c[k])); p.title = c[k] + " " + (k === "ok" ? "conferidos" : LBL[k]); box.appendChild(p); }
+  return box;
+}
+function classeLinha(l){ const c = {}; l.forEach(i => { const k = stNorm(i.status); c[k] = 1; }); return c.divergente || c.pendente ? "prob" : c.aguardando ? "esp" : c.ok ? "okk" : ""; }
+function appBtn(txt, fn, title, cls){ const b = el("button", "ic" + (cls ? " " + cls : ""), txt); b.type = "button"; if (title) { b.title = title; b.setAttribute("aria-label", title); } if (fn) b.addEventListener("click", fn); return b; }
+function appLink(href){ const a = el("a", "ic", "↗"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.title = "Abrir a fonte"; a.setAttribute("aria-label", "Abrir a fonte"); return a; }
+// distribui as linhas em páginas do tamanho da tela; troca de página deslizando o dedo ou pelas setas
+function paginar(corpo, nodes, h, vazio){
+  const pag = el("div", "pag"), nav = el("div", "paginas"); corpo.append(pag, nav);
+  if (!nodes.length) { pag.appendChild(el("div", "vazio", vazio)); nav.remove(); return; }
+  const por = Math.max(1, Math.floor((pag.clientHeight + 8) / (h + 8)));
+  const tot = Math.ceil(nodes.length / por); if (pagina >= tot) pagina = tot - 1; if (pagina < 0) pagina = 0;
+  const folha = el("div", "folha"); pag.appendChild(folha);
+  const ant = appBtn("‹", () => ir(-1), "Página anterior"), prox = appBtn("›", () => ir(1), "Próxima página"); ant.className = prox.className = "";
+  const pt = el("span", "pt"); nav.append(ant, pt, prox);
+  if (tot === 1) nav.style.visibility = "hidden";
+  function mostra(dir){
+    folha.textContent = ""; nodes.slice(pagina * por, pagina * por + por).forEach(n => folha.appendChild(n));
+    pt.textContent = ""; if (tot <= 9) for (let k = 0; k < tot; k++) pt.appendChild(el("i", k === pagina ? "on" : null)); else pt.textContent = (pagina + 1) + " / " + tot;
+    ant.disabled = pagina === 0; prox.disabled = pagina === tot - 1;
+    if (dir && folha.animate) folha.animate([{ transform: "translateX(" + (dir * 36) + "px)", opacity: .25 }, { transform: "none", opacity: 1 }], { duration: 180, easing: "ease-out" });
+  }
+  function ir(d){ const n = pagina + d; if (n < 0 || n >= tot) return; pagina = n; mostra(d); }
+  let x0 = null, y0 = 0;
+  pag.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  pag.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) ir(dx < 0 ? 1 : -1); }, { passive: true });
+  mostra(0);
+}
+function itemCard(i, loc){
+  const [tp, na] = String(i.prop || "").split(" ");
+  const c = el("div", "aitem st-" + i.status + (loc ? " alto" : ""));
+  const l1 = el("div", "l1"); const sg = el("span", "sg", tp === "PROPLEI" ? "PLE" : tp); sg.style.background = TIPO_COR[tp] || "#5aa293";
+  l1.append(sg, el("span", "num", na || ""), el("span", "pill s-" + i.status, LBL[i.status] || i.status));
+  const ac = /^plen/i.test(i.acao) ? i.detalhe : i.acao + (i.detalhe ? " · " + i.detalhe : "");
+  c.append(l1, el("div", "ac", ac || "—"));
+  if (loc) c.appendChild(el("div", "loc", loc));
+  c.addEventListener("click", () => detalhe(i, loc));
+  return c;
+}
+function detalhe(i, loc){
+  const app = $("app"); const veu = el("div", "veu"); const sh = el("div", "sheet");
+  const fecha = () => veu.remove();
+  veu.addEventListener("click", e => { if (e.target === veu) fecha(); });
+  const cab = el("div", "cab"); const pc = propCell(i.prop).firstChild; cab.append(pc, el("span", "pill s-" + i.status, LBL[i.status] || i.status));
+  sh.append(el("span", "grab"), cab);
+  if (loc) { sh.append(el("div", "rot2", "Onde"), el("div", "tx m", loc)); }
+  sh.append(el("div", "rot2", "Resultado / publicação"), el("div", "tx", (/^plen/i.test(i.acao) ? i.detalhe : i.acao + (i.detalhe ? " · " + i.detalhe : "")) || "—"));
+  sh.append(el("div", "rot2", "Lançamento no portal"), el("div", "tx m", i.mate || "— sem lançamento encontrado"));
+  const ac = el("div", "acoes");
+  if (pc.href) { const a = el("a", "pri", "Abrir no portal"); a.href = pc.href; a.target = "_blank"; a.rel = "noopener"; ac.appendChild(a); }
+  const b = el("button", null, "Fechar"); b.type = "button"; b.addEventListener("click", fecha); ac.appendChild(b);
+  sh.appendChild(ac); veu.appendChild(sh); app.appendChild(veu);
+}
+function appRender(){
+  const on = appAtivo(); document.body.classList.toggle("modo-app", on); if (!on) return;
+  let app = $("app"); if (!app) { app = el("div"); app.id = "app"; document.body.prepend(app); }
+  app.textContent = "";
+  const bar = el("div", "bar"), corpo = el("div", "corpo"); app.append(bar, corpo);
+  const dt = wd(sel) + " " + fmtD(sel);
+  const tt = (b, s) => { const x = el("div", "tt"); x.append(el("b", null, b), el("small", null, s)); return x; };
+  const voltar = appBtn("←", () => history.length > 1 ? history.back() : appIr({ t: "home" }), "Voltar");
+  if (!appCarregou) { const lg = el("span", "ic logo"); lg.innerHTML = ICONE; bar.append(lg, tt("MATE", "Matérias em Tramitação")); corpo.appendChild(el("div", "vazio", "Carregando…")); return; }
+  // ----- tela inicial: dias, contadores e seções -----
+  if (tela.t === "home") {
+    const lg = el("span", "ic logo"); lg.innerHTML = ICONE;
+    const cal = el("label", "ic", "📅"); cal.title = "Escolher a data"; const inp = el("input"); inp.type = "date"; inp.value = sel; inp.setAttribute("aria-label", "Data");
+    inp.addEventListener("change", () => { if (inp.value) { sel = proxUtil(inp.value); $("data").value = sel; load(); } }); cal.appendChild(inp);
+    const rod = appBtn("↻", () => { $("rodar").click(); rod.disabled = true; rod.style.opacity = .5; }, "Conferir agora"); if ($("rodar").disabled) { rod.disabled = true; rod.style.opacity = .5; }
+    bar.append(lg, tt("MATE", "Matérias em Tramitação · " + dt), cal, rod);
+    const ds = el("div", "adias");
+    for (const x of appDias) {
+      const b = el("button", "adia" + (x.d === sel ? " sel" : "") + (x.div + x.pend ? " tem-prob" : "")); b.type = "button";
+      b.append(el("small", null, wd(x.d)), el("b", null, fmtD(x.d)));
+      const dots = el("span", "dots");
+      if (x.div) dots.appendChild(el("i", "dd", String(x.div))); if (x.pend) dots.appendChild(el("i", "dp", String(x.pend))); if (x.esp) dots.appendChild(el("i", "de", String(x.esp)));
+      b.appendChild(dots); b.addEventListener("click", () => { sel = x.d; $("data").value = x.d; load(); });
+      ds.appendChild(b);
+    }
+    const sts = el("div", "astats");
+    for (const [k, l] of ST) {
+      const n = appCnt[k] || 0; const b = el("button", "astat" + (n ? "" : " zero")); b.type = "button";
+      b.style.setProperty("--c", STCOR[k][0]); b.style.setProperty("--t", STCOR[k][1]);
+      b.append(el("span", "k", l), el("span", "v", String(n)));
+      b.addEventListener("click", () => appIr({ t: "st", k })); sts.appendChild(b);
+    }
+    corpo.append(ds, sts, el("div", "rot", "Seções do dia"));
+    const secs = el("div", "asecs");
+    if (!appModelo.length) secs.appendChild(el("div", "vazio", "Nenhuma reunião nem diário nesta data."));
+    appModelo.forEach((s, k) => {
+      const b = el("button", "asec" + (appModelo.length % 2 && k === appModelo.length - 1 ? " um" : "")); b.type = "button"; b.style.setProperty("--sc", SECOR[s.cls] || "#123b36");
+      const sub = el("span", "sub", s.qtd + (s.lanc ? " · " + s.lanc : ""));
+      const topo = el("span"); topo.style.display = "grid"; topo.style.gap = "3px"; topo.append(el("b", null, titSec(s.titulo)), sub);
+      b.append(topo, miniPills(s.todas)); b.addEventListener("click", () => s.linhas.length === 1 && s.linhas[0].todas.length ? appIr({ t: "lin", s: s.titulo, id: s.linhas[0].id }) : appIr({ t: "sec", s: s.titulo })); secs.appendChild(b);
+    });
+    corpo.appendChild(secs);
+    const ri = $("rodadaInfo").textContent; if (ri) corpo.appendChild(el("div", "rodape", ri.replace(/ \(reuniões, de 10 em 10 minutos\)/, "").replace(/ \(de 30 em 30 minutos nos dias úteis\)/, "")));
+    requestAnimationFrame(() => { const s = ds.querySelector(".sel"); if (s) s.scrollIntoView({ inline: "center", block: "nearest" }); });
+    return;
+  }
+  // ----- uma seção: as linhas (reuniões, tópicos do diário) -----
+  if (tela.t === "sec") {
+    const s = appModelo.find(x => x.titulo === tela.s); if (!s) { tela = { t: "home" }; return appRender(); }
+    bar.classList.add("sec"); bar.style.setProperty("--sc", SECOR[s.cls] || "#123b36");
+    bar.append(voltar, tt(titSec(s.titulo), dt + " · " + s.qtd + (s.lanc ? " · " + s.lanc : "")));
+    if (s.href) bar.appendChild(appLink(s.href));
+    const nodes = s.linhas.map(r => {
+      const c = el("div", "arow " + classeLinha(r.todas) + (r.off ? " off" : "") + (r.todas.length ? " clic" : ""));
+      const d = el("span", "d"); d.append(el("span", "qp " + ((r.qtdTxt === "não houve" || r.qtdTxt === "cancelada") ? "qn" : r.qtdTxt === "?" ? "qi" : r.qtdTxt === "-" || r.qtdTxt === "0" ? "q0" : /^\d+$/.test(r.qtdTxt) ? "qv" : "qa"), r.qtdTxt)); if (r.todas.length) d.appendChild(miniPills(r.todas));
+      c.append(el("span", "h", r.hora), el("span", "n", r.nome), d, el("span", "chev", r.todas.length ? "›" : ""));
+      if (r.todas.length) c.addEventListener("click", () => appIr({ t: "lin", s: s.titulo, id: r.id }));
+      return c;
+    });
+    paginar(corpo, nodes, 64, "Nada nesta seção.");
+    return;
+  }
+  // ----- uma linha: as proposições -----
+  if (tela.t === "lin") {
+    const s = appModelo.find(x => x.titulo === tela.s), r = s && s.linhas.find(x => x.id === tela.id);
+    if (!r) { tela = s ? { t: "sec", s: s.titulo } : { t: "home" }; return appRender(); }
+    bar.classList.add("sec"); bar.style.setProperty("--sc", SECOR[s.cls] || "#123b36");
+    bar.append(voltar, tt(r.nome, dt + " · " + r.hora + " · " + r.todas.length + (r.todas.length === 1 ? " ação" : " ações")));
+    if (r.href) bar.appendChild(appLink(r.href));
+    paginar(corpo, r.todas.map(i => itemCard(i)), 86, "Nenhuma proposição.");
+    return;
+  }
+  // ----- um contador: todas as ações daquela situação, com a origem de cada uma -----
+  if (tela.t === "st") {
+    const lbl = (ST.find(x => x[0] === tela.k) || [, "Ações"])[1];
+    const l = []; for (const s of appModelo) for (const r of s.linhas) for (const i of r.todas) if (passaSt(i, tela.k)) l.push([i, titSec(s.titulo) + " · " + r.nome]);
+    bar.style.background = STCOR[tela.k] ? STCOR[tela.k][0] : "";
+    bar.append(voltar, tt(lbl, dt + " · " + l.length + (l.length === 1 ? " ação" : " ações")));
+    paginar(corpo, l.map(([i, loc]) => itemCard(i, loc)), 102, "Nenhuma ação nesta situação.");
+    return;
+  }
+  tela = { t: "home" }; appRender();
+}
+appMq.addEventListener("change", () => { pagina = 0; appRender(); });
+try { if (appAtivo()) history.replaceState({ app: tela }, "", location.search); } catch (e) {}
+appRender();
 load(); setInterval(() => { if (!document.hidden) load(); }, 5 * 60000);   // atualiza a cada 5 min, só com a aba visível
 })();
 (function(){const f=document.getElementById("fixo");const sen=document.createElement("div");sen.style.cssText="position:absolute;top:0;left:0;height:1px;width:1px";f.parentNode.style.position="relative";f.before(sen);new IntersectionObserver(([e])=>f.classList.toggle("stuck",!e.isIntersecting)).observe(sen);})();
