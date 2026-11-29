@@ -207,7 +207,6 @@ table.grade tr.edc a{color:inherit}
 #app{display:none}
 body.modo-app{overflow:hidden;overscroll-behavior:none;background:var(--bg)}
 body.modo-app>.band,body.modo-app>.wrap{display:none}
-@media (min-width:701px){body.modo-app{background:#0f2f2b}body.modo-app #app{max-width:520px;margin:0 auto;box-shadow:0 0 60px rgba(0,0,0,.35)}}
 body.modo-app #app{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 #app button{font:inherit;color:inherit;cursor:pointer}
 #app .bar{flex:none;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#123b36;color:#fff;box-shadow:0 8px 18px -14px rgba(0,0,0,.6);z-index:2}
@@ -364,8 +363,7 @@ const fmtD = s => { const [y,m,d] = s.split("-"); return d + "/" + m; };
 const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
 const wd = s => WD[new Date(s + "T12:00:00Z").getUTCDay()];
 // robô da Cloudflare: endereço próprio primeiro (api.almg.digital); o workers.dev fica de reserva, porque algumas redes bloqueiam *.workers.dev
-// mate.almg.app (espelho em formato de app): o robô responde no mesmo endereço, em /api
-const BASES = /workers\.dev$|almg\.app$/.test(location.hostname) ? [""] : ["https://api.almg.digital", "https://mate.diogocascimiro.workers.dev"];
+const BASES = /workers\.dev$/.test(location.hostname) ? [""] : ["https://api.almg.digital", "https://mate.diogocascimiro.workers.dev"];
 let baseOk = null;
 async function buscar(u){
   const ordem = baseOk === null ? BASES : [baseOk, ...BASES.filter(b => b !== baseOk)];
@@ -741,8 +739,7 @@ let appModelo = [], appCnt = {}, appDias = [];
 // ?app=1 força o modo app (útil no computador); ?app=0 força o painel normal no celular
 const appQ = new URLSearchParams(location.search).get("app");
 const appMq = matchMedia("(max-width: 700px)");
-const ehApp = /(^|\.)almg\.app$/.test(location.hostname);   // mate.almg.app: sempre em formato de app
-const appAtivo = () => ehApp || appQ === "1" || (appQ !== "0" && appMq.matches);
+const appAtivo = () => appQ === "1" || (appQ !== "0" && appMq.matches);
 let tela = { t: "home" }, pagina = 0, appCarregou = false; const rolagens = {};
 const SECOR = { "sec-de":"#7a5a12", "sec-dl":"#3b4f8c", "sec-plen":"#8c1c2e", "sec-com":"#123b36", "sec-rqc":"#1f6f78", "sec-pz":"#5b4b8a" };
 const STCOR = { todos:["#123b36","#e3ecea"], lancados:["#1f6f78","#e1f0f2"], ok:["#1e7a4c","#e2f3ea"], divergente:["#8c1c2e","#f6e3e6"], pendente:["#c2410c","#fbe9df"], aguardando:["#b7791f","#fbf1dc"] };
