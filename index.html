@@ -237,6 +237,9 @@ const SEM_EXPEDIENTE = { 2026: ["01-01","01-02","02-16","02-17","02-18","04-02",
 const ehUtil = s => { const w = new Date(s + "T12:00:00Z").getUTCDay(); if (w === 0 || w === 6) return false; return !(SEM_EXPEDIENTE[s.slice(0,4)] || []).includes(s.slice(5)); };
 const abertas = new Set();
 let filtro = "todos", sel = new URLSearchParams(location.search).get("data") || hoje, dia = null, resumo = null;
+// sábado, domingo e feriado não têm aba (como na planilha): a data vai para o próximo dia útil
+const proxUtil = d => { let s = d; while (!ehUtil(s)) s = new Date(new Date(s + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10); return s; };
+if (/^\d{4}-\d{2}-\d{2}$/.test(sel)) sel = proxUtil(sel); else sel = proxUtil(hoje);
 const fmtD = s => { const [y,m,d] = s.split("-"); return d + "/" + m; };
 const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
 const wd = s => WD[new Date(s + "T12:00:00Z").getUTCDay()];
@@ -333,9 +336,9 @@ async function reconfPZ(e, j){
 function renderDays(){
   const box = $("days"); box.textContent = "";
   const by = {};
-  for (const r of (resumo && resumo.dias) || []) { (by[r.data] = by[r.data] || {})[r.status] = r.n; }
+  for (const r of (resumo && resumo.dias) || []) { const d = diaTrab(r.data), o = (by[d] = by[d] || {}); o[r.status] = (o[r.status] || 0) + r.n; }
   for (const e of (indice && indice.edicoes) || []) { const d = diaTrab(e.data), o = (by[d] = by[d] || {}); for (const [k, n] of Object.entries(e.contagem || {})) o[k] = (o[k] || 0) + n; }
-  const datas = new Set(Object.keys(by)); ((resumo && resumo.reunioes) || []).forEach(r => datas.add(r.data)); datas.add(hoje);
+  const datas = new Set(Object.keys(by)); ((resumo && resumo.reunioes) || []).forEach(r => datas.add(diaTrab(r.data))); datas.add(diaTrab(hoje));
   [...datas].sort().reverse().slice(0, 15).forEach(d => {
     const b = el("button", "day" + (d === sel ? " sel" : ""));
     b.append(el("small", null, wd(d)), el("b", null, fmtD(d)));
@@ -586,7 +589,7 @@ async function load(){
   $("rodadaInfo").textContent = r ? "Última verificação: " + new Date(r.em).toLocaleString("pt-BR", { dateStyle:"short", timeStyle:"short" }) + " (reuniões, de 10 em 10 minutos)" + (indice && indice.atualizado_em ? " · diários: " + new Date(indice.atualizado_em).toLocaleString("pt-BR", { dateStyle:"short", timeStyle:"short" }) + " (de 30 em 30 minutos nos dias úteis)" : "") : "Aguardando a primeira verificação.";
 }
 $("data").value = sel;
-$("data").addEventListener("change", e => { if (e.target.value) { sel = e.target.value; load(); } });
+$("data").addEventListener("change", e => { if (e.target.value) { sel = proxUtil(e.target.value); e.target.value = sel; load(); } });
 $("rodar").addEventListener("click", async () => {
   const b = $("rodar"); b.disabled = true; b.textContent = "Conferindo…";
   try { const j = await get("/api/rodar"); b.textContent = j.ok ? "Iniciado; atualiza em 1 min" : j.msg; } catch { b.textContent = "Erro"; }
