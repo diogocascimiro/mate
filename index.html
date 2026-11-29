@@ -219,12 +219,13 @@ body.modo-app #app{display:flex;flex-direction:column;position:fixed;inset:0;hei
 #app .bar .tt small{font-size:12px;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app .bar.sec{background:var(--sc,#123b36)}
 #app .corpo{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 12px max(10px,env(safe-area-inset-bottom));overflow:hidden;position:relative}
-#app .adias{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:2px 12px 4px}
+#app .adias{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:7px 14px 9px}
 #app .adias::-webkit-scrollbar{display:none}
 #app .adia{flex:none;min-width:58px;padding:6px 6px 5px;border-radius:13px;border:1px solid var(--line);background:var(--paper);display:grid;justify-items:center;gap:2px}
 #app .adia small{font-size:10.5px;color:var(--muted)}
 #app .adia b{font-family:var(--fm);font-size:13px}
-#app .adia.sel{background:#123b36;border-color:#123b36}
+#app .adia.sel{background:#123b36;border-color:#123b36;box-shadow:0 0 0 2px var(--bg),0 0 0 4px #d4a72c,0 10px 18px -8px rgba(18,59,54,.85);transform:translateY(-1px)}
+#app .adia.sel b{font-size:14px}
 #app .adia.sel small,#app .adia.sel b{color:#fff}
 #app .adia.tem-prob:not(.sel){border-color:#e9b8b3}
 #app .adia .dots{min-height:15px}
@@ -301,13 +302,13 @@ body.modo-app #app{display:flex;flex-direction:column;position:fixed;inset:0;hei
 #app .cal .sem span{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;padding:2px 0}
 #app .cal .sem span:first-child,#app .cal .sem span:last-child{opacity:.55}
 #app .cal .grade{touch-action:pan-y;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
-#app .cal .d{position:relative;height:auto;min-height:0;max-height:46px;align-self:center;width:100%;aspect-ratio:auto;border-radius:13px;border:0;background:var(--soft);font-family:var(--fm);font-size:14.5px;font-weight:600;padding:0;display:grid;place-items:center}
+#app .cal .d{position:relative;height:100%;min-height:30px;max-height:46px;align-self:center;width:100%;border-radius:13px;border:0;background:var(--soft);font-family:var(--fm);font-size:14.5px;font-weight:600;padding:0;display:grid;place-items:center}
 #app .cal .d:active{transform:scale(.94)}
 #app .cal .d.vz{visibility:hidden}
 #app .cal .d.nu{background:none;color:var(--muted);opacity:.45;font-weight:400;cursor:default}
 #app .cal .d.fer{text-decoration:line-through;text-decoration-thickness:1px}
 #app .cal .d.hj{box-shadow:inset 0 0 0 2px #1f6f78}
-#app .cal .d.sel{background:#123b36;color:#fff;box-shadow:0 8px 16px -10px rgba(18,59,54,.9)}
+#app .cal .d.sel{background:#123b36;color:#fff;box-shadow:0 0 0 2px var(--paper),0 0 0 4px #d4a72c,0 8px 16px -8px rgba(18,59,54,.9);z-index:1}
 #app .cal .d .mk{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);display:flex;gap:3px}
 #app .cal .d .mk i{width:5px;height:5px;border-radius:50%}
 #app .cal .mk .r{background:#8c1c2e}#app .cal .mk .o{background:#c2410c}#app .cal .mk .a{background:#d69e2e}
@@ -317,6 +318,25 @@ body.modo-app #app{display:flex;flex-direction:column;position:fixed;inset:0;hei
 #app .cal .leg i{width:7px;height:7px;border-radius:50%;display:inline-block}
 #app .cal .leg .hjk{width:12px;height:12px;border-radius:4px;box-shadow:inset 0 0 0 2px #1f6f78}
 @media (prefers-color-scheme:dark){#app .cal .mes b{color:#7fc4b8}#app .cal .d.sel{background:#7fc4b8;color:#0f2f2b}}
+#app .bar .ic.folha-cal{width:44px;height:44px;background:#fff;border-radius:11px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:hidden;box-shadow:0 4px 10px -4px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+#app .bar .ic.folha-cal .fm{display:block;background:#c0392b;color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:14px;text-align:center}
+#app .bar .ic.folha-cal .fd{flex:1;display:grid;place-items:center;color:#123b36;font-family:var(--fm);font-size:18px;font-weight:700;line-height:1}
+#app .bar .ic.folha-cal:active{transform:scale(.92)}
+#app .bar .ic.folha-cal.on{box-shadow:0 0 0 3px rgba(255,255,255,.55),0 4px 10px -4px rgba(0,0,0,.45);transform:translateY(1px)}
+#app .bar .ic.atual{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);transition:background .15s,transform .12s}
+#app .bar .ic.atual:active{transform:scale(.9)}
+#app .bar .ic.atual svg{transition:transform .35s}
+#app .bar .ic.atual:not(:disabled):hover svg{transform:rotate(90deg)}
+#app .bar .ic.atual.gira{background:#1f6f78;cursor:default}
+#app .bar .ic.atual.gira svg{animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+#app .aviso{flex:none;position:relative;display:flex;align-items:center;gap:8px;padding:8px 14px 10px;background:#e1f0f2;color:#1f6f78;font-size:12.5px;font-weight:600;overflow:hidden;animation:desce .2s ease}
+#app .aviso .pt{width:8px;height:8px;border-radius:50%;background:#1f6f78;animation:pulsa 1.2s ease-in-out infinite}
+#app .aviso .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .aviso .ct{font-family:var(--fm);font-size:11.5px;opacity:.8}
+#app .aviso .bar2{position:absolute;left:0;bottom:0;height:3px;background:#1f6f78;transition:width 1s linear}
+@keyframes pulsa{50%{opacity:.25;transform:scale(.7)}}
+@keyframes desce{from{transform:translateY(-100%);opacity:0}}
 @keyframes veu{from{opacity:0}}
 @keyframes sobe{from{transform:translateY(40px);opacity:.4}}
 @media (prefers-color-scheme:dark){#app .bar{background:#0f2f2b}#app .aitem .num{color:#7fc4b8}#app .adia.sel,#app .paginas .pt i.on{background:#7fc4b8}#app .adia.sel small,#app .adia.sel b{color:#0f2f2b}#app .astat.zero{background:color-mix(in srgb,var(--c) 22%,#1d1a20);color:#efecf1}}
@@ -730,11 +750,12 @@ async function load(){
 $("data").value = sel;
 $("data").addEventListener("change", e => { if (e.target.value) { sel = proxUtil(e.target.value); e.target.value = sel; load(); } });
 $("rodar").addEventListener("click", async () => {
-  const b = $("rodar"); b.disabled = true; b.textContent = "Conferindo…";
-  try { const j = await get("/api/rodar"); b.textContent = j.ok ? "Iniciado; atualiza em 1 min" : j.msg; } catch { b.textContent = "Erro"; }
-  setTimeout(() => { load(); b.disabled = false; b.textContent = "↻ Conferir agora"; }, 60000);
+  const b = $("rodar"); b.disabled = true; b.textContent = "Conferindo…"; rodarAte = Date.now() + 60000; rodarMsg = "Conferindo no portal…"; if (typeof appAviso === "function") appAviso();
+  try { const j = await get("/api/rodar"); b.textContent = j.ok ? "Iniciado; atualiza em 1 min" : j.msg; rodarMsg = j.ok ? "Conferência iniciada" : (j.msg || "Conferência já em andamento"); } catch { b.textContent = "Erro"; rodarMsg = "Não deu para iniciar agora"; }
+  if (typeof appAviso === "function") appAviso();
+  setTimeout(() => { rodarAte = 0; load(); b.disabled = false; b.textContent = "↻ Conferir agora"; }, 60000);
 });
-let appModelo = [], appCnt = {}, appDias = [];
+let appModelo = [], appCnt = {}, appDias = [], rodarAte = 0, rodarMsg = "";
 // ---------- modo app (celular): telas cheias, sem rolagem; avança de tela conforme o que se quer consultar ----------
 // ?app=1 força o modo app (útil no computador); ?app=0 força o painel normal no celular
 const appQ = new URLSearchParams(location.search).get("app");
@@ -795,13 +816,26 @@ function detalhe(i, loc){
   sh.appendChild(ac); veu.appendChild(sh); app.appendChild(veu);
 }
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-const ICAL = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><rect x="7.2" y="13" width="3" height="3" rx=".8" fill="#fff" stroke="none"/></svg>';
+const IATU = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6"/><path d="M4 12a8 8 0 0 1 13.7-5.6"/><path d="M17.5 2.8v3.9h-3.9"/><path d="M6.5 21.2v-3.9h3.9"/></svg>';
+const WDL = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const wdLongo = s => WDL[new Date(s + "T12:00:00Z").getUTCDay()];
+// aviso da conferência em curso: faixa embaixo da barra, com a contagem até a atualização automática
+let avisoTm = 0;
+function appAviso(){
+  const app = $("app"); if (!app || !document.body.classList.contains("modo-app")) return;
+  let a = app.querySelector(".aviso"); const falta = Math.ceil((rodarAte - Date.now()) / 1000);
+  if (falta <= 0) { if (a) a.remove(); clearInterval(avisoTm); avisoTm = 0; return; }
+  if (!a) { a = el("div", "aviso"); a.append(el("span", "pt"), el("span", "tx"), el("span", "ct"), el("i", "bar2")); const bar = app.querySelector(".bar"); if (bar) bar.after(a); else app.prepend(a); }
+  a.querySelector(".tx").textContent = rodarMsg; a.querySelector(".ct").textContent = "atualiza em " + falta + " s";
+  a.querySelector(".bar2").style.width = Math.max(0, Math.min(100, 100 - falta / 60 * 100)) + "%";
+  if (!avisoTm) avisoTm = setInterval(appAviso, 1000);
+}
 // calendário próprio (bottom sheet) na paleta do app: só dias úteis clicáveis, com as marcas de pendência de cada dia
 function calendario(){
   const app = $("app"); const veu = el("div", "veu cal-veu"); const sh = el("div", "sheet cal");
   // cobre só a área das seções: a barra, os dias e os contadores continuam à vista
   const rot = app.querySelector(".corpo .rot"); if (rot) veu.style.top = Math.max(0, rot.getBoundingClientRect().top - app.getBoundingClientRect().top - 4) + "px";
-  const fecha = () => veu.remove();
+  const fecha = () => { veu.remove(); const b = app.querySelector(".folha-cal"); if (b) b.classList.remove("on"); };
   veu.addEventListener("click", e => { if (e.target === veu) fecha(); });
   const marcas = {}; for (const x of appDias) marcas[x.d] = x;
   let [ano, mes] = sel.split("-").map(Number); mes--;
@@ -854,9 +888,13 @@ function appRender(){
   // ----- tela inicial: dias, contadores e seções -----
   if (tela.t === "home") {
     const lg = el("span", "ic logo"); lg.innerHTML = ICONE;
-    const cal = appBtn("", calendario, "Escolher a data"); cal.innerHTML = ICAL;
-    const rod = appBtn("↻", () => { $("rodar").click(); rod.disabled = true; rod.style.opacity = .5; }, "Conferir agora"); if ($("rodar").disabled) { rod.disabled = true; rod.style.opacity = .5; }
-    bar.append(lg, tt("MATE", "Matérias em Tramitação · " + dt), cal, rod);
+    // calendário: mostra o mês e o dia escolhidos, como uma folhinha; toque abre/fecha
+    const cal = appBtn("", () => { const v = $("app").querySelector(".cal-veu"); if (v) { v.remove(); cal.classList.remove("on"); } else { calendario(); cal.classList.add("on"); } }, "Escolher a data", "folha-cal");
+    const [, mm, ddd] = sel.split("-"); cal.innerHTML = '<span class="fm">' + MESES[+mm - 1].slice(0, 3) + '</span><span class="fd">' + ddd + '</span>';
+    // atualizar: gira enquanto a conferência roda (1 min) e mostra a contagem embaixo da barra
+    const rod = appBtn("", () => { if (!$("rodar").disabled) { $("rodar").click(); rod.classList.add("gira"); rod.disabled = true; } }, "Conferir agora no portal", "atual");
+    rod.innerHTML = IATU; if (rodarAte > Date.now()) { rod.classList.add("gira"); rod.disabled = true; }
+    bar.append(lg, tt("MATE", wdLongo(sel) + " · " + fmtD(sel)), cal, rod);
     const ds = el("div", "adias");
     for (const x of appDias) {
       const b = el("button", "adia" + (x.d === sel ? " sel" : "") + (x.div + x.pend ? " tem-prob" : "")); b.type = "button";
@@ -885,6 +923,7 @@ function appRender(){
     corpo.appendChild(secs);
     const ri = $("rodadaInfo").textContent; if (ri) corpo.appendChild(el("div", "rodape", ri.replace(/ \(reuniões, de 10 em 10 minutos\)/, "").replace(/ \(de 30 em 30 minutos nos dias úteis\)/, "")));
     requestAnimationFrame(() => { const s = ds.querySelector(".sel"); if (s) s.scrollIntoView({ inline: "center", block: "nearest" }); });
+    if (rodarAte > Date.now()) appAviso();
     return;
   }
   // ----- uma seção: as linhas (reuniões, tópicos do diário) -----
