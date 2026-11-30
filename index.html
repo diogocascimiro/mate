@@ -711,9 +711,15 @@ async function ajustarResumo(data, itens){
   }
 }
 // designação de relator (inclusive "Designado relator" em RQC) não gera lançamento de resultado: fica fora do painel e do balão
-const ehDesig = i => i.acao === "Designação de relatoria" || /^designad[oa] relator/i.test(i.acao || "");
+const ehDesig = i => !!i._junto || i.acao === "Designação de relatoria" || /^designad[oa] relator/i.test(i.acao || "");
+// "Retirado o parecer apresentado anteriormente" seguido de outro parecer da mesma proposição na mesma reunião é um lançamento só no MATE:
+// a ação de retirada fica junto com a do novo parecer (não conta como ação à parte)
+function juntarRetirada(x){
+  for (const i of x.itens) if (!i._junto && /^retirado o parecer apresentado anteriormente/i.test(i.acao || "") && x.itens.some(o => o !== i && o.prop === i.prop && o.reuniao_id === i.reuniao_id && /^parecer/i.test(o.acao || ""))) i._junto = true;
+}
 function tirarDesig(x){
   if (!x || !x.itens) return;
+  juntarRetirada(x);
   for (const i of x.itens) if (!i._desig && i.acao !== "Designação de relatoria" && ehDesig(i)) { i._desig = true; if (resumo && resumo.dias) { const c = resumo.dias.find(d => d.data === i.data && d.status === i.status); if (c) c.n = Math.max(0, c.n - 1); } }
 }
 // Plenário ainda por acontecer (hora marcada > agora): marca como "não houve" e tira os itens dele da contagem do balão
