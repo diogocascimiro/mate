@@ -676,7 +676,8 @@ function reconferir(i){
 // comissão especial: o resultado traz "Comissão Especial para Emitir Parecer sobre o Veto nº 36/2026"; o portal registra só "Comissão Especial"
 const semLanc = new Map(), achados = new Map();   // achados: lançamento já encontrado no portal (não consulta de novo)
 async function especiais(itens){
-  const fila = itens.filter(i => ["aguardando", "pendente"].includes(i.status) && !i.mate && /^[A-Z]{2,4} \d+\/\d{4}$/.test(i.prop) && !ehDesig(i));
+  // divergente também é reconsultado: o lançamento pode ter sido corrigido no MATE depois da última rodada do worker
+  const fila = itens.filter(i => ((["aguardando", "pendente"].includes(i.status) && !i.mate) || i.status === "divergente") && /^[A-Z]{2,4} \d+\/\d{4}$/.test(i.prop) && !ehDesig(i));
   const um = async i => {
     const ck = i.prop + "|" + i.data; if (Date.now() - (semLanc.get(ck) || 0) < 10 * 60000) return;   // sem lançamento há pouco: não consulta de novo antes de 10 min
     const [tp, na] = i.prop.split(" "); const [n, a] = na.split("/");
