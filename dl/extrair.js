@@ -264,7 +264,11 @@ export function extrairDL(lines){
         // Aqui o título já está isolado (só a linha do parecer), então extrai o nº/ano do Ofício direto, sem mexer em
         // refs()/TIPOS/QUEBRA (usados em todo o resto do arquivo).
         const mOfi = titulo.match(/of[ií]cios?\s*n[º°o]?\.?\s*([\d.]+)\s*\/\s*(\d{4})/i);
+        // parecer sobre Proposta de Ação Legislativa (PLE, Participação Popular): "Proposta de Ação Legislativa" não é tipo
+        // em refs()/TIPOS, então o título não gerava nada e os pareceres de PLE sumiam do grupo (DL 28/11/2026, págs. 12-176)
+        const mPle = titulo.match(/propostas?\s+de\s+a[cç][aã]o\s+legislativa\s*n[º°o]?\.?\s*([\d.]+)\s*\/\s*(\d{4})/i);
         if (mOfi) add(grupoPar, "OFI " + mOfi[1].replace(/\./g, "") + "/" + mOfi[2], l.p);
+        else if (mPle) add(grupoPar, "PLE " + mPle[1].replace(/\./g, "") + "/" + mPle[2], l.p);
         else for (const r of refs(titulo.replace(/\b(REQUERIMENTOS?|PROJETOS? DE LEI(?: COMPLEMENTAR)?|PROJETOS? DE RESOLU[CÇ][AÃ]O|PROPOSTAS? DE EMENDA [AÀ] CONSTITUI[CÇ][AÃ]O|VETOS?|INDICA[CÇ][AÃ]O)\s+(?=\d)/gi, "$1 Nº ")).slice(0, 1)) add(grupoPar, r, l.p);   // "PARECER SOBRE O REQUERIMENTO 10.724/2025" (sem "nº")
       }
       continue;
