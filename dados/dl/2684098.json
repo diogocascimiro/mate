@@ -1,11 +1,11 @@
 {
- "versao": 26,
+ "versao": 27,
  "id": "2684098",
  "data": "2026-11-28",
  "url": "https://mediaserver.almg.gov.br/acervo/684/98/2684098.pdf",
  "obs": "",
  "paginas": 191,
- "extraido_em": "2026-11-30T14:42:05.111Z",
+ "extraido_em": "2026-11-30T17:16:49.528Z",
  "grupos": [
   {
    "desc": "REQUERIMENTOS DE COMISSÃO: PARTICIPAÇÃO POPULAR, 26/11",
@@ -34,6 +34,384 @@
      "pag": 11,
      "status": "ok",
      "mate": "Publicado no DL em 28 11 2026, pág 11"
+    },
+    {
+     "prop": "PLE 216/2026",
+     "pag": 12,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 12"
+    },
+    {
+     "prop": "PLE 217/2026",
+     "pag": 15,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 15"
+    },
+    {
+     "prop": "PLE 218/2026",
+     "pag": 18,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 18"
+    },
+    {
+     "prop": "PLE 219/2026",
+     "pag": 22,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 22"
+    },
+    {
+     "prop": "PLE 220/2026",
+     "pag": 26,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 26"
+    },
+    {
+     "prop": "PLE 221/2026",
+     "pag": 27,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 27"
+    },
+    {
+     "prop": "PLE 222/2026",
+     "pag": 28,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 28"
+    },
+    {
+     "prop": "PLE 223/2026",
+     "pag": 30,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 30"
+    },
+    {
+     "prop": "PLE 224/2026",
+     "pag": 34,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 34"
+    },
+    {
+     "prop": "PLE 225/2026",
+     "pag": 36,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 36"
+    },
+    {
+     "prop": "PLE 226/2026",
+     "pag": 37,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 37"
+    },
+    {
+     "prop": "PLE 227/2026",
+     "pag": 39,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 39"
+    },
+    {
+     "prop": "PLE 228/2026",
+     "pag": 41,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 41"
+    },
+    {
+     "prop": "PLE 229/2026",
+     "pag": 44,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 44"
+    },
+    {
+     "prop": "PLE 230/2026",
+     "pag": 45,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 45"
+    },
+    {
+     "prop": "PLE 231/2026",
+     "pag": 48,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 48"
+    },
+    {
+     "prop": "PLE 232/2026",
+     "pag": 49,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 49"
+    },
+    {
+     "prop": "PLE 233/2026",
+     "pag": 52,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 52"
+    },
+    {
+     "prop": "PLE 234/2026",
+     "pag": 54,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 54"
+    },
+    {
+     "prop": "PLE 235/2026",
+     "pag": 55,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 55"
+    },
+    {
+     "prop": "PLE 236/2026",
+     "pag": 56,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 56"
+    },
+    {
+     "prop": "PLE 237/2026",
+     "pag": 59,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 59"
+    },
+    {
+     "prop": "PLE 238/2026",
+     "pag": 61,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 61"
+    },
+    {
+     "prop": "PLE 239/2026",
+     "pag": 62,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 62"
+    },
+    {
+     "prop": "PLE 240/2026",
+     "pag": 64,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 64"
+    },
+    {
+     "prop": "PLE 241/2026",
+     "pag": 65,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 65"
+    },
+    {
+     "prop": "PLE 242/2026",
+     "pag": 67,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 67"
+    },
+    {
+     "prop": "PLE 243/2026",
+     "pag": 70,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 70"
+    },
+    {
+     "prop": "PLE 244/2026",
+     "pag": 74,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 74"
+    },
+    {
+     "prop": "PLE 245/2026",
+     "pag": 75,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 75"
+    },
+    {
+     "prop": "PLE 246/2026",
+     "pag": 76,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 76"
+    },
+    {
+     "prop": "PLE 247/2026",
+     "pag": 83,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 83"
+    },
+    {
+     "prop": "PLE 248/2026",
+     "pag": 85,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 85"
+    },
+    {
+     "prop": "PLE 249/2026",
+     "pag": 85,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 85"
+    },
+    {
+     "prop": "PLE 250/2026",
+     "pag": 88,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 88"
+    },
+    {
+     "prop": "PLE 251/2026",
+     "pag": 93,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 93"
+    },
+    {
+     "prop": "PLE 252/2026",
+     "pag": 95,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 95"
+    },
+    {
+     "prop": "PLE 253/2026",
+     "pag": 97,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 97"
+    },
+    {
+     "prop": "PLE 254/2026",
+     "pag": 100,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 100"
+    },
+    {
+     "prop": "PLE 256/2026",
+     "pag": 101,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 101"
+    },
+    {
+     "prop": "PLE 257/2026",
+     "pag": 102,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 102"
+    },
+    {
+     "prop": "PLE 258/2026",
+     "pag": 105,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 105"
+    },
+    {
+     "prop": "PLE 259/2026",
+     "pag": 108,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 108"
+    },
+    {
+     "prop": "PLE 260/2026",
+     "pag": 109,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 109"
+    },
+    {
+     "prop": "PLE 261/2026",
+     "pag": 111,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 111"
+    },
+    {
+     "prop": "PLE 262/2026",
+     "pag": 116,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 116"
+    },
+    {
+     "prop": "PLE 263/2026",
+     "pag": 118,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 118"
+    },
+    {
+     "prop": "PLE 264/2026",
+     "pag": 122,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 122"
+    },
+    {
+     "prop": "PLE 265/2026",
+     "pag": 125,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 125"
+    },
+    {
+     "prop": "PLE 266/2026",
+     "pag": 126,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 126"
+    },
+    {
+     "prop": "PLE 267/2026",
+     "pag": 130,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 130"
+    },
+    {
+     "prop": "PLE 268/2026",
+     "pag": 135,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 135"
+    },
+    {
+     "prop": "PLE 269/2026",
+     "pag": 139,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 139"
+    },
+    {
+     "prop": "PLE 270/2026",
+     "pag": 145,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 145"
+    },
+    {
+     "prop": "PLE 271/2026",
+     "pag": 148,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 148"
+    },
+    {
+     "prop": "PLE 272/2026",
+     "pag": 149,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 149"
+    },
+    {
+     "prop": "PLE 273/2026",
+     "pag": 152,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 152"
+    },
+    {
+     "prop": "PLE 274/2026",
+     "pag": 154,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 154"
+    },
+    {
+     "prop": "PLE 275/2026",
+     "pag": 155,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 155"
+    },
+    {
+     "prop": "PLE 276/2026",
+     "pag": 160,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 160"
+    },
+    {
+     "prop": "PLE 277/2026",
+     "pag": 161,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 161"
+    },
+    {
+     "prop": "PLE 278/2026",
+     "pag": 163,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 163"
+    },
+    {
+     "prop": "PLE 279/2026",
+     "pag": 164,
+     "status": "ok",
+     "mate": "publicado no DL em 28 11 2026, pág 164"
     },
     {
      "prop": "RQN 17594/2026",
@@ -345,5 +723,5 @@
    ]
   }
  ],
- "conferido_em": "2026-11-30T16:07:20.294Z"
+ "conferido_em": "2026-11-30T17:18:09.905Z"
 }

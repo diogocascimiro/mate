@@ -1,11 +1,11 @@
 {
- "versao": 26,
+ "versao": 27,
  "id": "2680903",
  "data": "2026-11-26",
  "url": "https://mediaserver.almg.gov.br/acervo/680/903/2680903.pdf",
  "obs": "",
  "paginas": 67,
- "extraido_em": "2026-11-30T14:41:51.564Z",
+ "extraido_em": "2026-11-30T17:16:34.538Z",
  "grupos": [
   {
    "desc": "REQUERIMENTOS DE COMISSÃO: EXTRAORDINÁRIA DE PREVENÇÃO E ENFRENTAMENTO AO CÂNCER, ",
@@ -680,5 +680,5 @@
    ]
   }
  ],
- "conferido_em": "2026-11-30T16:07:20.293Z"
+ "conferido_em": "2026-11-30T17:16:34.538Z"
 }

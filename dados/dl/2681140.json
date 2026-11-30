@@ -1,11 +1,11 @@
 {
- "versao": 26,
+ "versao": 27,
  "id": "2681140",
  "data": "2026-11-25",
  "url": "https://mediaserver.almg.gov.br/acervo/681/140/2681140.pdf",
  "obs": "",
  "paginas": 83,
- "extraido_em": "2026-11-30T14:41:50.081Z",
+ "extraido_em": "2026-11-30T17:16:32.538Z",
  "grupos": [
   {
    "desc": "REQUERIMENTOS DE COMISSÃO: MEIO AMBIENTE E DESENVOLVIMENTO SUSTENTÁVEL, 17/11",
@@ -495,5 +495,5 @@
    ]
   }
  ],
- "conferido_em": "2026-11-30T16:07:20.292Z"
+ "conferido_em": "2026-11-30T17:16:32.538Z"
 }

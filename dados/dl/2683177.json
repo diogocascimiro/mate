@@ -1,11 +1,11 @@
 {
- "versao": 26,
+ "versao": 27,
  "id": "2683177",
  "data": "2026-11-27",
  "url": "https://mediaserver.almg.gov.br/acervo/683/177/2683177.pdf",
  "obs": "",
  "paginas": 330,
- "extraido_em": "2026-11-30T14:41:58.439Z",
+ "extraido_em": "2026-11-30T17:16:45.751Z",
  "grupos": [
   {
    "desc": "REQUERIMENTOS DE COMISSÃO: PARTICIPAÇÃO POPULAR, 10/11",
@@ -1914,5 +1914,5 @@
    ]
   }
  ],
- "conferido_em": "2026-11-30T16:07:20.293Z"
+ "conferido_em": "2026-11-30T17:16:45.946Z"
 }

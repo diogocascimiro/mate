@@ -1,11 +1,11 @@
 {
- "versao": 26,
+ "versao": 27,
  "id": "2677017",
  "data": "2026-11-19",
  "url": "https://mediaserver.almg.gov.br/acervo/677/17/2677017.pdf",
  "obs": "",
  "paginas": 69,
- "extraido_em": "2026-11-30T14:41:05.684Z",
+ "extraido_em": "2026-11-30T17:16:09.573Z",
  "grupos": [
   {
    "desc": "REQUERIMENTOS DE COMISSÃO: CONSTITUIÇÃO E JUSTIÇA, 10/11",
@@ -656,5 +656,5 @@
    ]
   }
  ],
- "conferido_em": "2026-11-30T16:07:19.053Z"
+ "conferido_em": "2026-11-30T17:16:09.573Z"
 }
