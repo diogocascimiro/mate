@@ -1,11 +1,11 @@
 {
- "versao": 25,
+ "versao": 26,
  "id": "2683187",
  "data": "2026-11-26",
  "url": "https://mediaserver.almg.gov.br/acervo/683/187/2683187.pdf",
  "obs": "",
  "paginas": 1,
- "extraido_em": "2026-11-27T18:10:04.928Z",
+ "extraido_em": "2026-11-30T14:41:51.954Z",
  "grupos": [
   {
    "desc": "ERRATAS",
@@ -20,5 +20,5 @@
    ]
   }
  ],
- "conferido_em": "2026-11-27T21:37:43.557Z"
+ "conferido_em": "2026-11-30T14:41:51.955Z"
 }

@@ -1,11 +1,11 @@
 {
- "versao": 25,
+ "versao": 26,
  "id": "2677823",
  "data": "2026-11-20",
  "url": "https://mediaserver.almg.gov.br/acervo/677/823/2677823.pdf",
  "obs": "",
  "paginas": 125,
- "extraido_em": "2026-11-27T18:09:19.415Z",
+ "extraido_em": "2026-11-30T14:41:10.046Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -3508,128 +3508,128 @@
     {
      "prop": "VET 37/2026",
      "pag": 75,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 75"
     },
     {
      "prop": "PL 3597/2022",
      "pag": 78,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 78"
     },
     {
      "prop": "PL 5744/2026",
-     "pag": 80,
-     "status": "pendente",
-     "mate": ""
+     "pag": 81,
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 81"
     },
     {
      "prop": "PRE 141/2026",
      "pag": 82,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 82"
     },
     {
      "prop": "PRE 142/2026",
      "pag": 83,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 83"
     },
     {
      "prop": "PL 2399/2024",
      "pag": 84,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 84"
     },
     {
      "prop": "PL 779/2019",
      "pag": 86,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 86"
     },
     {
      "prop": "PL 2420/2021",
      "pag": 87,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 87"
     },
     {
      "prop": "PL 737/2023",
      "pag": 89,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 89"
     },
     {
      "prop": "PL 1725/2023",
      "pag": 90,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 90"
     },
     {
      "prop": "PL 2119/2024",
      "pag": 91,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 91"
     },
     {
      "prop": "PL 2404/2024",
      "pag": 93,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 93"
     },
     {
      "prop": "PL 2863/2024",
      "pag": 94,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 94"
     },
     {
      "prop": "PL 2868/2024",
      "pag": 95,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 95"
     },
     {
      "prop": "PL 3085/2024",
      "pag": 97,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 97"
     },
     {
      "prop": "PL 3476/2025",
      "pag": 98,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 98"
     },
     {
      "prop": "PL 3794/2025",
      "pag": 99,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 99"
     },
     {
      "prop": "PL 4137/2025",
      "pag": 100,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 100"
     },
     {
      "prop": "PL 4152/2025",
      "pag": 102,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 102"
     },
     {
      "prop": "PL 4614/2025",
      "pag": 103,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 103"
     },
     {
      "prop": "PL 5155/2026",
      "pag": 104,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 20 11 2026, pág 104"
     }
    ]
   },
@@ -4546,5 +4546,5 @@
    ]
   }
  ],
- "conferido_em": "2026-11-27T21:37:43.553Z"
+ "conferido_em": "2026-11-30T14:41:46.242Z"
 }

@@ -1,0 +1,349 @@
+{
+ "versao": 26,
+ "id": "2684098",
+ "data": "2026-11-28",
+ "url": "https://mediaserver.almg.gov.br/acervo/684/98/2684098.pdf",
+ "obs": "",
+ "paginas": 191,
+ "extraido_em": "2026-11-30T14:42:05.111Z",
+ "grupos": [
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: PARTICIPAÇÃO POPULAR, 26/11",
+   "pag": "9",
+   "props": [
+    {
+     "prop": "RQC 24166/2026",
+     "pag": 9,
+     "status": "ok",
+     "mate": "Publicado no DL em 28 11 2026, pág 9"
+    }
+   ]
+  },
+  {
+   "desc": "PARECERES",
+   "pag": "10 - 175",
+   "props": [
+    {
+     "prop": "PL 3007/2024",
+     "pag": 10,
+     "status": "ok",
+     "mate": "Publicado no DL em 28 11 2026, pág 10"
+    },
+    {
+     "prop": "PL 2038/2020",
+     "pag": 11,
+     "status": "ok",
+     "mate": "Publicado no DL em 28 11 2026, pág 11"
+    },
+    {
+     "prop": "RQN 17594/2026",
+     "pag": 175,
+     "status": "ok",
+     "mate": "Publicado no DL em 28 11 2026, pág 175"
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS APROVADOS",
+   "pag": "180",
+   "props": [
+    {
+     "prop": "RQN 19996/2026",
+     "pag": 180,
+     "status": "ok",
+     "mate": "Publicado na íntegra o teor deste requerimento, no DL em 28 11 2026, pág 180, e"
+    }
+   ]
+  },
+  {
+   "desc": "ERRATAS",
+   "pag": "181",
+   "props": [
+    {
+     "prop": "PL 6186/2026",
+     "pag": 181,
+     "status": "ok",
+     "mate": "publicada no DL em 28 11 2026, pág 181, "
+    }
+   ],
+   "erratas": [
+    {
+     "titulo": "ATA DA REUNIÃO DO BLOCO MINAS EM FRENTE EM 24/11/2026",
+     "texto": "Na publicação da matéria em epígrafe, na edição de 27/11/2026, na pág. 14, onde se lê: “Ação: 4391 – Seinfra – Fomento à infraestrutura pública municipal – obras diversas”, leia-se: “Ação: 4391 – Seinfra – Apoio ao desenvolvimento urbano e regional”.",
+     "pag": 181
+    },
+    {
+     "titulo": "EMENDAS AO PROJETO DE LEI Nº 6.186/2026* EMENDA Nº 30",
+     "texto": "Autor: Bloco Democracia e Luta Programa: 119 – Apoio ao Desenvolvimento Municipal e à Coordenação das Transferências Estaduais de Recursos Financeiros Ação: 2045 – Execução do Programa de Apoio ao Desenvolvimento Municipal – Padem Mudança de IAG para: 1 – Projetos estratégicos",
+     "pag": 181
+    },
+    {
+     "titulo": "EMENDA Nº 31",
+     "texto": "Autor: Bloco Democracia e Luta Programa: 071 – FORTALECIMENTO DO SISTEMA ÚNICO DE ASSISTÊNCIA SOCIAL – SUAS Ação: 2074 – APRIMORAMENTO DA REDE SOCIOASSISTENCIAL Mudança de IAG para: 1 – Projetos estratégicos",
+     "pag": 182
+    },
+    {
+     "titulo": "EMENDA Nº 32",
+     "texto": "Autor: Bloco Democracia e Luta Programa: 111 – DESENVOLVIMENTO DAS CADEIAS PRODUTIVAS DA AGROPECUÁRIA Ação: 4420 – APOIO AO DESENVOLVIMENTO RURAL Mudança de IAG para: 1 – Projetos estratégicos",
+     "pag": 182
+    },
+    {
+     "titulo": "EMENDA Nº 33",
+     "texto": "Autor: Bloco Democracia e Luta Programa: 102 – FOMENTO À ECONOMIA DA CRIATIVIDADE Ação: 4332 – APOIO A PROJETOS CULTURAIS E TURÍSTICOS REALIZADOS POR INTERMÉDIO DE PARCERIAS Mudança de IAG para: 1 – Projetos estratégicos",
+     "pag": 182
+    },
+    {
+     "titulo": "EMENDA Nº 34",
+     "texto": "Autor: Bloco Democracia e Luta Programa: 069 – FOMENTO AO ESPORTE, À ATIVIDADE FÍSICA E AO LAZER Ação: 4170 – APOIO À REALIZAÇÃO DE AÇÕES ESPORTIVAS Mudança de IAG para: 1 – Projetos estratégicos",
+     "pag": 182
+    },
+    {
+     "titulo": "EMENDA Nº 35",
+     "texto": "Autor: Bloco Democracia e Luta Programa: 099 – DESENVOLVIMENTO DA INFRAESTRUTURA ESTADUAL, MUNICIPAL E REGIONAL Ação: 4262 – FOMENTO À INFRAESTRUTURA PÚBLICA MUNICIPAL Mudança de IAG para: 1 – Projetos estratégicos",
+     "pag": 182
+    },
+    {
+     "titulo": "EMENDA Nº 36",
+     "texto": "Autor: Bloco Democracia e Luta Programa: 066 – POLÍTICAS DE TRABALHO E EMPREGO Ação: 4154 – FOMENTO PARA ECONOMIA POPULAR SOLIDÁRIA E PROMOÇÃO DA INCLUSÃO PRODUTIVA Mudança de IAG para: 1 – Projetos estratégicos",
+     "pag": 182
+    },
+    {
+     "titulo": "EMENDA Nº 37",
+     "texto": "Autor: Bloco Democracia e Luta Programa: 058 – POLÍTICAS DE ATENÇÃO HOSPITALAR Ação: 4123 – ESTRUTURAÇÃO DA ATENÇÃO HOSPITALAR E DE URGÊNCIA E EMERGÊNCIA Mudança de IAG para: 1 – Projetos estratégicos",
+     "pag": 183
+    },
+    {
+     "titulo": "EMENDA Nº 38",
+     "texto": "Autor: Bloco Democracia e Luta Programa: 060 – ATENÇÃO PRIMÁRIA À SAÚDE Ação: 4127 – ESTRUTURAÇÃO DA ATENÇÃO PRIMÁRIA Mudança de IAG para: 1 – Projetos estratégicos",
+     "pag": 183
+    },
+    {
+     "titulo": "EMENDA Nº 39",
+     "texto": "Autor: Bloco Democracia e Luta Programa: 172 – PROGRAMA ESTADUAL DE COOPERAÇÃO ESTADO-MUNICÍPIO NA ÁREA EDUCACIONAL Ação: 4545 – PROGRAMA DE FORTALECIMENTO DAS ESCOLAS MUNICIPAIS Mudança de IAG para: 1 – Projetos estratégicos (…)",
+     "pag": 183
+    },
+    {
+     "titulo": "EMENDA Nº 79",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 074 – SEGURANÇA ALIMENTAR E NUTRICIONAL SUSTENTÁVEL PARA TODOS OS POVOS DO TERRITÓRIO MINEIRO Ação: 2033 – FORTALECIMENTO E CONSOLIDAÇÃO DO SISTEMA DE SEGURANÇA ALIMENTAR E NUTRICIONAL EM MINAS GERAIS – SISAN-MG Mudança de público-alvo para: ÓRGÃOS E ENTIDADES DA ADMINISTRAÇÃO PÚBLICA MUNICIPAL E ESTADUAL, CONSEA, CIDADÃOS e povos indígenas, povos e comunidades tradicionais e assentados da reforma agrária.",
+     "pag": 183
+    },
+    {
+     "titulo": "EMENDA Nº 80",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 027 – GESTÃO AMBIENTAL Ação: 4064 – PAGAMENTO POR SERVIÇOS AMBIENTAIS Mudança de nome para: PAGAMENTO POR SERVIÇOS AMBIENTAIS, projetos de economia verde e energia renovável Mudança de finalidade para: FOMENTAR E/OU IMPLEMENTAR POLÍTICAS PÚBLICAS DE INSTRUMENTOS ECONÔMICOS DE PAGAMENTO POR SERVIÇOS AMBIENTAIS, projetos de economia verde e energia renovável.",
+     "pag": 183
+    },
+    {
+     "titulo": "EMENDA Nº 81",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 112 – CERTIFICAÇÕES E HABILITAÇÕES DE PRODUTOS AGROPECUÁRIOS E AGROINDUSTRIAIS Ação: 4403 – MINAS AGROINDÚSTRIA Mudança de finalidade para: FOMENTAR A ATIVIDADE AGROINDUSTRIAL EM MINAS GERAIS, CONTRIBUINDO PARA A VALORIZAÇÃO DA PRODUÇÃO LOCAL, A SEGURANÇA ALIMENTAR E NUTRICIONAL DA POPULAÇÃO e o fortalecimento da agroindústria familiar.",
+     "pag": 184
+    },
+    {
+     "titulo": "EMENDA Nº 82",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 108 – ACESSO A MERCADOS Ação: 4358 – CIRCUITOS DE COMERCIALIZAÇÃO E MERCADOS INSTITUCIONAIS Mudança de público-alvo para: AGRICULTORES FAMILIARES E URBANOS e povos indígenas, povos e comunidades tradicionais e assentados da reforma agrária.",
+     "pag": 184
+    },
+    {
+     "titulo": "EMENDA Nº 83",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 090 – ASSISTÊNCIA TÉCNICA E EXTENSÃO RURAL PARA O ESTADO DE MINAS GERAIS Ação: 4235 – ASSISTÊNCIA TÉCNICA E EXTENSÃO RURAL PARA AGRICULTORES FAMILIARES E DEMAIS PÚBLICOS Mudança de finalidade para: OFERECER AOS AGRICULTORES FAMILIARES E SUAS ORGANIZAÇÕES INFORMAÇÕES TÉCNICAS QUE FAVOREÇAM A AMPLIAÇÃO DA OFERTA DE ALIMENTOS, A AGREGAÇÃO DE VALOR À PRODUÇÃO, O ACESSO A POLÍTICAS PÚBLICAS E DEMAIS MERCADOS, BEM COMO AO SANEAMENTO RURAL, DOMICILIAR E COMUNITÁRIO. Fortalecer a assistência técnica e a extensão rural, na perspectiva da agroecologia, para a agricultura, pecuária, piscicultura e extrativismo familiar de povos indígenas, de povos e comunidades tradicionais e de assentamentos. Mudança de público-alvo para: AGRICULTORES FAMILIARES, MÉDIOS E GRANDES PRODUTORES RURAIS E PÚBLICO URBANO e povos indígenas, povos e comunidades tradicionais e assentados da reforma agrária.",
+     "pag": 184
+    },
+    {
+     "titulo": "EMENDA Nº 84",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 124 – PROMOÇÃO DO DESENVOLVIMENTO DO NORTE E NORDESTE DE MINAS GERAIS Ação: 4323 – APOIO ÀS FEIRAS LIVRES PARA AMPLIAR A GERAÇÃO DE RENDA E DESENVOLVIMENTO ECONÔMICO LOCAL Mudança de público-alvo para: AGRICULTORES FAMILIARES E PRODUTORES RURAIS e povos indígenas, os povos e comunidades tradicionais e os assentados da reforma agrária.",
+     "pag": 184
+    },
+    {
+     "titulo": "EMENDA Nº 85",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 111 – DESENVOLVIMENTO DAS CADEIAS PRODUTIVAS DA AGROPECUÁRIA Ação: 4383 – DESENVOLVIMENTO RURAL SUSTENTÁVEL E AGRICULTURA FAMILIAR Mudança de finalidade para: PROMOVER O DESENVOLVIMENTO SUSTENTÁVEL EM MINAS GERAIS, POR MEIO DO FORTALECIMENTO DA AGRICULTURA FAMILIAR, DA AGRICULTURA URBANA, DA MODERNIZAÇÃO DA AGROPECUÁRIA, INCENTIVANDO A MECANIZAÇÃO ADEQUADA, O APOIO ÀS CADEIAS PRODUTIVAS, A SUCESSÃO RURAL E A RECUPERAÇÃO DA CAPACIDADE PRODUTIVA DAS BACIAS HIDROGRÁFICAS. A AÇÃO BUSCA OTIMIZAR A PRODUÇÃO, AMPLIAR A COMPETITIVIDADE E A RENDA DOS PRODUTORES, FOMENTAR O ACESSO A TECNOLOGIAS E CAPACITAÇÕES ADAPTADAS ÀS REALIDADES LOCAIS, VALORIZAR O PROTAGONISMO DOS JOVENS NO CAMPO E ESTIMULAR A INCLUSÃO PRODUTIVA E SOCIAL. TAMBÉM CONTEMPLA A GESTÃO SUSTENTÁVEL DOS RECURSOS NATURAIS, A RECUPERAÇÃO DE ÁREAS DEGRADADAS, A CONSERVAÇÃO DO SOLO E DA ÁGUA, A DESTINAÇÃO AMBIENTALMENTE CORRETA DE RESÍDUOS, BEM COMO A DIFUSÃO DE PRÁTICAS AGROPECUÁRIAS INOVADORAS. DESSA FORMA, ARTICULA SUSTENTABILIDADE ECONÔMICA, SOCIAL E AMBIENTAL PARA GARANTIR A DIGNIDADE DAS FAMÍLIAS TANTO NO MEIO RURAL QUANTO NO URBANO, na perspectiva agroecológica e dos saberes tradicionais às práticas agrícolas sustentáveis desenvolvidas. Mudança de público-alvo para: AGRICULTORES FAMILIARES E URBANOS, PRODUTORES RURAIS, JOVENS DO MEIO RURAL, ENTIDADES REPRESENTATIVAS DO SETOR e os povos indígenas, os povos e comunidades tradicionais e os assentados da reforma agrária.",
+     "pag": 185
+    },
+    {
+     "titulo": "EMENDA Nº 86",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 097 – MINAS SEM FOME Ação: 4236 – FOMENTO PARA O DESENVOLVIMENTO DO SETOR AGROPECUÁRIO Mudança de finalidade para: IMPLANTAR PROJETOS DE FOMENTO VISANDO O DESENVOLVIMENTO SUSTENTÁVEL DA AGRICULTURA FAMILIAR E OUTROS BENEFICIÁRIOS DO PROGRAMA, DISPONIBILIZANDO EQUIPAMENTOS, MATERIAIS E INSUMOS. Criar bancos de sementes crioulas. Mudança de público-alvo para: AGRICULTORES FAMILIARES, ASSOCIAÇÕES OU COOPERATIVAS DE AGRICULTORES FAMILIARES, PÚBLICO URBANO E PERIURBANO e os povos indígenas, povos e comunidades tradicionais e assentados de reforma agrária.",
+     "pag": 185
+    },
+    {
+     "titulo": "EMENDA Nº 87",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 100 – MAIS TURISTAS Ação: 4327 – CAPACITAÇÕES TÉCNICAS PARA O TURISMO Mudança de finalidade para: QUALIFICAR, CAPACITAR, FORTALECER E EXPANDIR COMPETÊNCIAS PROFISSIONAIS E SOCIAIS PARA A CADEIA PRODUTIVA DO TURISMO MINEIRO, INCLUSIVE PARA ATENDIMENTO À PESSOA COM DEFICIÊNCIA E POVOS E COMUNIDADES TRADICIONAIS, abrangendo a realização de atividades voltadas para o afroturismo e a gastronomia afrodescendente, EM SINTONIA COM AS NECESSIDADES DO MERCADO DE TRABALHO, VISANDO AMPLIAR AS OPORTUNIDADES DE GERAÇÃO DE EMPREGO E RENDA NO SETOR, BEM COMO SER REFERÊNCIA EM QUALIDADE NA PRESTAÇÃO DE SERVIÇOS E PROMOVER A SUSTENTABILIDADE SOCIAL E PRODUTIVA NOS DESTINOS MINEIROS.",
+     "pag": 185
+    },
+    {
+     "titulo": "EMENDA Nº 88",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 074 – SEGURANÇA ALIMENTAR E NUTRICIONAL SUSTENTÁVEL PARA TODOS OS POVOS DO TERRITÓRIO MINEIRO Ação: 4196 – APOIO, FOMENTO E ARTICULAÇÃO DE AÇÕES, PROJETOS E PROGRAMAS RELATIVOS À TEMÁTICA DE SEGURANÇA ALIMENTAR E NUTRICIONAL Mudança de finalidade para: Alterar para: Promover a segurança alimentar e nutricional sustentável no Estado de Minas Gerais, por meio da articulação, do apoio e do fomento a programas, projetos e ações voltados ao fortalecimento da Política Estadual de Segurança Alimentar e Nutricional Sustentável (SAN-MG), em consonância com os princípios e diretrizes do Sistema Nacional de Segurança Alimentar e Nutricional (Sisan), da Lei Federal n°11.346, de 15 de setembro de 2006, e da Lei Estadual n° 22.806, de 29 de dezembro de 2017. A ação prioriza a modernização, estruturação, ampliação e funcionamento de equipamentos públicos de segurança alimentar e nutricional, especialmente bancos de alimentos, cozinhas comunitárias e cozinhas solidárias, contribuindo para a ampliação da autonomia dos municípios, a institucionalização de políticas locais de SAN e a adesão ao Sisan municipal. busca promover o acesso universal e equitativo a alimentos em quantidade suficiente e com qualidade nutricional, respeitando a cultura alimentar local, a agrobiodiversidade, os agrossistemas, a soberania alimentar e os desafios impostos pelas mudanças climáticas. fomenta ações de educação alimentar e nutricional, de sensibilização para o consumo de alimentos saudáveis e sustentáveis, e de fortalecimento de circuitos curtos de produção, abastecimento e consumo, por meio da articulação com a agricultura familiar, empreendimentos da economia solidária e redes territoriais de comercialização. A ação está alinhada aos objetivos de desenvolvimento sustentável (ODS), especialmente os ODS 2 (fome zero e agricultura sustentável) e 13 (ação contra a mudança global do clima), priorizando o atendimento a populações em situação de vulnerabilidade social, conforme identificado no cadastro único para programas sociais do Governo Federal. Mudança de público-alvo para: MUNICÍPIOS, AGRICULTORES FAMILIARES RURAIS E URBANOS, FAMÍLIAS EM SITUAÇÃO DE VULNERABILIDADE SOCIAL E INSEGURANÇA ALIMENTAR, PROGRAMAS, PROJETOS, AÇÕES E EQUIPAMENTOS PÚBLICOS DE SAN FOMENTADOS e os povos indígenas, povos e comunidades tradicionais e assentados de reforma agrária. Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 186
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 40 1.743.028,00",
+     "pag": 186
+    },
+    {
+     "titulo": "EMENDA Nº 89",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 074 – SEGURANÇA ALIMENTAR E NUTRICIONAL SUSTENTÁVEL PARA TODOS OS POVOS DO TERRITÓRIO MINEIRO Ação: 4197 – APOIO ÀS AÇÕES DESENVOLVIDAS PELO CONSELHO DE SEGURANÇA ALIMENTAR E NUTRICIONAL SUSTENTÁVEL DE MINAS GERAIS (CONSEA-MG) Mudança de público-alvo para: ORGANIZAÇÕES DA SOCIEDADE CIVIL, ÓRGÃOS E ENTIDADES DA ADMINISTRAÇÃO PÚBLICA E CIDADÃOS e os povos indígenas, povos e comunidades tradicionais e assentados de reforma agrária.",
+     "pag": 186
+    },
+    {
+     "titulo": "EMENDA Nº 90",
+     "texto": "Autora: Comissão de Direitos Humanos Programa: 073 – MORADAS GERAIS Ação: 4388 – MELHORIAS HABITACIONAIS DE INTERESSE SOCIAL Mudança de finalidade para: EXECUTAR, POR MEIO DE EMPRESAS CONTRATADAS PELO ESTADO OU PELOS MUNICÍPIOS, A REFORMA E MELHORIA DE UNIDADES HABITACIONAIS, COM FOCO EM INSTALAÇÕES SANITÁRIAS, ESGOTAMENTO, CORREÇÕES EDILÍCIAS (COBERTURA, ELÉTRICA, HIDRÁULICA E ESTRUTURAL SIMPLES) E SANEAMENTO DE PATOLOGIAS; GARANTIR A FISCALIZAÇÃO TÉCNICA, MEDIÇÃO FÍSICA E CONTROLE ORÇAMENTÁRIO PELO SICOR-MG, COM REGISTRO FOTOGRÁFICO E VALIDAÇÃO IN LOCO; ASSEGURAR A ASSISTÊNCIA TÉCNICA (ATHIS) PARA PROJETO E ACOMPANHAMENTO; PROMOVER A TRANSPARÊNCIA NA APLICAÇÃO DOS RECURSOS, VINCULANDO PAGAMENTOS À EXECUÇÃO EFETIVA E AO CUMPRIMENTO DAS NORMAS TÉCNICAS E DE SEGURANÇA com foco em sustentabilidade, incluindo utilização de materiais ecológicos, captação de água da chuva e energia solar comunitária. (…)",
+     "pag": 187
+    },
+    {
+     "titulo": "EMENDA Nº 146",
+     "texto": "Autora: Comissão de Participação Popular Programa: 097 – MINAS SEM FOME Ação: 4236 – FOMENTO PARA O DESENVOLVIMENTO DO SETOR AGROPECUÁRIO Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 187
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 450 34.625.576,00 Região Intermediária de Montes Claros 6 200.000,00 Região Intermediária de Teófilo Otoni 5 100.000,00",
+     "pag": 187
+    },
+    {
+     "titulo": "EMENDA Nº 147",
+     "texto": "Autora: Comissão de Participação Popular Programa: 074 – SEGURANÇA ALIMENTAR E NUTRICIONAL SUSTENTÁVEL PARA TODOS OS POVOS DO TERRITÓRIO MINEIRO Ação: 4196 – APOIO, FOMENTO E ARTICULAÇÃO DE AÇÕES, PROJETOS E PROGRAMAS RELATIVOS À TEMÁTICA DE SEGURANÇA ALIMENTAR E NUTRICIONAL Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 187
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 11 1.359.028,00",
+     "pag": 187
+    },
+    {
+     "titulo": "EMENDA Nº 148",
+     "texto": "Autora: Comissão de Participação Popular Programa: 048 – PROTEÇÃO E DEFESA CIVIL Ação: 4155 – MODERNIZAÇÃO, ESTRUTURAÇÃO, CAPACITAÇÃO EM DEFESA CIVIL Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 187
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Região Intermediária de Belo Horizonte 1 4.000,00 Região Intermediária de Montes Claros 2 300.000,00",
+     "pag": 188
+    },
+    {
+     "titulo": "EMENDA Nº 149",
+     "texto": "Autora: Comissão de Participação Popular Programa: 071 – FORTALECIMENTO DO SISTEMA ÚNICO DE ASSISTÊNCIA SOCIAL – SUAS Ação: 2074 – APRIMORAMENTO DA REDE SOCIOASSISTENCIAL Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 188
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 1 212.000,00 Região Intermediária de Belo Horizonte 1 100.000,00 Região Intermediária de Montes Claros 1 100.000,00",
+     "pag": 188
+    },
+    {
+     "titulo": "EMENDA Nº 150",
+     "texto": "Autora: Comissão de Participação Popular Programa: 069 – FOMENTO AO ESPORTE, À ATIVIDADE FÍSICA E AO LAZER Ação: 4514 – PROMOÇÃO DO ESPORTE DE PARTICIPAÇÃO E RENDIMENTO COMO INSTRUMENTO DE DESENVOLVIMENTO SOCIAL Mudança de público-alvo para: IDOSOS, PESSOAS COM DEFICIÊNCIA, POVOS TRADICIONAIS e pessoas em situação de rua.",
+     "pag": 188
+    },
+    {
+     "titulo": "EMENDA Nº 151",
+     "texto": "Autora: Comissão de Participação Popular Programa: 132 – MINAS EMPREENDEDORA: ESTADO MAIS SIMPLES E LIVRE PARA SE EMPREENDER Ação: 4474 – ARTESANATO EMPREENDEDOR Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 188
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 4.400 1.356.806,00",
+     "pag": 188
+    },
+    {
+     "titulo": "EMENDA Nº 152",
+     "texto": "Autora: Comissão de Participação Popular Programa: 052 – PROMOÇÃO DE DEFESA CIVIL Ação: 4120 – MODERNIZAÇÃO E ESTRUTURAÇÃO DO CORPO DE BOMBEIROS MILITAR DE MINAS GERAIS Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 188
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Região Intermediária de Belo Horizonte 3 1.918.677,00 Região Intermediária de Governador Valadares 1 218.677,00 Região Intermediária de Juiz de Fora 1 218.677,00 Região Intermediária de Montes Claros 2 968.677,00 Região Intermediária de Pouso Alegre 1 75.000,00 Região Intermediária de Teófilo Otoni 4 2.663.508,00 Região Intermediária de Uberaba 1 150.000,00 Região Intermediária de Uberlândia 1 358.677,00 Região Intermediária de Varginha 1 2.483.677,00",
+     "pag": 188
+    },
+    {
+     "titulo": "EMENDA Nº 153",
+     "texto": "Autora: Comissão de Participação Popular Programa: 124 – PROMOÇÃO DO DESENVOLVIMENTO DO NORTE E NORDESTE DE MINAS GERAIS Ação: 4325 – PROMOÇÃO DO DESENVOLVIMENTO SOCIOECONÔMICO DO NORTE E NORDESTE DE MINAS GERAIS Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 189
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Região Intermediária de Governador Valadares 12 1.378.930,00 Região Intermediária de Montes Claros 29 3.275.004,00 Região Intermediária de Teófilo Otoni 1 57.500,00",
+     "pag": 189
+    },
+    {
+     "titulo": "EMENDA Nº 154",
+     "texto": "Autora: Comissão de Participação Popular Programa: 090 – ASSISTÊNCIA TÉCNICA E EXTENSÃO RURAL PARA O ESTADO DE MINAS GERAIS Ação: 4235 – ASSISTÊNCIA TÉCNICA E EXTENSÃO RURAL PARA AGRICULTORES FAMILIARES E DEMAIS PÚBLICOS Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 189
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Região Intermediária de Barbacena 13.433 4.243.964,00 Região Intermediária de Belo Horizonte 23.900 5.829.222,00 Região Intermediária de Divinópolis 15.702 4.666.949,00 Região Intermediária de Governador Valadares 18.849 8.443.175,00 Região Intermediária de Ipatinga 14.047 4.008.378,00 Região Intermediária de Juiz de Fora 47.590 11.114.667,00 Região Intermediária de Montes Claros 75.683 16.821.188,00 Região Intermediária de Patos de Minas 14.477 7.215.784,00 Região Intermediária de Pouso Alegre 23.224 5.823.676,00 Região Intermediária de Teófilo Otoni 51.102 14.995.751,00 Região Intermediária de Uberaba 11.412 6.846.192,00 Região Intermediária de Uberlândia 9.294 6.221.767,00 Região Intermediária de Varginha 31.397 7.954.903,00",
+     "pag": 189
+    },
+    {
+     "titulo": "EMENDA Nº 155",
+     "texto": "Autora: Comissão de Participação Popular Programa: 101 – PROGRAMA ENCONTRO DAS ÁGUAS Ação: 1016 – PROMOÇÃO DE INFRAESTRUTURA HÍDRICA DE PEQUENO PORTE NO NORTE E NORDESTE DE MINAS GERAIS Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 189
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Região Intermediária de Governador Valadares 8 950.837,00 Região Intermediária de Montes Claros 19 2.671.742,00 Região Intermediária de Teófilo Otoni 3 815.625,00",
+     "pag": 190
+    },
+    {
+     "titulo": "EMENDA Nº 156",
+     "texto": "Autora: Comissão de Participação Popular Programa: 101 – PROGRAMA ENCONTRO DAS ÁGUAS Ação: 1008 – PROJETO CONVIVÊNCIA COM A SECA E ESTIAGEM Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 190
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 900 6.943,00 Região Intermediária de Montes Claros 122 1.220.000,00",
+     "pag": 190
+    },
+    {
+     "titulo": "EMENDA Nº 157",
+     "texto": "Autora: Comissão de Participação Popular Programa: 058 – POLÍTICAS DE ATENÇÃO HOSPITALAR Ação: 4121 – POLÍTICA DE ATENÇÃO HOSPITALAR E URGÊNCIA E EMERGÊNCIA Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 190
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 390 2.700.850.581,00 Região Intermediária de Teófilo Otoni 1 1.000.000,00",
+     "pag": 190
+    },
+    {
+     "titulo": "EMENDA Nº 158",
+     "texto": "Autora: Comissão de Participação Popular Programa: 070 – POLÍTICAS DE DIREITOS HUMANOS Ação: 4174 – FORTALECIMENTO E FOMENTO DAS POLÍTICAS DE DIREITOS HUMANOS Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 190
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 46 201.000,00",
+     "pag": 190
+    },
+    {
+     "titulo": "EMENDA Nº 159",
+     "texto": "Autora: Comissão de Participação Popular Programa: 102 – FOMENTO À ECONOMIA DA CRIATIVIDADE Ação: 4332 – APOIO A PROJETOS CULTURAIS E TURÍSTICOS REALIZADOS POR INTERMÉDIO DE PARCERIAS Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 190
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 203 43.691.758,00 Região Intermediária de Belo Horizonte 10 1.950.000,00 Região Intermediária de Divinópolis 1 200.000,00 Região Intermediária de Governador 1 100.000,00 Valadares Região Intermediária de Ipatinga 1 300.000,00 Região Intermediária de Montes Claros 7 1.400.000,00 Região Intermediária de Teófilo Otoni 18 2.800.000,00 Região Intermediária de Varginha 2 300.000,00",
+     "pag": 190
+    },
+    {
+     "titulo": "EMENDA Nº 160",
+     "texto": "Autora: Comissão de Participação Popular Programa: 031 – PROTEÇÃO DAS ÁREAS AMBIENTALMENTE CONSERVADAS, DA FAUNA E DA BIODIVERSIDADE FLORESTAL Ação: 4056 – RECUPERAÇÃO AMBIENTAL Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 191
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 25.000 25.325.000,00 Região Intermediária de Montes Claros 200 200.000,00",
+     "pag": 191
+    },
+    {
+     "titulo": "EMENDA Nº 161",
+     "texto": "Autora: Comissão de Participação Popular Programa: 067 – REDE DE DESENVOLVIMENTO DA EDUCAÇÃO PROFISSIONAL Ação: 4158 – QUALIFICAÇÃO PROFISSIONAL Mudança de regionalização para: Metas por região (R$1,00)",
+     "pag": 191
+    },
+    {
+     "titulo": "Região Físicas 2027 Financeiras 2027",
+     "texto": "Estadual 6.384 5.432.257,00 Região Intermediária de Belo Horizonte 200 300.000,00 * – Republicadas em virtude de incorreções verificadas na edição de 27/11/2026, nas págs. 28 e 29, no caso das Emendas nºs 30 a 39; nas págs. 52 a 55, no caso das Emendas nºs 79 a 90; e nas págs. 76 a 79, no caso das Emendas nºs 146 a 161.",
+     "pag": 191
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-11-30T14:42:10.221Z"
+}

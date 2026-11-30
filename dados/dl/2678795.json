@@ -1,11 +1,11 @@
 {
- "versao": 25,
+ "versao": 26,
  "id": "2678795",
  "data": "2026-11-24",
  "url": "https://mediaserver.almg.gov.br/acervo/678/795/2678795.pdf",
  "obs": "",
  "paginas": 35,
- "extraido_em": "2026-11-27T18:10:00.715Z",
+ "extraido_em": "2026-11-30T14:41:48.380Z",
  "grupos": [
   {
    "desc": "REQUERIMENTOS DE COMISSÃO: EDUCAÇÃO, CIÊNCIA E TECNOLOGIA, 17/11",
@@ -567,5 +567,5 @@
    ]
   }
  ],
- "conferido_em": "2026-11-27T21:37:43.555Z"
+ "conferido_em": "2026-11-30T14:41:48.380Z"
 }

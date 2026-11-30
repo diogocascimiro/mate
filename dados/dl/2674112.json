@@ -1,11 +1,11 @@
 {
- "versao": 25,
+ "versao": 26,
  "id": "2674112",
  "data": "2026-11-17",
  "url": "https://mediaserver.almg.gov.br/acervo/674/112/2674112.pdf",
  "obs": "",
  "paginas": 45,
- "extraido_em": "2026-11-27T18:09:09.187Z",
+ "extraido_em": "2026-11-30T14:41:01.029Z",
  "grupos": [
   {
    "desc": "PARECERES",
@@ -440,5 +440,5 @@
    ]
   }
  ],
- "conferido_em": "2026-11-27T21:37:16.247Z"
+ "conferido_em": "2026-11-30T14:41:01.029Z"
 }
