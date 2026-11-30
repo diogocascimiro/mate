@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-11-30T18:07:23.750Z",
+ "atualizado_em": "2026-11-30T20:07:23.375Z",
  "edicoes": [
   {
    "fonte": "DL",
@@ -116,8 +116,7 @@
    "obs": "",
    "arquivo": "dados/dl/2677823.json",
    "contagem": {
-    "ok": 733,
-    "nao_cadastrada": 1
+    "ok": 733
    }
   },
   {
