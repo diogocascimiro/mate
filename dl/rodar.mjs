@@ -206,6 +206,8 @@ async function edicoesDL(){
 async function rodarDL(){
   const eds = await edicoesDL();
   const resumo = [];
+  // 1ª passada: extrai (ou lê) todas as edições da janela
+  const edsLidas = [];
   for (const e of eds) {
     const f = path.join(DIR_DL, e.id + ".json");
     let ed = lerJSON(f, null);
@@ -218,6 +220,28 @@ async function rodarDL(){
         for (const g of grupos) g.props = g.props.map(p => { const a = antigo.get(p.prop); return a && a.status === "ok" ? { ...p, status: "ok", mate: a.mate } : { ...p, status: "novo", mate: "" }; });
         ed = { versao: VERSAO, id: e.id, data: e.data, url: e.url, obs: e.obs, paginas: linhas.length ? linhas[linhas.length - 1].p : 0, extraido_em: new Date().toISOString(), grupos };
       } catch (err) { console.log("falha no PDF", e.id, err.message); continue; }
+    }
+    edsLidas.push([e, f, ed]);
+  }
+  // erratas que suprimem a publicação de uma proposição ("suprima-se ... o seguinte requerimento: “Nº 20.313/2026 ...”"):
+  // a proposição sai da edição corrigida (não há o que lançar nem cadastrar). Ex.: RQN 20313/2026, DL 20/11 pág 64 (errata no DL 24/11 pág 35)
+  const suprimidas = new Map();   // "AAAA-MM-DD" -> Set("20313/2026")
+  for (const [, , ed] of edsLidas) for (const g of ed.grupos) for (const er of g.erratas || []) {
+    const tx = String(er.texto || "").replace(/\s+/g, " ");
+    for (const m of tx.matchAll(/edi[cç][aã]o de (\d{1,2})\/(\d{1,2})\/(\d{4})(.*?)(?=edi[cç][aã]o de \d|$)/gi)) {
+      const data = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+      for (const s of m[4].matchAll(/suprima[m]?-se[^“"]*?(?:o seguinte|a seguinte|os seguintes|as seguintes)[^“"]*?:\s*([“"][^”"]+[”"](?:\s*(?:,|e)\s*[“"][^”"]+[”"])*)/gi))
+        for (const n of s[1].matchAll(/[“"]\s*N[º°o]\s*([\d.]+)\/(\d{4})/gi)) {
+          if (!suprimidas.has(data)) suprimidas.set(data, new Set());
+          suprimidas.get(data).add(n[1].replace(/\./g, "") + "/" + n[2]);
+        }
+    }
+  }
+  for (const [e, f, ed] of edsLidas) {
+    const sup = suprimidas.get(e.data);
+    if (sup) for (const g of ed.grupos) {
+      const fora = g.props.filter(p => sup.has(p.prop.split(" ")[1]));
+      if (fora.length) { g.props = g.props.filter(p => !fora.includes(p)); g.suprimidas = [...new Set([...(g.suprimidas || []), ...fora.map(p => p.prop)])]; }
     }
     // conferência: "Publicado(a) no DL em <data>"
     const rx = new RegExp(`publicad[oa]s?(\\s+na\\s+[íi]ntegra[^.]{0,80}?,)?\\s+no\\s+DL\\s+em\\s+${dataRx(e.data)}(,?\\s*p[áa]gs?\\.?\\s*[\\d, e-]+)?`, "i");
