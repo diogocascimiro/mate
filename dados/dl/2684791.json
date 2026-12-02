@@ -1,0 +1,119 @@
+{
+ "versao": 27,
+ "id": "2684791",
+ "data": "2026-12-01",
+ "url": "https://mediaserver.almg.gov.br/acervo/684/791/2684791.pdf",
+ "obs": "",
+ "paginas": 42,
+ "extraido_em": "2026-12-02T12:07:20.966Z",
+ "grupos": [
+  {
+   "desc": "PARECERES",
+   "pag": "22 - 38",
+   "props": [
+    {
+     "prop": "PL 698/2023",
+     "pag": 22,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 22"
+    },
+    {
+     "prop": "PL 4535/2025",
+     "pag": 23,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 23"
+    },
+    {
+     "prop": "PL 5438/2026",
+     "pag": 24,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 24"
+    },
+    {
+     "prop": "PL 5614/2026",
+     "pag": 24,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 24"
+    },
+    {
+     "prop": "PL 5763/2026",
+     "pag": 25,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 25"
+    },
+    {
+     "prop": "PL 5860/2026",
+     "pag": 26,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 26"
+    },
+    {
+     "prop": "PL 5958/2026",
+     "pag": 27,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 27"
+    },
+    {
+     "prop": "PL 6069/2026",
+     "pag": 27,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 27"
+    },
+    {
+     "prop": "PL 6073/2026",
+     "pag": 28,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 28"
+    },
+    {
+     "prop": "PL 6100/2026",
+     "pag": 29,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 29"
+    },
+    {
+     "prop": "PLC 71/2025",
+     "pag": 29,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 29"
+    },
+    {
+     "prop": "PL 6219/2026",
+     "pag": 33,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 33"
+    },
+    {
+     "prop": "PLE 255/2026",
+     "pag": 34,
+     "status": "ok",
+     "mate": "publicado no DL em 1 12 2026, pág 34"
+    },
+    {
+     "prop": "RQN 19038/2026",
+     "pag": 38,
+     "status": "ok",
+     "mate": "Publicado no DL em 1 12 2026, pág 38"
+    }
+   ]
+  },
+  {
+   "desc": "ERRATAS",
+   "pag": "42",
+   "props": [],
+   "erratas": [
+    {
+     "titulo": "ATA DA 16ª REUNIÃO ORDINÁRIA DA COMISSÃO DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA NA 4ª SESSÃO LEGISLATIVA ORDINÁRIA DA 20ª LEGISLATURA, EM 11/8/2026",
+     "texto": "Na publicação da matéria em epígrafe, na edição de 20/8/2026, na pág. 3, acrescente-se, entre o registro da destinação da reunião e o do recebimento da correspondência, o seguinte trecho: “A presidência comunica que, nos termos do art. 9º da Deliberação nº 2.705, de 2019, encaminhará à Mesa da Assembleia relatório da reunião do 1º ciclo de 2026 da Prestação de Contas do Governo, no âmbito do Assembleia Fiscaliza, realizada em 19/6/2026, com a Secretaria de Estado de Educação, e informa que o documento estará disponível no portal da Assembleia.”.",
+     "pag": 42
+    },
+    {
+     "titulo": "Terça-feira, 1º de dezembro de 2026",
+     "texto": "",
+     "pag": 42
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-02T12:07:44.428Z"
+}
