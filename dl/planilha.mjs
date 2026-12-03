@@ -319,9 +319,13 @@ export function planilhaDL(linhas){
   } }
   // 10. RELATÓRIOS DE VISITA
   { const s = secao("RELATÓRIOS DE VISITA"); if (s) {
-    for (const m of s.txt.matchAll(/RELATÓRIO DE VISITA\n(Comissão [^\n]*)\n[\s\S]*?Requerimento de Comissão nº ([\d.]+)\/(\d{4})[\s\S]*?visitou,? em (\d{1,2})\/(\d{1,2})\/\d{4}/g)) {
+    for (const m of s.txt.matchAll(/RELATÓRIO DE VISITA\n(Comissão [^\n]*)\n[\s\S]*?Requerimento de Comissão nº ([\d.]+)\/(\d{4})[\s\S]*?(?:visitou|realizou),? em (\d{1,2})\/(\d{1,2})\/\d{4}/g)) {
       const a = s.a + m.index;
-      add({ b: faixa([pagDe(a), pagDe(s.b - 2)]), c: `RELATÓRIO DE VISITA: ${sigla(m[1])}, ${+m[4]}/${+m[5]}`, e: 1, j: `RQC ${num(m[2])} ${m[3]}`, h: `RQC ${num(m[2])} ${m[3]}`, nb: s.txt.slice(m.index, m.index + 900).trim() + "\n(...)" });
+      // data do lançamento = data de conclusão do relatório ("Sala das Comissões, 1º de dezembro de 2026."), não a da visita
+      const resto = s.txt.slice(m.index + 20), prox = resto.search(/RELATÓRIO DE VISITA\n/), corpo = prox < 0 ? resto : resto.slice(0, prox);
+      const fe = corpo.match(/Sala das (?:Comissões|Reuniões)[^,\n]*,\s*(\d{1,2})\s*º?\s+de\s+([a-zç]+)\s+de\s+(\d{4})/i);
+      const dia = fe && MESES[fe[2].toLowerCase()] ? `${+fe[1]}/${MESES[fe[2].toLowerCase()]}` : `${+m[4]}/${+m[5]}`;
+      add({ b: faixa([pagDe(a), pagDe(s.b - 2)]), c: `RELATÓRIO DE VISITA: ${sigla(m[1])}, ${dia}`, e: 1, j: `RQC ${num(m[2])} ${m[3]}`, h: `RQC ${num(m[2])} ${m[3]}`, nb: s.txt.slice(m.index, m.index + 900).trim() + "\n(...)" });
     }
   } }
   for (const o of out) if (o.nb.length > 45000) o.nb = o.nb.slice(0, 45000) + "\n(...)";
