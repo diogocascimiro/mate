@@ -13,14 +13,40 @@ const DL_FONTES = [
   'https://mate.almg.digital/dados/planilha/'
 ];
 
-function diarioLegislativoAbaAtiva() { dlPreencher_(SpreadsheetApp.getActiveSheet()); }
+// Menu: abre uma janelinha com a data do DL já sugerida (a data do título DIÁRIO DO LEGISLATIVO da aba ativa);
+// dá para trocar a data e puxar outro diário para a mesma aba.
+function diarioLegislativoAbaAtiva() {
+  const sh = SpreadsheetApp.getActiveSheet();
+  const vals = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 3).getDisplayValues();
+  let sug = '';
+  for (let r = 5; r < vals.length; r++) if (vals[r][2].trim() === 'DIÁRIO DO LEGISLATIVO') { sug = vals[r][1].trim(); break; }
+  const p = sug.split('/'), iso = p.length === 3 ? p[2] + '-' + p[1] + '-' + p[0] : '';
+  const html = HtmlService.createHtmlOutput(
+    '<style>body{font-family:Arial,sans-serif;margin:0;padding:14px 16px;color:#202124}' +
+    'label{font-size:12px;color:#5f6368}input{display:block;width:100%;box-sizing:border-box;margin:6px 0 4px;padding:8px 10px;' +
+    'font-size:15px;border:1px solid #dadce0;border-radius:6px}input:focus{outline:none;border-color:#1a73e8}' +
+    '.aba{font-size:12px;color:#5f6368;margin-bottom:14px}.bt{display:flex;justify-content:flex-end;gap:8px}' +
+    'button{padding:8px 18px;border-radius:6px;font-size:13px;cursor:pointer;border:1px solid #dadce0;background:#fff;color:#1a73e8}' +
+    'button.ok{background:#1a73e8;border-color:#1a73e8;color:#fff}button:disabled{opacity:.6;cursor:default}</style>' +
+    '<label>Data do Diário do Legislativo</label><input type="date" id="d" value="' + iso + '">' +
+    '<div class="aba">Preenche a seção DIÁRIO DO LEGISLATIVO da aba <b>' + sh.getName() + '</b>.</div>' +
+    '<div class="bt"><button onclick="google.script.host.close()">Cancelar</button>' +
+    '<button class="ok" id="ok" onclick="ir()">Preencher</button></div>' +
+    '<script>function ir(){var d=document.getElementById("d").value;if(!d)return;var b=document.getElementById("ok");' +
+    'b.disabled=true;b.textContent="Preenchendo…";google.script.run.withSuccessHandler(function(){google.script.host.close()})' +
+    '.withFailureHandler(function(e){b.disabled=false;b.textContent="Preencher";alert(e.message)}).dlPreencherData(d);}' +
+    'document.getElementById("d").addEventListener("keydown",function(e){if(e.key==="Enter")ir();});</script>'
+  ).setWidth(320).setHeight(190);
+  SpreadsheetApp.getUi().showModalDialog(html, 'MATE · Diário do Legislativo');
+}
+function dlPreencherData(iso) { dlPreencher_(SpreadsheetApp.getActiveSheet(), iso); }
 
 function dlNorm_(s) {
   return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9/]+/g, ' ').trim();
 }
 function dlVazio_(v) { v = String(v || '').trim(); return v === '' || v === '?'; }
 
-function dlPreencher_(sh) {
+function dlPreencher_(sh, isoEscolhida) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const last = sh.getLastRow();
   let vals = sh.getRange(1, 1, last, 10).getDisplayValues();
@@ -32,8 +58,9 @@ function dlPreencher_(sh) {
     if (/^\d{2}\/\d{2}\/\d{4}$/.test(b) && c) { fim = r; break; }
   }
   if (ini < 0 || fim < 0) { ss.toast('Não achei a seção DIÁRIO DO LEGISLATIVO nesta aba.', 'MATE', 8); return; }
-  const dt = vals[ini][1].trim().split('/');           // data da aba = data do DL
-  const iso = dt[2] + '-' + dt[1] + '-' + dt[0];
+  const dt = vals[ini][1].trim().split('/');           // data do título da seção, salvo se outra foi escolhida
+  const iso = isoEscolhida || (dt[2] + '-' + dt[1] + '-' + dt[0]);
+  const rotulo = iso.split('-').reverse().join('/');
   let dados = null;
   for (const u of DL_FONTES) {
     try {
@@ -42,7 +69,7 @@ function dlPreencher_(sh) {
     } catch (e) {}
   }
   if (!dados || !dados.edicoes || !dados.edicoes.length) {
-    ss.toast('O DL de ' + vals[ini][1] + ' ainda não foi lido (a leitura roda de 2 em 2 horas depois da publicação).', 'MATE', 10);
+    ss.toast('O DL de ' + rotulo + ' ainda não foi lido (a leitura roda de 2 em 2 horas depois da publicação).', 'MATE', 10);
     return;
   }
   let modelo = dlModelo_(sh, vals);                  // linha comum já pronta da aba (formato e fórmulas)
@@ -89,7 +116,7 @@ function dlPreencher_(sh) {
   }
   ss.toast(preenchidas + ' linha(s) preenchida(s): ' + brancas + ' em branco usada(s), ' + criadas + ' inserida(s).' +
     (sobraBranca ? ' Sobrou ' + sobraBranca + ' linha(s) em branco.' : '') +
-    (sobras.length ? ' Sem correspondência no DL: ' + sobras.join(' | ') : ''), 'MATE · Diário do Legislativo', 15);
+    (sobras.length ? ' Sem correspondência no DL: ' + sobras.join(' | ') : ''), 'MATE · DL de ' + rotulo, 15);
 }
 
 // Linha comum de lançamento já pronta na aba: data em B fora de título não conta; precisa de C preenchida,
