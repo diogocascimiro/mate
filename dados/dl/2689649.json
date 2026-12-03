@@ -140,41 +140,44 @@
     {
      "prop": "PL 4614/2025",
      "pag": 12,
-     "status": "aguardando",
-     "mate": "",
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 12",
      "origem": "Proposição de Lei 27096"
     },
     {
      "prop": "PL 5180/2026",
      "pag": 12,
-     "status": "aguardando",
-     "mate": "",
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 12",
      "origem": "Proposição de Lei 27097"
     },
     {
      "prop": "PL 6177/2026",
      "pag": 13,
-     "status": "aguardando",
-     "mate": "",
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 13",
      "origem": "Proposição de Lei 27098"
     },
     {
-     "prop": "PROPLEI 27099",
+     "prop": "PL 4453/2017",
      "pag": 14,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 14",
+     "origem": "Proposição de Lei 27099"
     },
     {
-     "prop": "PROPLEI 27100",
+     "prop": "PL 1491/2023",
      "pag": 14,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 14",
+     "origem": "Proposição de Lei 27100"
     },
     {
-     "prop": "PROPLEI 27101",
+     "prop": "PL 6220/2026",
      "pag": 14,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 14",
+     "origem": "Proposição de Lei 27101"
     }
    ]
   },
@@ -905,8 +908,8 @@
     {
      "prop": "PL 5180/2026",
      "pag": 109,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 12"
     },
     {
      "prop": "PL 3317/2025",
@@ -947,8 +950,8 @@
     {
      "prop": "PL 6177/2026",
      "pag": 124,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 13"
     },
     {
      "prop": "PLC 63/2021",
@@ -971,8 +974,8 @@
     {
      "prop": "PL 6220/2026",
      "pag": 134,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 14"
     }
    ]
   },
@@ -995,8 +998,8 @@
     {
      "prop": "PL 6220/2026",
      "pag": 134,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 14"
     }
    ]
   },
@@ -1451,14 +1454,14 @@
     {
      "prop": "RQN 20569/2026",
      "pag": 157,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 157"
     },
     {
      "prop": "RQN 20578/2026",
      "pag": 157,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 157"
     },
     {
      "prop": "RQN 20593/2026",
@@ -1469,8 +1472,8 @@
     {
      "prop": "RQN 20594/2026",
      "pag": 157,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 157"
     },
     {
      "prop": "RQN 20609/2026",
@@ -1481,8 +1484,8 @@
     {
      "prop": "RQN 20611/2026",
      "pag": 157,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 157"
     },
     {
      "prop": "RQN 20616/2026",
@@ -1499,14 +1502,14 @@
     {
      "prop": "RQN 20623/2026",
      "pag": 158,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 158"
     },
     {
      "prop": "RQN 20624/2026",
      "pag": 158,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 158"
     },
     {
      "prop": "RQN 20627/2026",
@@ -1523,56 +1526,56 @@
     {
      "prop": "RQN 20630/2026",
      "pag": 158,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 158"
     },
     {
      "prop": "RQN 20632/2026",
      "pag": 158,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 158"
     },
     {
      "prop": "RQN 20633/2026",
      "pag": 158,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 158"
     },
     {
      "prop": "RQN 20636/2026",
      "pag": 158,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 158"
     },
     {
      "prop": "RQN 20639/2026",
      "pag": 159,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 159"
     },
     {
      "prop": "RQN 20641/2026",
      "pag": 159,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 159"
     },
     {
      "prop": "RQN 20642/2026",
      "pag": 159,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 159"
     },
     {
      "prop": "RQN 20696/2026",
      "pag": 160,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 160"
     },
     {
      "prop": "RQN 20702/2026",
      "pag": 160,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 160"
     },
     {
      "prop": "RQN 20705/2026",
@@ -1601,8 +1604,8 @@
     {
      "prop": "RQN 20720/2026",
      "pag": 160,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 160"
     },
     {
      "prop": "RQN 20722/2026",
@@ -2159,8 +2162,8 @@
     {
      "prop": "PL 6220/2026",
      "pag": 250,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 14"
     }
    ]
   },
@@ -2183,5 +2186,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-03T14:12:22.012Z"
+ "conferido_em": "2026-12-03T16:09:44.682Z"
 }
