@@ -16,6 +16,7 @@ const DL_FONTES = [
 // Menu: abre uma janelinha com a data do DL já sugerida (a data do título DIÁRIO DO LEGISLATIVO da aba ativa);
 // dá para trocar a data e puxar outro diário para a mesma aba.
 function diarioLegislativoAbaAtiva() {
+  try { garantirPrazoRqc_(); prazoRqc(); } catch (e) {}   // aproveita a autorização para ligar o gatilho diário do prazo dos RQC
   const sh = SpreadsheetApp.getActiveSheet();
   const vals = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 3).getDisplayValues();
   let sug = '';
