@@ -151,7 +151,13 @@ export function planilhaDL(linhas){
     { const vn = (gruposDL || []).find(g => g.desc === "VOTAÇÕES NOMINAIS");
       if (vn && vn.props.length) add({ b: faixa(vn.props.map(x => x.pag)), c: "VOTAÇÕES NOMINAIS", e: vn.props.length,
         j: vn.props.map(x => `${ano4(x.prop)} e pág ${x.pag}`).join(" ou "), h: vn.props.map(x => `${ano4(x.prop)} – pág ${x.pag}`).join("\n"),
-        nb: vn.props.map(x => { const rx = new RegExp("vota[cç][aã]o[^\\n]{0,80}" + x.prop.replace(/^(\w+) (\d+)\/(\d{4})$/, (q, t, n, y) => "n[º°]\\s*" + n.replace(/(\d+)(\d{3})$/, "$1\\.?$2") + "\\/" + y), "gi"); let m, i = -1; while ((m = rx.exec(full))) if (pagDe(m.index) >= x.pag - 1) { i = m.index; break; } if (i < 0) return x.prop; const v = full.indexOf("Votaram", i); return flat(full.slice(full.lastIndexOf("\n", i) + 1, i + 300)) + (v > 0 && v - i < 6000 ? " (...) " + flat(full.slice(v, v + 160)) : ""); }).join("\n\n") });
+        nb: (() => { const dv = maiores.find(x => /^Discuss[aã]o e Vota[cç][aã]o de Proposi/i.test(x.t)); const T = flat(full.slice(dv ? dv.pos : a0, b0)); let de = 0; const NOMES = { PL: "Projeto de Lei", PLC: "Projeto de Lei Complementar", PRE: "Projeto de Resolu[cç][aã]o", PEC: "Proposta de Emenda [àa] Constitui[cç][aã]o", VET: "Veto" };
+          return vn.props.map(x => { const [, t, n, y] = x.prop.match(/^(\w+) (\d+)\/(\d{4})$/);
+            const rx = new RegExp("(Prosseguimento da (?:vota|discuss)[cç][aã]o|Vota[cç][aã]o|Discuss[aã]o), em [^.]{0,40}?, d[oa] " + (NOMES[t] || t) + " n[º°]\\s*" + n.replace(/(\d+)(\d{3})$/, "$1\\.?$2") + "\\/" + y, "g");
+            rx.lastIndex = de; const m = rx.exec(T); if (!m) return x.prop; de = m.index + 1;
+            const prox = T.slice(m.index + 20).search(/(Prosseguimento da (vota|discuss)[cç][aã]o|O presidente – (Vota[cç][aã]o|Discuss[aã]o)), em /); const fim = prox < 0 ? T.length : m.index + 20 + prox;
+            const v = T.indexOf("Votaram", m.index);
+            return T.slice(m.index, m.index + 300) + " (...)" + (v > 0 && v < fim ? " " + T.slice(v, v + 140) + " (...)" : ""); }).join("\n\n"); })() });
     }
   }
   // 4. ATAS DE COMISSÃO: RQC recebidos e aprovados, relatórios aprovados
