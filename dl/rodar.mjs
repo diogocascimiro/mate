@@ -8,14 +8,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { extrairDL, refs, refsErrata } from "./extrair.js";
+import { planilhaDL } from "./planilha.mjs";
 
 const API = "https://dadosabertos.almg.gov.br/api/v2";
 const VERSAO = 27;                 // muda quando a extração muda: reprocessa as edições
 const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const DIR_DL = path.join(RAIZ, "dados", "dl"), DIR_DE = path.join(RAIZ, "dados", "de"), DIR_PZ = path.join(RAIZ, "dados", "prazo");
-for (const d of [DIR_DL, DIR_DE, DIR_PZ]) fs.mkdirSync(d, { recursive: true });
+const DIR_DL = path.join(RAIZ, "dados", "dl"), DIR_DE = path.join(RAIZ, "dados", "de"), DIR_PZ = path.join(RAIZ, "dados", "prazo"), DIR_PL = path.join(RAIZ, "dados", "planilha");
+const VERSAO_PLANILHA = 1;          // muda quando a montagem das linhas da planilha muda: refaz
+for (const d of [DIR_DL, DIR_DE, DIR_PZ, DIR_PL]) fs.mkdirSync(d, { recursive: true });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ultimo = 0;
@@ -190,6 +192,51 @@ async function rodarPrazos(){
   return resumo;
 }
 
+
+// ---------- linhas prontas para a planilha MATE2026 (menu MATE > Diário do Legislativo) ----------
+// dados/planilha/<data>.json: { data, edicoes: [{ id, url, linhas: [{ b, c, d, e, j, h, nb }] }] }
+async function gerarPlanilha(e){
+  if (uteisDesde(e.data) > 5) return;
+  const f = path.join(DIR_PL, e.data + ".json");
+  const atual = lerJSON(f, { data: e.data, edicoes: [] });
+  const ja = atual.edicoes.find(x => x.id === e.id);
+  if (ja && ja.versao === VERSAO_PLANILHA && !ja.linhas.some(l => /(^|[^\w])\?([^\w]|$)/.test(l.j))) return;
+  const linhas = await linhasPDF(e.url);
+  const plan = planilhaDL(linhas);
+  const mapa = {};
+  for (const p of plan.pendentes) {
+    let achado = null;
+    try {
+      if (p.tipo === "RN") {
+        const j = await api(`/proposicoes/pesquisa/avancada?tp=10&p=1&expr=${encodeURIComponent('"' + p.chave + '"')}`);
+        const it = ((j && j.resultado && j.resultado.listaItem) || []).find(o => o.siglaTipoProjeto === "PRE");
+        if (it) achado = `PRE ${it.numero} ${it.ano}`;
+      } else {
+        const rot = p.tipo === "PRLC" ? "Proposição de Lei Complementar " : "Proposição de Lei ";
+        const rx = new RegExp("Proposi[cç][aã]o de Lei " + (p.tipo === "PRLC" ? "Complementar " : "") + "(n[º°]\\s*)?" + p.num.replace(/(\d+)(\d{3})$/, "$1\\.?$2") + "\\b", "i");
+        for (const expr of [p.num, '"' + rot + p.num + '"']) {
+          const j = await api(`/proposicoes/pesquisa/avancada?tp=20&p=1&expr=${encodeURIComponent(expr)}`);
+          const it = ((j && j.resultado && j.resultado.listaItem) || []).find(o => /^(PL|PLC)$/.test(o.siglaTipoProjeto) && (o.listaHistoricoTramitacoes || []).some(h => rx.test(String(h.historico || "").replace(/\s+/g, " "))));
+          if (it) { achado = `${it.siglaTipoProjeto} ${it.numero} ${it.ano}`; break; }
+        }
+        if (!achado) {   // ainda sem o lançamento da sanção: procura pela ementa (frase exata)
+          const pal = p.ementa.replace(/[.;]$/, "").split(/\s+/);
+          for (const n of [10, 7]) {
+            const j = await api(`/proposicoes/pesquisa/avancada?tp=10&p=1&expr=${encodeURIComponent('"' + pal.slice(0, n).join(" ") + '"')}`);
+            const its = ((j && j.resultado && j.resultado.listaItem) || []).filter(o => o.siglaTipoProjeto === (p.tipo === "PRLC" ? "PLC" : "PL"));
+            if (its.length === 1) { achado = `${its[0].siglaTipoProjeto} ${its[0].numero} ${its[0].ano}`; break; }
+          }
+        }
+      }
+    } catch {}
+    mapa[`{${p.tipo} ${p.tipo === "RN" ? p.num.replace(/(\d+)(\d{3})$/, "$1.$2") : p.num.replace(/(\d+)(\d{3})$/, "$1.$2")}}`] = achado || "?";
+  }
+  const troca = s => String(s).replace(/\{(RN|PRLC|PRL) [\d.]+\}/g, k => mapa[k] || "?").replace(/\{VISITA\}/g, "?");
+  for (const l of plan.linhas) { l.j = troca(l.j); l.h = troca(l.h); }
+  atual.edicoes = atual.edicoes.filter(x => x.id !== e.id).concat({ id: e.id, url: e.url, obs: e.obs, versao: VERSAO_PLANILHA, gerado_em: new Date().toISOString(), linhas: plan.linhas });
+  gravar(f, atual);
+}
+
 // ---------- Diário do Legislativo ----------
 async function edicoesDL(){
   const fim = new Date(Date.now() - 3 * 3600e3), ini = new Date(fim.getTime() - JANELA * 864e5);
@@ -222,6 +269,7 @@ async function rodarDL(){
       } catch (err) { console.log("falha no PDF", e.id, err.message); continue; }
     }
     edsLidas.push([e, f, ed]);
+    try { await gerarPlanilha(e); } catch (err) { console.log("planilha falhou", e.id, err.message); }
   }
   // erratas que suprimem a publicação de uma proposição ("suprima-se ... o seguinte requerimento: “Nº 20.313/2026 ...”"):
   // a proposição sai da edição corrigida (não há o que lançar nem cadastrar). Ex.: RQN 20313/2026, DL 20/11 pág 64 (errata no DL 24/11 pág 35)
