@@ -1910,26 +1910,26 @@
     {
      "prop": "PL 4886/2025",
      "pag": 189,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 189"
     },
     {
      "prop": "PL 4414/2017",
      "pag": 189,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 189"
     },
     {
      "prop": "PL 338/2019",
      "pag": 194,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 194"
     },
     {
      "prop": "PL 277/2023",
      "pag": 195,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 3 12 2026, pág 195"
     },
     {
      "prop": "PL 2197/2024",
@@ -2186,5 +2186,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-03T16:09:44.682Z"
+ "conferido_em": "2026-12-03T18:09:51.333Z"
 }
