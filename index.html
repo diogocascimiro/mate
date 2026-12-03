@@ -643,7 +643,7 @@ function renderTab(){
 const somaUteis = (d, n) => { let s = d; while (n > 0) { s = new Date(new Date(s + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10); if (ehUtil(s)) n--; } return s; };
 const rqcVencido = i => hoje > somaUteis(i.data, 2);
 const ausentes = new Set();   // proposição que ainda não aparece na base pública do portal
-const obsPortal = i => i.mate ? "" : ausentes.has(i.prop) ? (/^RQC /.test(i.prop) ? "Ainda não aparece no portal — provável assunto não revisado" : "Ainda não aparece no portal") : "";
+const obsPortal = i => i.mate ? "" : /^RQC /.test(i.prop) ? (rqcVencido(i) ? (ausentes.has(i.prop) ? "Prazo de implantação vencido — provável ementa não revisada" : "Prazo de implantação vencido") : "") : ausentes.has(i.prop) ? "Ainda não aparece no portal" : "";
 const normC = s => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 function reconferir(i){
   if (!i._de) i._de = i.status;
