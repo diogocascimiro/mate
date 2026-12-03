@@ -6,6 +6,8 @@
 // Proposições de Lei/Resoluções trazem o número da PRL/RN; o projeto de origem é resolvido em rodar.mjs
 // (Dados Abertos) e entra no lugar de "{PRL 27.078}" / "{RN 5.673}".
 
+import { extrairDL, refs } from "./extrair.js";
+
 const MESES = { janeiro: 1, fevereiro: 2, "março": 3, abril: 4, maio: 5, junho: 6, julho: 7, agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12 };
 const SIGLAS = [
   [/agropecu/i, "AAG"], [/administra[cç][aã]o p[uú]blica/i, "APU"], [/assuntos municipais/i, "AMR"], [/constitui[cç][aã]o e justi/i, "CCJ"],
@@ -24,6 +26,7 @@ const faixa = ps => { const a = Math.min(...ps), b = Math.max(...ps); return a =
 const dataBR = s => { const m = String(s).match(/(\d{1,2})º? de (\w+) de (\d{4})/); return m ? `${+m[1]} ${MESES[m[2].toLowerCase()]} ${m[3]}` : "?"; };
 
 export function planilhaDL(linhas){
+  let gruposDL = []; try { gruposDL = extrairDL(linhas); } catch {}
   // texto contínuo com marcas de página; sem cabeçalho/rodapé
   const ls = linhas.filter(l => !/^P[áa]gina \d+ de \d+/.test(l.t) && !/^(Segunda|Terça|Quarta|Quinta|Sexta)-feira, \d+ de \w+ de \d{4}$|^S[áa]bado, \d+ de/.test(l.t));
   let full = "", marcas = [];   // [pos, pagina]
@@ -76,6 +79,81 @@ export function planilhaDL(linhas){
     }
     add({ b: pags(s.a, s.b), c: sec, e: its.length, j: J.join(" ou "), h: H.join("\n"), nb: NB.join("\n") });
   }
+  // 4a. ATA DE PLENÁRIO: ofícios, apresentação de proposições, proposições não recebidas, despacho de requerimentos,
+  //     decisão da presidência e votações nominais. O que a ata diz que "foi publicado na edição anterior" não entra.
+  const MAIOR = /^(Comparecimento|Abertura|[123]ª (Parte|Fase)\b.*|Ata|Correspond[eê]ncia|OF[IÍ]CIOS?|MENSAGENS? POR CORREIO ELETR[OÔ]NICO|Apresenta[cç][aã]o de Proposi[cç][oõ]es|Proposi[cç][oõ]es N[aã]o Recebidas|Comunica[cç][oõ]es|Quest(ão|ões) de Ordem|Comunica[cç][aã]o da Presid[eê]ncia|Leitura de Comunica[cç][oõ]es|Decis(ão|ões) da Presid[eê]ncia|Despacho de Requerimentos?|Discuss[aã]o e Vota[cç][aã]o d.*|Registro de Presen[cç]a|Encerramento|Acordo de L[ií]deres|Vota[cç][aã]o de Requerimentos?|Homenagem P[oó]stuma|Suspens.*|Reabertura.*|Palavras d.*|Designa[cç][aã]o de Comiss.*|Oradores Inscritos|Abertura de Inscri.*|Inexist[eê]ncia de Qu[oó]rum|Falta de Qu[oó]rum)$/i;
+  const negritos = (a, b) => { const L = []; const r = /[^\n]*\n/g; r.lastIndex = a; let m; while ((m = r.exec(full)) && m.index < b) { if (negrito.has(m.index)) L.push({ pos: m.index, t: m[0].trim() }); } return L; };
+  const ano4 = s => s.replace(/^(\w+) (\d+)\/(\d{4})$/, "$1 $2 $3");
+  function ataPlenario(a0, b0){
+    const bs = negritos(a0, b0), maiores = bs.filter(x => MAIOR.test(x.t));
+    const bloco = (rx, ate = MAIOR) => { const i = maiores.findIndex(x => rx.test(x.t)); if (i < 0) return null; const a = maiores[i].pos; const prox = bs.find(x => x.pos > a && ate.test(x.t)); const b = prox ? prox.pos : b0; return { a, b, txt: full.slice(a, b) }; };
+    const blocos = (rx) => maiores.filter(x => rx.test(x.t)).map(x => { const prox = bs.find(y => y.pos > x.pos && MAIOR.test(y.t)); const b = prox ? prox.pos : b0; return { a: x.pos, b, txt: full.slice(x.pos, b) }; });
+    // OFÍCIOS e MENSAGENS POR CORREIO ELETRÔNICO: um documento por parágrafo terminado em "(– Anexe-se ao ...)"
+    { const docs = [];
+      for (const bl of blocos(/^(OF[IÍ]CIOS?|MENSAGENS? POR CORREIO ELETR[OÔ]NICO)$/i)) {
+        const t = bl.txt.slice(bl.txt.indexOf("\n") + 1);
+        for (const m of t.matchAll(/[\s\S]*?\(\s*[–-]\s*Anexe-se a[oà]s?\s+([^)]*?)\.?\s*\)/g)) {
+          const alvo = refs(m[1].replace(/\s+/g, " "));
+          if (!alvo.length || /publicad[oa] na edi[cç][aã]o anterior/.test(m[0])) continue;
+          const pos = bl.a + bl.txt.indexOf("\n") + 1 + m.index + m[0].length - 2;
+          docs.push({ p: pagDe(pos), alvo: alvo[0], txt: flat(m[0]) });
+        }
+      }
+      for (const [rot, rx] of [["OFÍCIOS - PROJETOS DE LEI", /^(PL|PLC|PRE|PEC) /], ["OFÍCIOS - REQUERIMENTOS", /^(RQN|RQC) /]]) {
+        const D = docs.filter(d => rx.test(d.alvo)); if (!D.length) continue;
+        const u = new Map(); for (const d of D) if (!u.has(d.alvo)) u.set(d.alvo, d.p);
+        add({ b: faixa(D.map(d => d.p)), c: rot, e: D.length, j: [...u].map(([k, p]) => `${ano4(k)} e pág ${p}`).join(" ou "),
+          h: [...u].map(([k, p]) => `${ano4(k)} – pág ${p}` + (D.filter(d => d.alvo === k).length > 1 ? ` – ${D.filter(d => d.alvo === k).length} documentos` : "")).join("\n"),
+          nb: (rot.startsWith("OFÍCIOS - P") ? "OFÍCIOS\n" : "OFÍCIOS\n") + D.map(d => d.txt).join("\n") });
+      } }
+    // APRESENTAÇÃO DE PROPOSIÇÕES: cada projeto termina no despacho ("– Recebido e publicado, vai o projeto..." ou "– Semelhante proposição... Anexe-se ao ...")
+    { const bl = bloco(/^Apresenta[cç][aã]o de Proposi[cç][oõ]es$/i, new RegExp(MAIOR.source.replace("^(", "^(REQUERIMENTOS|"), "i"));
+      if (bl) {
+        const its = [];
+        const cabs = negritos(bl.a, bl.b).filter(x => /^(PROJETO DE LEI COMPLEMENTAR|PROJETO DE LEI|PROJETO DE RESOLUÇÃO|PROPOSTA DE EMENDA À CONSTITUIÇÃO) Nº [\d.]+\.?\/\d{4}/.test(x.t));
+        cabs.forEach((c, k) => {
+          const fim = k + 1 < cabs.length ? cabs[k + 1].pos : bl.b, t = full.slice(c.pos, fim);
+          const mm = c.t.match(/^(PROJETO DE LEI COMPLEMENTAR|PROJETO DE LEI|PROJETO DE RESOLUÇÃO|PROPOSTA DE EMENDA À CONSTITUIÇÃO) Nº ([\d.]+?)\.?\/(\d{4})/);
+          const tp = { "PROJETO DE LEI": "PL", "PROJETO DE LEI COMPLEMENTAR": "PLC", "PROJETO DE RESOLUÇÃO": "PRE", "PROPOSTA DE EMENDA À CONSTITUIÇÃO": "PEC" }[mm[1]];
+          const ds = [...flat(t).matchAll(/[–-]\s*((?:Recebid[oa] e publicad[oa]|Semelhante proposi[cç][aã]o)[^]*?Regimento Interno\.)/g)];
+          const desp = ds.length ? ds[ds.length - 1][1] : "";
+          const anex = desp.match(/Anexe-se a[o]? (Projeto de Lei Complementar|Projeto de Lei|Projeto de Resolu[cç][aã]o|Proposta de Emenda [àa] Constitui[cç][aã]o) n[º°]\s*([\d.]+)\/(\d{4})/i);
+          const cat = anex ? "ANEXADOS" : /à Mesa da Assembleia/i.test(desp) ? "MESA DA ASSEMBLEIA" : "COMISSÕES TEMÁTICAS";
+          const princ = anex ? refs(anex[0])[0] : "";
+          its.push({ tp, n: num(mm[2]), ano: mm[3], p: pagDe(c.pos), pf: pagDe(fim - 2), cat, desp, princ, cab: c.t.replace(/:$/, "").replace(/\.\//, "/") });
+        });
+        const NOME = { PLC: "PROJETOS DE LEI COMPLEMENTAR", PRE: "PROJETOS DE RESOLUÇÃO", PEC: "PROPOSTAS DE EMENDA À CONSTITUIÇÃO", PL: "PROJETOS DE LEI" };
+        for (const tp of ["PLC", "PRE", "PEC", "PL"]) for (const cat of ["COMISSÕES TEMÁTICAS", "MESA DA ASSEMBLEIA", "ANEXADOS"]) {
+          const L = its.filter(x => x.tp === tp && x.cat === cat); if (!L.length) continue;
+          add({ b: faixa([L[0].p, L[L.length - 1].pf]), c: `APRESENTAÇÃO DE PROPOSIÇÕES: ${NOME[tp]} - ${cat}`, e: cat === "ANEXADOS" ? 2 * L.length : L.length,
+            j: L.map(x => `${tp} ${x.n} ${x.ano} e pág ${x.p}`).join(" ou "),
+            h: L.map(x => `${tp} ${x.n} ${x.ano} – pág ${x.p}` + (x.princ ? ` – anexado ao ${ano4(x.princ)}` : "")).join("\n"),
+            nb: L.map(x => x.cab + "\n(...)\n– " + x.desp).join("\n\n") });
+        }
+      } }
+    // PROPOSIÇÕES NÃO RECEBIDAS
+    { const bl = bloco(/^Proposi[cç][oõ]es N[aã]o Recebidas$/i); if (bl) {
+      const L = []; let base = "RQN";
+      for (const ln of bl.txt.split("\n")) {
+        if (/^REQUERIMENTOS?$/.test(ln.trim())) base = "RQN"; else if (/^PROJETOS? DE LEI COMPLEMENTAR$/.test(ln.trim())) base = "PLC"; else if (/^PROJETOS? DE LEI$/.test(ln.trim())) base = "PL";
+        const m = ln.match(/^Nº ([\d.]+)\/(\d{4}),/); if (m) L.push({ k: `${base} ${num(m[1])} ${m[2]}`, p: pagDe(bl.a + bl.txt.indexOf(ln)) });
+      }
+      if (L.length) add({ b: faixa(L.map(x => x.p)), c: "PROPOSIÇÕES NÃO RECEBIDAS", e: L.length, j: L.map(x => `${x.k} e pág ${x.p}`).join(" ou "), h: L.map(x => `${x.k} – pág ${x.p}`).join("\n"), nb: bl.txt.trim() });
+    } }
+    // DESPACHO DE REQUERIMENTOS e DECISÃO DA PRESIDÊNCIA
+    for (const [rx, rot] of [[/^Despacho de Requerimentos?$/i, "DESPACHO DE REQUERIMENTOS"], [/^Decis(ão|ões) da Presid[eê]ncia$/i, "DECISÃO DA PRESIDÊNCIA"]]) {
+      const B = blocos(rx).filter(x => !/publicad[oa]s? na edi[cç][aã]o anterior/.test(flat(x.txt)));
+      if (!B.length) continue;
+      const u = new Map(); for (const x of B) for (const r of refs(flat(x.txt.slice(x.txt.indexOf("\n") + 1)))) if (!u.has(r)) u.set(r, pagDe(x.a));
+      if (u.size) add({ b: faixa(B.flatMap(x => [pagDe(x.a), pagDe(x.b - 2)])), c: rot, e: u.size, j: [...u.keys()].map(ano4).join(" ou "), h: [...u].map(([k, p]) => `${ano4(k)} – pág ${p}`).join("\n"), nb: B.map(x => x.txt.trim()).join("\n\n") });
+    }
+    // VOTAÇÕES NOMINAIS (mesma regra do extrator: manual GGA 4.12)
+    { const vn = (gruposDL || []).find(g => g.desc === "VOTAÇÕES NOMINAIS");
+      if (vn && vn.props.length) add({ b: faixa(vn.props.map(x => x.pag)), c: "VOTAÇÕES NOMINAIS", e: vn.props.length,
+        j: vn.props.map(x => `${ano4(x.prop)} e pág ${x.pag}`).join(" ou "), h: vn.props.map(x => `${ano4(x.prop)} – pág ${x.pag}`).join("\n"),
+        nb: vn.props.map(x => { const rx = new RegExp("vota[cç][aã]o[^\\n]{0,80}" + x.prop.replace(/^(\w+) (\d+)\/(\d{4})$/, (q, t, n, y) => "n[º°]\\s*" + n.replace(/(\d+)(\d{3})$/, "$1\\.?$2") + "\\/" + y), "gi"); let m, i = -1; while ((m = rx.exec(full))) if (pagDe(m.index) >= x.pag - 1) { i = m.index; break; } if (i < 0) return x.prop; const v = full.indexOf("Votaram", i); return flat(full.slice(full.lastIndexOf("\n", i) + 1, i + 300)) + (v > 0 && v - i < 6000 ? " (...) " + flat(full.slice(v, v + 160)) : ""); }).join("\n\n") });
+    }
+  }
   // 4. ATAS DE COMISSÃO: RQC recebidos e aprovados, relatórios aprovados
   { const s = secao("ATAS"); const ini = s ? s.a : 0, fim = s ? s.b : (posSec["MATÉRIA DE REUNIÃO DO PLENÁRIO"] || full.length);
     const txt = full.slice(ini, fim);
@@ -83,7 +161,7 @@ export function planilhaDL(linhas){
     for (const m of atas) {
       const a = ini + m.index, f = flat(m[0]);
       const cab = f.match(/^ATA DA \d+ª REUNIÃO (?:ORDINÁRIA|EXTRAORDINÁRIA|ESPECIAL|CONJUNTA)?\s*D[AO] (COMISSÃO .*?) NA \d+ª SESSÃO.*?EM (\d{1,2})º?\/(\d{1,2})\/\d{4}/);
-      if (!cab) continue;   // ata de Plenário: votações nominais ficam fora (não há linha na planilha)
+      if (!cab) { if (/^ATA DA \d+ª REUNIÃO (ORDINÁRIA|EXTRAORDINÁRIA) DA \d+ª SESSÃO/.test(f)) ataPlenario(a, a + m[0].length); continue; }
       const sg = sigla(cab[1]), dt = `${+cab[2]}/${+cab[3]}`, pg = pagDe(a), cabTxt = f.slice(0, f.indexOf(" Às ") > 0 ? f.indexOf(" Às ") : 160);
       const rec = [];
       for (const r of f.matchAll(/(É recebido pela presidência, submetido a votação e aprovado o Requerimento(?: em Comissão)? nº ([\d.]+)\/(\d{4}).*?)(?= Cumprida| É recebido| São recebidos| Em seguida|$)/g)) rec.push({ trecho: r[1], ns: [[num(r[2]), r[3]]] });
