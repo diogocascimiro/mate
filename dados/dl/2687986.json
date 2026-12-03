@@ -3146,8 +3146,8 @@
     {
      "prop": "PRE 143/2026",
      "pag": 62,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 2 12 2026, pág 62"
     },
     {
      "prop": "PL 5194/2026",
@@ -3434,8 +3434,8 @@
     {
      "prop": "PL 6232/2026",
      "pag": 145,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 2 12 2026, pág 145"
     },
     {
      "prop": "PL 3597/2022",
@@ -3776,5 +3776,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-02T20:08:23.444Z"
+ "conferido_em": "2026-12-03T12:31:43.739Z"
 }

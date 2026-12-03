@@ -1,0 +1,113 @@
+{
+ "data": "2026-12-10",
+ "referencia": "2026-12-03",
+ "grupos": [
+  {
+   "desc": "PRECLUSÃO DE PRAZO: REQUERIMENTOS, APROVADOS",
+   "pag": "03/12/2026",
+   "props": [
+    {
+     "prop": "RQN 20660/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20670/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20689/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20690/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20693/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20694/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20700/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20710/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20736/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20742/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20744/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20182/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20245/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20054/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20298/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20328/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19056/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19578/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19581/2026",
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19946/2026",
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-03T12:38:33.357Z"
+}
