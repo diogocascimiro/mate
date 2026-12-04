@@ -50,6 +50,16 @@ function dlPreencherData(iso, nomeAba) {
 function dlNorm_(s) {
   return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9/]+/g, ' ').trim();
 }
+// "A" é o começo de "B" (palavra inteira)
+function dlPrefixo_(a, b) {   // "... DE LEI" não casa com "... DE LEI COMPLEMENTAR"
+  return !!a && b.length > a.length && b.indexOf(a) === 0 && b.charAt(a.length) === ' ' && !/^ COMPLEMENTAR( |$)/.test(b.slice(a.length));
+}
+// linha de pareceres? (com ou sem "TRAMITAÇÃO DE PROPOSIÇÕES:" na frente); sub = já tem o tipo ("PARECERES - PROJETOS DE LEI")
+function dlParecer_(n) {
+  const x = String(n || '').replace(/^TRAMITACAO DE PROPOSICOES /, '');
+  if (!/^PARECERES( |$)/.test(x) || /VETO/.test(x)) return null;
+  return { sub: x !== 'PARECERES' };
+}
 function dlVazio_(v) { v = String(v || '').trim(); return v === '' || v === '?'; }
 
 function dlPreencher_(sh, isoEscolhida) {
@@ -82,13 +92,34 @@ function dlPreencher_(sh, isoEscolhida) {
   const linhas = [].concat.apply([], dados.edicoes.map(function (e) { return e.linhas || []; }));
   const usadas = {};
   let preenchidas = 0, criadas = 0, brancas = 0;
+  let ultimoPar = -1, linhaPar = null;                 // última linha de pareceres usada (os grupos seguintes entram logo abaixo dela)
   linhas.forEach(function (L) {
     vals = sh.getRange(1, 1, fim + 1, 10).getDisplayValues();
-    const cN = dlNorm_(L.c), dN = dlNorm_(L.d);
-    let alvo = -1, nova = false;
+    const cN = dlNorm_(L.c), dN = dlNorm_(L.d), par = dlParecer_(cN);
+    let alvo = -1, nova = false, parcial = false;
     for (let r = ini + 1; r < fim; r++) if (!usadas[r] && dlNorm_(vals[r][2]) === cN && dlNorm_(vals[r][3]) === dN) { alvo = r; break; }
     if (alvo < 0) {                                     // mesma linha sem a subdivisão (coluna D vazia na aba)
       for (let r = ini + 1; r < fim; r++) if (!usadas[r] && cN && dlNorm_(vals[r][2]) === cN && !vals[r][3].trim()) { alvo = r; break; }
+    }
+    if (alvo < 0 && cN) {                               // casamento parcial: nome da aba incompleto (começo do nome do DL) ou o contrário;
+      const cands = [];                                 // pareceres casam com qualquer linha de PARECERES sem subdivisão
+      for (let r = ini + 1; r < fim; r++) {
+        if (usadas[r]) continue;
+        const cs = dlNorm_(vals[r][2]); if (!cs) continue;
+        const ok = par ? (dlParecer_(cs) && (cs === 'PARECERES' || cs === 'TRAMITACAO DE PROPOSICOES PARECERES' || dlPrefixo_(cs, cN)) && !vals[r][3].trim())
+                       : (dlPrefixo_(cs, cN) || dlPrefixo_(cN, cs));
+        if (ok) cands.push(r);
+      }
+      if (cands.length) {
+        const mesmaQtd = cands.filter(function (r) { return String(vals[r][4]).trim() === String(L.e); });
+        alvo = (mesmaQtd.length ? mesmaQtd : cands)[0]; parcial = true;
+      }
+    }
+    if (alvo < 0 && par && ultimoPar >= 0) {            // grupo de pareceres seguinte: nova linha logo abaixo do anterior
+      sh.insertRowAfter(ultimoPar + 1);
+      if (modelo > ultimoPar + 1) modelo++;
+      alvo = ultimoPar + 1; fim++; nova = true; criadas++;
+      for (const k of Object.keys(usadas).map(Number).sort(function (x, y) { return y - x; })) if (k >= alvo) { usadas[k + 1] = true; delete usadas[k]; }
     }
     if (alvo < 0) {                                     // primeira linha em branco da seção
       for (let r = ini + 1; r < fim; r++) if (!usadas[r] && !vals[r][1].trim() && !vals[r][2].trim()) { alvo = r; nova = true; brancas++; break; }
@@ -100,15 +131,22 @@ function dlPreencher_(sh, isoEscolhida) {
     }
     usadas[alvo] = true;
     const row = alvo + 1;
-    if (nova) dlMontarLinha_(sh, row, modelo, L);
+    if (nova) dlMontarLinha_(sh, row, modelo, L, par ? linhaPar : null);
     const v = sh.getRange(row, 1, 1, 10).getDisplayValues()[0];
     let mexeu = nova;
+    if (parcial) {                                      // completa o nome (C) e a subdivisão (D) como no DL
+      if (dlNorm_(v[2]) !== cN) { sh.getRange(row, 3).setValue(L.c); mexeu = true; }
+      if (L.d && !v[3].trim()) { sh.getRange(row, 3, 1, 2).breakApart(); sh.getRange(row, 4).setValue(L.d); mexeu = true; }
+      // linha única de pareceres dividida por grupo: a quantidade passa a ser a do grupo
+      if (par && !dlParecer_(dlNorm_(v[2])).sub && String(v[4]).trim() !== String(L.e)) { sh.getRange(row, 5).setValue(L.e); mexeu = true; }
+    }
     if (dlVazio_(v[1]) && L.b) { sh.getRange(row, 2).setValue(L.b); mexeu = true; }
     if (dlVazio_(v[4]) && L.e) { sh.getRange(row, 5).setValue(L.e); mexeu = true; }
     if (dlVazio_(v[9]) && L.j && !/(^|\s)\?(\s|$)/.test(L.j)) { sh.getRange(row, 10).setValue(L.j); mexeu = true; }
     const nb = sh.getRange(row, 2), nh = sh.getRange(row, 8);
     if (!nb.getNote() && L.nb) { nb.setNote(L.nb); mexeu = true; }
     if (!nh.getNote() && L.h) { nh.setNote(L.h); mexeu = true; }
+    if (par) { ultimoPar = alvo; if (!linhaPar) linhaPar = sh.getRange(row, 6, 1, 2).getValues()[0]; }
     if (mexeu) preenchidas++;
   });
   // linhas da aba que o DL não trouxe (montagem antecipada que não saiu, título diferente…) e brancas que sobraram
@@ -140,16 +178,21 @@ function dlModelo_(sh, vals) {
 }
 
 // Monta o bloco B–N de uma linha nova (ou em branco) e completa as fórmulas P em diante.
-function dlMontarLinha_(sh, row, modelo, L) {
+// F, G e H entram com "?" (pendente); o checkbox fica só no I. impl = [F, G] da linha de pareceres de origem, quando houver.
+function dlMontarLinha_(sh, row, modelo, L, impl) {
   const larg = sh.getMaxColumns();
   if (modelo && modelo !== row) {
     sh.getRange(row, 1, 1, larg).breakApart();
     sh.getRange(modelo, 1, 1, 15).copyTo(sh.getRange(row, 1, 1, 15), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
     if (larg > 15) sh.getRange(modelo, 16, 1, larg - 15).copyTo(sh.getRange(row, 16, 1, larg - 15));
   }
+  if (L.d) sh.getRange(row, 3, 1, 2).breakApart();
   sh.getRange(row, 10, 1, 5).merge();
-  sh.getRange(row, 9).setDataValidation(SpreadsheetApp.newDataValidation().requireCheckbox().build()).setValue(false);
-  sh.getRange(row, 2, 1, 8).setValues([[L.b || '', L.c || '', L.d || '', L.e || '', '', '', '', false]]);   // B–I
+  sh.getRange(row, 8).setDataValidation(null);
+  sh.getRange(row, 9).setDataValidation(SpreadsheetApp.newDataValidation().requireCheckbox().build());
+  const f = impl && impl[0] ? impl[0] : '?', g = impl && impl[1] ? impl[1] : '?';
+  sh.getRange(row, 2, 1, 8).setValues([[L.b || '', L.c || '', L.d || '', L.e || '', f, g, '?', false]]);   // B–I
+  sh.getRange(row, 3).setHorizontalAlignment('left');
   sh.getRange(row, 10).setValue(L.j && !/(^|\s)\?(\s|$)/.test(L.j) ? L.j : '');
   sh.getRange(row, 2).clearNote(); sh.getRange(row, 8).clearNote();
 }
