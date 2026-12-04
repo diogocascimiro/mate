@@ -35,12 +35,17 @@ function diarioLegislativoAbaAtiva() {
     '<button class="ok" id="ok" onclick="ir()">Preencher</button></div>' +
     '<script>function ir(){var d=document.getElementById("d").value;if(!d)return;var b=document.getElementById("ok");' +
     'b.disabled=true;b.textContent="Preenchendo…";google.script.run.withSuccessHandler(function(){google.script.host.close()})' +
-    '.withFailureHandler(function(e){b.disabled=false;b.textContent="Preencher";alert(e.message)}).dlPreencherData(d);}' +
+    '.withFailureHandler(function(e){b.disabled=false;b.textContent="Preencher";alert(e.message)}).dlPreencherData(d,' + JSON.stringify(sh.getName()) + ');}' +
     'document.getElementById("d").addEventListener("keydown",function(e){if(e.key==="Enter")ir();});</script>'
   ).setWidth(320).setHeight(190);
   SpreadsheetApp.getUi().showModalDialog(html, 'MATE · Diário do Legislativo');
 }
-function dlPreencherData(iso) { dlPreencher_(SpreadsheetApp.getActiveSheet(), iso); }
+// Preenche sempre a aba que estava aberta quando o menu foi acionado (não a que estiver ativa na hora do clique em Preencher).
+function dlPreencherData(iso, nomeAba) {
+  const sh = nomeAba ? SpreadsheetApp.getActiveSpreadsheet().getSheetByName(nomeAba) : SpreadsheetApp.getActiveSheet();
+  if (!sh) throw new Error('Não achei a aba ' + nomeAba + '.');
+  dlPreencher_(sh, iso);
+}
 
 function dlNorm_(s) {
   return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9/]+/g, ' ').trim();
