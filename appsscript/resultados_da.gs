@@ -24,6 +24,8 @@ function confirmarDA_(r, iso) {
   if (!x) return;
   if (x.reuniaoDesconvocada === 'S') r.ocorrida = 'D';
   else if (x.reuniaoOcorrida === 'N' && x.resultadoCompleto === 'S') r.ocorrida = 'NH';
+  // não ocorrida e o dia já passou: "não houve" mesmo antes de a ALMG marcar o resultado como completo
+  else if (x.reuniaoOcorrida === 'N' && iso < Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd')) r.ocorrida = 'NH';
   else if (x.reuniaoOcorrida === 'S' && x.resultadoCompleto === 'S') { r.ocorrida = 'S'; r.res_em = 'dadosabertos'; r._da = true; }
 }
 
