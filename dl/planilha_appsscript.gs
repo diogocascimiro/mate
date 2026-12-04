@@ -138,7 +138,10 @@ function dlPreencher_(sh, isoEscolhida) {
       if (dlNorm_(v[2]) !== cN) { sh.getRange(row, 3).setValue(L.c); mexeu = true; }
       if (L.d && !v[3].trim()) { sh.getRange(row, 3, 1, 2).breakApart(); sh.getRange(row, 4).setValue(L.d); mexeu = true; }
       // linha única de pareceres dividida por grupo: a quantidade passa a ser a do grupo
-      if (par && !dlParecer_(dlNorm_(v[2])).sub && String(v[4]).trim() !== String(L.e)) { sh.getRange(row, 5).setValue(L.e); mexeu = true; }
+      if (par && !dlParecer_(dlNorm_(v[2])).sub) {
+        if (String(v[4]).trim() !== String(L.e)) { sh.getRange(row, 5).setValue(L.e); mexeu = true; }
+        if (L.b && v[1].trim() !== L.b) { sh.getRange(row, 2).setValue(L.b); mexeu = true; }   // páginas do grupo
+      }
     }
     if (dlVazio_(v[1]) && L.b) { sh.getRange(row, 2).setValue(L.b); mexeu = true; }
     if (dlVazio_(v[4]) && L.e) { sh.getRange(row, 5).setValue(L.e); mexeu = true; }
