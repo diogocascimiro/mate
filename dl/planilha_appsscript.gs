@@ -97,8 +97,15 @@ function dlPreencher_(sh, isoEscolhida) {
   const usadas = {};
   let preenchidas = 0, criadas = 0, brancas = 0;
   let ultimoPar = -1, linhaPar = null;                 // última linha de pareceres usada (os grupos seguintes entram logo abaixo dela)
+  // tudo em memória: uma leitura só no começo (cada leitura no meio força o recálculo das fórmulas pesadas da aba
+  // e estourava o tempo máximo de execução); as escritas vão sendo acumuladas pelo Apps Script
+  vals = sh.getRange(1, 1, fim + 1, 10).getDisplayValues();
+  const notas = sh.getRange(1, 2, fim + 1, 7).getNotes();            // [r][0] = nota do B, [r][6] = nota do H
+  function abrir_(r) {                                               // linha inserida na posição r (0-based)
+    vals.splice(r, 0, ['', '', '', '', '', '', '', '', '', '']);
+    notas.splice(r, 0, ['', '', '', '', '', '', '']);
+  }
   linhas.forEach(function (L) {
-    vals = sh.getRange(1, 1, fim + 1, 10).getDisplayValues();
     const cN = dlNorm_(L.c), dN = dlNorm_(L.d), par = dlParecer_(cN);
     let alvo = -1, nova = false, parcial = false;
     for (let r = ini + 1; r < fim; r++) if (!usadas[r] && dlNorm_(vals[r][2]) === cN && dlNorm_(vals[r][3]) === dN) { alvo = r; break; }
@@ -122,7 +129,7 @@ function dlPreencher_(sh, isoEscolhida) {
     if (alvo < 0 && par && ultimoPar >= 0) {            // grupo de pareceres seguinte: nova linha logo abaixo do anterior
       sh.insertRowAfter(ultimoPar + 1);
       if (modelo > ultimoPar + 1) modelo++;
-      alvo = ultimoPar + 1; fim++; nova = true; criadas++;
+      alvo = ultimoPar + 1; fim++; nova = true; criadas++; abrir_(alvo);
       for (const k of Object.keys(usadas).map(Number).sort(function (x, y) { return y - x; })) if (k >= alvo) { usadas[k + 1] = true; delete usadas[k]; }
     }
     if (alvo < 0) {                                     // primeira linha em branco da seção
@@ -131,33 +138,37 @@ function dlPreencher_(sh, isoEscolhida) {
     if (alvo < 0) {                                     // acabaram as brancas: insere no fim da seção
       sh.insertRowBefore(fim + 1);
       if (modelo >= fim + 1) modelo++;                  // o molde estava abaixo e desceu uma linha
-      alvo = fim; fim++; nova = true; criadas++;
+      alvo = fim; fim++; nova = true; criadas++; abrir_(alvo);
     }
     usadas[alvo] = true;
-    const row = alvo + 1;
-    if (nova) dlMontarLinha_(sh, row, modelo, L, par ? linhaPar : null, refDL);
-    const v = sh.getRange(row, 1, 1, 10).getDisplayValues()[0];
+    const row = alvo + 1, v = vals[alvo], nt = notas[alvo];
+    if (nova) {
+      dlMontarLinha_(sh, row, modelo, L, par ? linhaPar : null, refDL);
+      const f = par && linhaPar && linhaPar[0] ? linhaPar[0] : '?', g = par && linhaPar && linhaPar[1] ? linhaPar[1] : '?';
+      vals[alvo] = [v[0], L.b || '', L.c || '', L.d || '', String(L.e || ''), f, g, '?', 'FALSE', L.j && !/(^|\s)\?(\s|$)/.test(L.j) ? L.j : ''];
+      nt[0] = ''; nt[6] = '';
+    }
+    const w = vals[alvo];
     let mexeu = nova;
     if (parcial) {                                      // completa o nome (C) e a subdivisão (D) como no DL
-      if (dlNorm_(v[2]) !== cN) { sh.getRange(row, 3).setValue(L.c); mexeu = true; }
-      if (L.d && !v[3].trim()) { sh.getRange(row, 3, 1, 2).breakApart(); sh.getRange(row, 4).setValue(L.d); mexeu = true; }
-      // linha única de pareceres dividida por grupo: a quantidade passa a ser a do grupo
-      if (par && !dlParecer_(dlNorm_(v[2])).sub) {
-        if (String(v[4]).trim() !== String(L.e)) { sh.getRange(row, 5).setValue(L.e); mexeu = true; }
-        if (L.b && v[1].trim() !== L.b) { sh.getRange(row, 2).setValue(L.b); mexeu = true; }   // páginas do grupo
+      const cAntes = w[2];
+      if (dlNorm_(w[2]) !== cN) { sh.getRange(row, 3).setValue(L.c); w[2] = L.c; mexeu = true; }
+      if (L.d && !w[3].trim()) { sh.getRange(row, 3, 1, 2).breakApart(); sh.getRange(row, 4).setValue(L.d); w[3] = L.d; mexeu = true; }
+      // linha única de pareceres dividida por grupo: a quantidade e as páginas passam a ser as do grupo
+      if (par && !dlParecer_(dlNorm_(cAntes)).sub) {
+        if (String(w[4]).trim() !== String(L.e)) { sh.getRange(row, 5).setValue(L.e); w[4] = String(L.e); mexeu = true; }
+        if (L.b && w[1].trim() !== L.b) { sh.getRange(row, 2).setValue(L.b); w[1] = L.b; mexeu = true; }
       }
     }
-    if (dlVazio_(v[1]) && L.b) { sh.getRange(row, 2).setValue(L.b); mexeu = true; }
-    if (dlVazio_(v[4]) && L.e) { sh.getRange(row, 5).setValue(L.e); mexeu = true; }
-    if (dlVazio_(v[9]) && L.j && !/(^|\s)\?(\s|$)/.test(L.j)) { sh.getRange(row, 10).setValue(L.j); mexeu = true; }
-    const nb = sh.getRange(row, 2), nh = sh.getRange(row, 8);
-    if (!nb.getNote() && L.nb) { nb.setNote(L.nb); mexeu = true; }
-    if (!nh.getNote() && L.h) { nh.setNote(L.h); mexeu = true; }
-    if (par) { ultimoPar = alvo; if (!linhaPar) linhaPar = sh.getRange(row, 6, 1, 2).getValues()[0]; }
+    if (dlVazio_(w[1]) && L.b) { sh.getRange(row, 2).setValue(L.b); w[1] = L.b; mexeu = true; }
+    if (dlVazio_(w[4]) && L.e) { sh.getRange(row, 5).setValue(L.e); w[4] = String(L.e); mexeu = true; }
+    if (dlVazio_(w[9]) && L.j && !/(^|\s)\?(\s|$)/.test(L.j)) { sh.getRange(row, 10).setValue(L.j); w[9] = L.j; mexeu = true; }
+    if (!nt[0] && L.nb) { sh.getRange(row, 2).setNote(L.nb); nt[0] = L.nb; mexeu = true; }
+    if (!nt[6] && L.h) { sh.getRange(row, 8).setNote(L.h); nt[6] = L.h; mexeu = true; }
+    if (par) { ultimoPar = alvo; if (!linhaPar) linhaPar = [w[5], w[6]]; }
     if (mexeu) preenchidas++;
   });
   // linhas da aba que o DL não trouxe (montagem antecipada que não saiu, título diferente…) e brancas que sobraram
-  vals = sh.getRange(1, 1, fim + 1, 10).getDisplayValues();
   const sobras = []; let sobraBranca = 0;
   for (let r = ini + 1; r < fim; r++) {
     if (usadas[r]) continue;
@@ -173,10 +184,11 @@ function dlPreencher_(sh, isoEscolhida) {
 // Linha comum de lançamento já pronta na aba: data em B fora de título não conta; precisa de C preenchida,
 // checkbox no I e J mesclada. Serve de molde de formato (A:O) e de fórmulas (P em diante).
 function dlModelo_(sh, vals) {
+  const dvs = sh.getRange(1, 9, vals.length, 1).getDataValidations();   // uma leitura só
   for (let r = vals.length - 1; r >= 5; r--) {
     const b = vals[r][1].trim(), c = vals[r][2].trim();
     if (!c || c === 'DIÁRIO DO LEGISLATIVO' || /^\d{2}\/\d{2}\/\d{4}$/.test(b)) continue;
-    const dv = sh.getRange(r + 1, 9).getDataValidation();
+    const dv = dvs[r][0];
     if (!dv || dv.getCriteriaType() !== SpreadsheetApp.DataValidationCriteria.CHECKBOX) continue;
     if (!sh.getRange(r + 1, 10).isPartOfMerge()) continue;
     return r + 1;
