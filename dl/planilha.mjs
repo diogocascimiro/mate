@@ -313,29 +313,31 @@ export function planilhaDL(linhas){
   { const s = secao("PARECERES"); if (s) {
     const TP = { "PROJETO DE LEI": "PL", "PROJETO DE LEI COMPLEMENTAR": "PLC", "PROJETO DE RESOLUÇÃO": "PRE" };
     const grupos = new Map();
-    const re = /PARECER (PARA O 1º TURNO|PARA O 2º TURNO|DE 1º TURNO|DE 2º TURNO|PARA TURNO ÚNICO|DE TURNO ÚNICO|DE REDAÇÃO FINAL) DO (PROJETO DE LEI COMPLEMENTAR|PROJETO DE LEI|PROJETO DE RESOLUÇÃO) Nº ([\d.]+)\/(\d{4})\n/g;
+    // "PARECER SOBRE AS EMENDAS NºS 1 A 12 AO PROJETO DE LEI Nº ..." vira o grupo "PARECERES - EMENDAS" (sem turno)
+    const re = /PARECER (?:(PARA O 1º TURNO|PARA O 2º TURNO|DE 1º TURNO|DE 2º TURNO|PARA TURNO ÚNICO|DE TURNO ÚNICO|DE REDAÇÃO FINAL) DO|SOBRE AS? EMENDAS?[^\n]*? AO) (PROJETO DE LEI COMPLEMENTAR|PROJETO DE LEI|PROJETO DE RESOLUÇÃO) Nº ([\d.]+)\/(\d{4})\n/g;
     const ms = [...s.txt.matchAll(re)];
     ms.forEach((m, k) => {
+      const em = !m[1];
       const a = s.a + m.index, fimB = k + 1 < ms.length ? ms[k + 1].index : s.txt.length;
       const bl = s.txt.slice(m.index, fimB), f = flat(bl);
       const com = (bl.split("\n")[1] || "").trim();
-      const sala = (f.match(/Sala (?:das Comissões|de Reuniões da Mesa da Assembleia|das Reuniões)[^,]*, ([^.]*)\. (.*?)\.(?= |$)/) || []);   // parecer da Mesa: "Sala de Reuniões da Mesa da Assembleia"
+      const sala = (f.match(/Sala (?:das Comissões|de Reuniões da Mesa da Assembleia|das Reuniões)[^,]*, ([^.]*?\d{4})\.? (.*?)\.(?= |$)/) || []);   // às vezes sem ponto depois da data; parecer da Mesa: "Sala de Reuniões da Mesa da Assembleia"
       const rel = sala[2] ? ((sala[2].match(/([^–]*?), (?:presidente e )?relatora?/) || [, "?"])[1].trim()) : "?";
-      const rf = /REDAÇÃO FINAL/.test(m[1]);
+      const rf = !em && /REDAÇÃO FINAL/.test(m[1]);
       const conc = rf ? (f.match(/(O Projeto .*?)(?= Vem agora|$)/) || [, ""])[1] : (f.match(/Conclus[ãa]o (.*?)(?= SUBSTITUTIVO Nº| Sala das Comissões|$)/) || [, ""])[1];
       const sub = !rf && conc.match(/Substitutivo nº (\d+)/i);
       const cl = rf ? "aprovação" : sub ? "aprovação na forma do substitutivo " + sub[1] : /constitucionalidade/.test(conc) && /Justiça/.test(com) ? "constitucionalidade" : "aprovação";
-      const turno = rf ? "redação final" : /2º/.test(m[1]) ? "2º turno" : /1º/.test(m[1]) ? "1º turno" : "turno único";
-      const tp = TP[m[2]], ch = m[2] + "|" + turno;
+      const turno = em ? "" : rf ? "redação final" : /2º/.test(m[1]) ? "2º turno" : /1º/.test(m[1]) ? "1º turno" : "turno único";
+      const tp = TP[m[2]], ch = (em ? "EMENDAS" : m[2]) + "|" + turno;
       if (!grupos.has(ch)) grupos.set(ch, []);
       grupos.get(ch).push({ p: pagDe(a), pf: pagDe(a + bl.length - 2), tp, n: num(m[3]), ano: m[4], com, rel, data: dataBR(sala[1] || ""), cl,
         nb: bl.split("\n")[0] + "\n" + com + "\n" + (rf ? "" : "Conclusão ") + conc.slice(0, 330) + "\n" + (sala[0] || "") });
     });
-    const plural = { "PROJETO DE LEI": "PROJETOS DE LEI", "PROJETO DE LEI COMPLEMENTAR": "PROJETOS DE LEI COMPLEMENTAR", "PROJETO DE RESOLUÇÃO": "PROJETOS DE RESOLUÇÃO" };
-    const ordT = ["turno único", "1º turno", "2º turno", "redação final"];
+    const plural = { "PROJETO DE LEI": "PROJETOS DE LEI", "PROJETO DE LEI COMPLEMENTAR": "PROJETOS DE LEI COMPLEMENTAR", "PROJETO DE RESOLUÇÃO": "PROJETOS DE RESOLUÇÃO", "EMENDAS": "EMENDAS" };
+    const ordT = ["turno único", "1º turno", "2º turno", "redação final", ""];
     for (const [ch, L] of [...grupos].sort((x, y) => ordT.indexOf(x[0].split("|")[1]) - ordT.indexOf(y[0].split("|")[1]))) {
       const [tipo, turno] = ch.split("|");
-      add({ b: faixa([L[0].p, L[L.length - 1].pf]), c: "PARECERES - " + plural[tipo], d: turno, e: L.length,
+      add({ b: faixa([L[0].p, L[L.length - 1].pf]), c: "PARECERES - " + plural[tipo], ...(turno ? { d: turno } : {}), e: L.length,
         j: L.map(x => `${x.tp} ${x.n} ${x.ano} e pág ${x.p} mesmo ${comCurta(x.com)} mesmo ${x.rel} mesmo ${x.data} mesmo ${x.cl}`).join(" ou "),
         h: L.map(x => `${x.tp} ${x.n} ${x.ano} – pág ${x.p} – ${x.com.replace(/^Comissão (de|do|da|dos) /, "")} – ${x.rel} – ${x.cl}`).join("\n"),
         nb: L.map(x => x.nb).join("\n\n") });
