@@ -147,8 +147,19 @@ export function planilhaDL(linhas){
     for (const [rx, rot] of [[/^Despacho de Requerimentos?$/i, "DESPACHO DE REQUERIMENTOS"], [/^Decis(ão|ões) da Presid[eê]ncia$/i, "DECISÃO DA PRESIDÊNCIA"]]) {
       const B = blocos(rx).filter(x => !/publicad[oa]s? na edi[cç][aã]o anterior/.test(flat(x.txt)));
       if (!B.length) continue;
-      const u = new Map(); for (const x of B) for (const r of refs(flat(x.txt.slice(x.txt.indexOf("\n") + 1)))) if (!u.has(r)) u.set(r, pagDe(x.a));
-      if (u.size) add({ b: faixa(B.flatMap(x => [pagDe(x.a), pagDe(x.b - 2)])), c: rot, e: u.size, j: [...u.keys()].map(ano4).join(" ou "), h: [...u].map(([k, p]) => `${ano4(k)} – pág ${p}`).join("\n"), nb: B.map(x => x.txt.trim()).join("\n\n") });
+      // no despacho, o pedido de retirada de tramitação não é cadastrado: o lançamento vai na proposição retirada (linha própria, sem o RQN)
+      const u = new Map(), ret = new Map();
+      for (const x of B) {
+        const corpo = flat(x.txt.slice(x.txt.indexOf("\n") + 1));
+        const partes = rot === "DESPACHO DE REQUERIMENTOS" ? corpo.split(/(?=\bRequerimentos? n[º°o]s?\s)/) : [corpo];
+        for (const pt of partes) {
+          const eRet = rot === "DESPACHO DE REQUERIMENTOS" && /retirada de tramita[cç][aã]o/i.test(pt);
+          for (const r of refs(pt)) { if (eRet && /^RQN /.test(r)) continue; const alvo = eRet ? ret : u; if (!alvo.has(r)) alvo.set(r, pagDe(x.a)); }
+        }
+      }
+      const bb = faixa(B.flatMap(x => [pagDe(x.a), pagDe(x.b - 2)])), nb = B.map(x => x.txt.trim()).join("\n\n");
+      if (u.size) add({ b: bb, c: rot, e: u.size, j: [...u.keys()].map(ano4).join(" ou "), h: [...u].map(([k, p]) => `${ano4(k)} – pág ${p}`).join("\n"), nb });
+      if (ret.size) add({ b: bb, c: rot + ", RETIRADA DE TRAMITAÇÃO", e: ret.size, j: [...ret.keys()].map(ano4).join(" ou "), h: [...ret].map(([k, p]) => `${ano4(k)} – pág ${p}`).join("\n"), nb });
     }
     // VOTAÇÕES NOMINAIS (mesma regra do extrator: manual GGA 4.12)
     { const vn = (gruposDL || []).find(g => g.desc === "VOTAÇÕES NOMINAIS");
