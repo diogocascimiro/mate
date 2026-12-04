@@ -13,6 +13,10 @@ function prazoRqc() {
   ss.getSheets().forEach(sh => {
     const m = sh.getName().match(/^(\d{1,2})\/(\d{1,2})$/);
     if (!m) return;
+    // só abre as abas dos últimos dias (ler as 200+ abas do ano estourava o tempo máximo de execução)
+    let dAba = new Date(hoje.getFullYear(), +m[2] - 1, +m[1]);
+    if (dAba > hoje) dAba = new Date(hoje.getFullYear() - 1, +m[2] - 1, +m[1]);
+    if (dAba < limite) return;
     const last = sh.getLastRow(); if (last < 6) return;
     const vals = sh.getRange(1, 1, last, 9).getValues();
     const disp = sh.getRange(1, 1, last, 3).getDisplayValues();
