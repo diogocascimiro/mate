@@ -171,11 +171,19 @@ export function planilhaDL(linhas){
       const sg = sigla(cab[1]), dt = `${+cab[2]}/${+cab[3]}`, pg = pagDe(a), cabTxt = f.slice(0, f.indexOf(" Às ") > 0 ? f.indexOf(" Às ") : 160);
       const rec = [];
       for (const r of f.matchAll(/(É recebido pela presidência, submetido a votação e aprovado o Requerimento(?: em Comissão)? nº ([\d.]+)\/(\d{4}).*?)(?= Cumprida| É recebido| São recebidos| Em seguida|$)/g)) rec.push({ trecho: r[1], ns: [[num(r[2]), r[3]]] });
-      for (const r of f.matchAll(/(São recebidos pela presidência, submetidos a votação, cada um por sua vez, e aprovados os seguintes requerimentos:.*?)(?= Cumprida| Em seguida| É recebido|$)/g))
+      for (const r of f.matchAll(/(São recebidos pela presidência, submetidos a votação, cada um por sua vez, e aprovados os seguintes requerimentos:.*?)(?= Cumprida| Em seguida| É recebido| São recebidos|$)/g))
         rec.push({ trecho: r[1], ns: [...r[1].matchAll(/nº (\d{1,2}\.\d{3})\/(\d{4})/g)].map(x => [num(x[1]), x[2]]) });
       const ns = rec.flatMap(r => r.ns);
       if (ns.length) add({ b: faixa([pg, pagDe(ini + m.index + m[0].length - 2)]), c: `REQUERIMENTOS DE COMISSÃO: ${sg}, ${dt} - RECEBIDOS E APROVADOS`, e: ns.length,
         j: ns.map(([n, y]) => `RQC ${n} ${y}`).join(" ou "), h: ns.map(([n, y]) => `RQC ${n} ${y}`).join("\n"), nb: cabTxt + "\n(...)\n" + rec.map(r => r.trecho).join("\n") });
+      // recebidos para posterior apreciação (sem votação na reunião)
+      const recP = [];
+      for (const r of f.matchAll(/(É recebido pela presidência, para posterior apreciação, o Requerimento(?: em Comissão)? nº ([\d.]+)\/(\d{4}).*?)(?= Cumprida| É recebido| São recebidos| Em seguida|$)/g)) recP.push({ trecho: r[1], ns: [[num(r[2]), r[3]]] });
+      for (const r of f.matchAll(/(São recebidos pela presidência, para posterior apreciação, os seguintes requerimentos:.*?)(?= Cumprida| Em seguida| É recebido| São recebidos|$)/g))
+        recP.push({ trecho: r[1], ns: [...r[1].matchAll(/nº (\d{1,2}\.\d{3})\/(\d{4})/g)].map(x => [num(x[1]), x[2]]) });
+      const nsP = recP.flatMap(r => r.ns);
+      if (nsP.length) add({ b: faixa([pg, pagDe(ini + m.index + m[0].length - 2)]), c: `REQUERIMENTOS DE COMISSÃO: ${sg}, ${dt} - RECEBIDOS`, e: nsP.length,
+        j: nsP.map(([n, y]) => `RQC ${n} ${y}`).join(" ou "), h: nsP.map(([n, y]) => `RQC ${n} ${y}`).join("\n"), nb: cabTxt + "\n(...)\n" + recP.map(r => r.trecho).join("\n") });
       for (const r of f.matchAll(/((?:Em seguida, )?é aprovado o relatório da visita (?:a|ao|à|aos|às) .*?realizada em (\d{1,2})\/(\d{1,2})\/(\d{4})\.)/gi))
         add({ b: faixa([pg, pagDe(ini + m.index + m[0].length - 2)]), c: `REQUERIMENTOS DE COMISSÃO: ${sg}, ${dt} - RELATÓRIO`, e: 1, j: "{VISITA}", h: "{VISITA}", nb: cabTxt + "\n(...)\n" + r[1], visita: { sigla: sg, data: `${r[4]}-${r[3].padStart(2, "0")}-${r[2].padStart(2, "0")}` } });
     } }
