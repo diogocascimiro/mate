@@ -373,17 +373,15 @@ export function planilhaDL(linhas){
     const tits = [...s.txt.matchAll(RE_TIT)];
     tits.forEach((m, i) => {
       const p = pagDe(s.a + m.index), k = `${TPE[m[1]]} ${num(m[2])} ${m[3]}`;
-      if (!L.some(x => x.k === k)) L.push({ k, p });
-      // errata de mensagem que corrige o despacho ("Anexe-se ao Projeto de Lei Complementar nº 71/2025"): o lançamento
-      // também é feito na proposição indicada no "leia-se", porque a mensagem tramita dentro dela
+      // errata de mensagem: a mensagem não é processo no Silegis, tramita dentro da proposição a que foi anexada.
+      // O lançamento vai em cada proposição citada na errata ("onde se lê ... PLC 72/2025", "leia-se ... PLC 71/2025")
       if (TPE[m[1]] === "MSG") {
         const corpo = s.txt.slice(m.index + m[0].length, i + 1 < tits.length ? tits[i + 1].index : undefined);
-        const li = corpo.search(/leia-se/i);
-        if (li >= 0) for (const r of corpo.slice(li).matchAll(/(Projeto de Lei Complementar|Projeto de Lei|Projeto de Resolução|Proposta de Emenda à Constituição)\s+nº\s+([\d.]+)\/(\d{4})/gi)) {
-          const kr = `${TPE[r[1].toUpperCase()]} ${num(r[2])} ${r[3]}`;
-          if (!L.some(x => x.k === kr)) L.push({ k: kr, p });
-        }
+        const cit = [...corpo.matchAll(/(Projeto de Lei Complementar|Projeto de Lei|Projeto de Resolução|Proposta de Emenda à Constituição)\s+nº\s+([\d.]+)\/(\d{4})/gi)]
+          .map(r => `${TPE[r[1].toUpperCase()]} ${num(r[2])} ${r[3]}`);
+        if (cit.length) { for (const kr of cit) if (!L.some(x => x.k === kr)) L.push({ k: kr, p }); return; }
       }
+      if (!L.some(x => x.k === k)) L.push({ k, p });
     });
     if (L.length) add({ b: faixa(L.map(x => x.p)), c: "ERRATAS", e: L.length, j: L.map(x => `${x.k} e pág ${x.p}`).join(" ou "), h: L.map(x => `${x.k} – pág ${x.p}`).join("\n"), nb: s.txt.trim().slice(0, 3000) });
   } }
