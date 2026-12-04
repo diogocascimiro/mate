@@ -89,6 +89,10 @@ function dlPreencher_(sh, isoEscolhida) {
     return;
   }
   let modelo = dlModelo_(sh, vals);                  // linha comum já pronta da aba (formato e fórmulas)
+  // molde da fórmula do A e das listas de F e G: 1ª linha da seção do DL que tem a fórmula no A
+  let refDL = 0;
+  { const fa = sh.getRange(ini + 2, 1, Math.max(fim - ini - 1, 1), 1).getFormulas();
+    for (let k = 0; k < fa.length; k++) if (fa[k][0]) { refDL = ini + 2 + k; break; } }
   const linhas = [].concat.apply([], dados.edicoes.map(function (e) { return e.linhas || []; }));
   const usadas = {};
   let preenchidas = 0, criadas = 0, brancas = 0;
@@ -131,7 +135,7 @@ function dlPreencher_(sh, isoEscolhida) {
     }
     usadas[alvo] = true;
     const row = alvo + 1;
-    if (nova) dlMontarLinha_(sh, row, modelo, L, par ? linhaPar : null);
+    if (nova) dlMontarLinha_(sh, row, modelo, L, par ? linhaPar : null, refDL);
     const v = sh.getRange(row, 1, 1, 10).getDisplayValues()[0];
     let mexeu = nova;
     if (parcial) {                                      // completa o nome (C) e a subdivisão (D) como no DL
@@ -182,7 +186,7 @@ function dlModelo_(sh, vals) {
 
 // Monta o bloco B–N de uma linha nova (ou em branco) e completa as fórmulas P em diante.
 // F, G e H entram com "?" (pendente); o checkbox fica só no I. impl = [F, G] da linha de pareceres de origem, quando houver.
-function dlMontarLinha_(sh, row, modelo, L, impl) {
+function dlMontarLinha_(sh, row, modelo, L, impl, refDL) {
   const larg = sh.getMaxColumns();
   if (modelo && modelo !== row) {
     sh.getRange(row, 1, 1, larg).breakApart();
@@ -196,6 +200,10 @@ function dlMontarLinha_(sh, row, modelo, L, impl) {
   const f = impl && impl[0] ? impl[0] : '?', g = impl && impl[1] ? impl[1] : '?';
   sh.getRange(row, 2, 1, 8).setValues([[L.b || '', L.c || '', L.d || '', L.e || '', f, g, '?', false]]);   // B–I
   sh.getRange(row, 3).setHorizontalAlignment('left');
+  if (refDL && refDL !== row) {                       // fórmula do A e listas (dropdown) de F e G iguais às das linhas do DL
+    sh.getRange(refDL, 1).copyTo(sh.getRange(row, 1), SpreadsheetApp.CopyPasteType.PASTE_FORMULA, false);
+    sh.getRange(refDL, 6, 1, 2).copyTo(sh.getRange(row, 6, 1, 2), SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
+  }
   sh.getRange(row, 10).setValue(L.j && !/(^|\s)\?(\s|$)/.test(L.j) ? L.j : '');
   sh.getRange(row, 2).clearNote(); sh.getRange(row, 8).clearNote();
 }
