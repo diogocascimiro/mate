@@ -295,7 +295,7 @@ export function planilhaDL(linhas){
       const a = s.a + m.index, fimB = k + 1 < ms.length ? ms[k + 1].index : s.txt.length;
       const bl = s.txt.slice(m.index, fimB), f = flat(bl);
       const com = (bl.split("\n")[1] || "").trim();
-      const sala = (f.match(/Sala das Comissões, ([^.]*)\. (.*?)\.(?= |$)/) || []);
+      const sala = (f.match(/Sala (?:das Comissões|de Reuniões da Mesa da Assembleia|das Reuniões)[^,]*, ([^.]*)\. (.*?)\.(?= |$)/) || []);   // parecer da Mesa: "Sala de Reuniões da Mesa da Assembleia"
       const rel = sala[2] ? ((sala[2].match(/([^–]*?), (?:presidente e )?relatora?/) || [, "?"])[1].trim()) : "?";
       const rf = /REDAÇÃO FINAL/.test(m[1]);
       const conc = rf ? (f.match(/(O Projeto .*?)(?= Vem agora|$)/) || [, ""])[1] : (f.match(/Conclus[ãa]o (.*?)(?= SUBSTITUTIVO Nº| Sala das Comissões|$)/) || [, ""])[1];
