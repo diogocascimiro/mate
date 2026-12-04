@@ -304,7 +304,7 @@ export function planilhaDL(linhas){
       const turno = /2º turno/.test(m[4]) ? "2º turno" : "1º turno";
       const comissao = (m[4].match(/esta (Comissão de [^,]+?)(,| opinou| emit)/) || [, ""])[1];
       add({ b: faixa([pagDe(a), pagDe(a + m[0].length - 2)]), c: "PARECERES - " + (tp === "PLC" ? "PROJETOS DE LEI COMPLEMENTAR" : "PROJETOS DE LEI"), d: turno, e: 1,
-        j: `${tp} ${num(m[2])} ${m[3]} e pág ${pagDe(a)} mesmo ${comCurta(comissao)} mesmo ${m[6].trim()} mesmo ${dataBR(m[5])} mesmo ${sub ? "aprovação na forma do substitutivo " + sub[1] : "aprovação"}`,
+        j: `${tp} ${num(m[2])} ${m[3]} e pág ${pagDe(a)} mesmo Plenário mesmo ${m[6].trim()} mesmo ${dataBR(m[5])} mesmo ${sub ? "aprovação na forma do substitutivo " + sub[1] : "aprovação"}`,
         h: `${tp} ${num(m[2])} ${m[3]} – pág ${pagDe(a)} – parecer de Plenário – relator ${m[6].trim()}`, nb: m[0].split("\n")[0] + "\nConclusão\n" + c + "\nSala das Reuniões, " + m[5] + "\n" + m[6] + ", relator." });
     }
   } }
