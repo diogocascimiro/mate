@@ -126,7 +126,7 @@ export function planilhaDL(linhas){
         for (const tp of ["PLC", "PRE", "PEC", "PL"]) for (const cat of ["COMISSÕES TEMÁTICAS", "MESA DA ASSEMBLEIA", "ANEXADOS"]) {
           const L = its.filter(x => x.tp === tp && x.cat === cat); if (!L.length) continue;
           add({ b: faixa([L[0].p, L[L.length - 1].pf]), c: `APRESENTAÇÃO DE PROPOSIÇÕES: ${NOME[tp]} - ${cat}`, e: cat === "ANEXADOS" ? 2 * L.length : L.length,
-            j: L.map(x => `${tp} ${x.n} ${x.ano} e pág ${x.p}`).join(" ou "),
+            j: L.map(x => cat === "ANEXADOS" && x.princ ? `${tp} ${x.n} ${x.ano} e ${ano4(x.princ)}` : `${tp} ${x.n} ${x.ano} e pág ${x.p}`).join(" ou "),   // anexados: "anexado e principal" (a busca confere os dois)
             h: L.map(x => `${tp} ${x.n} ${x.ano} – pág ${x.p}` + (x.princ ? ` – anexado ao ${ano4(x.princ)}` : "")).join("\n"),
             nb: L.map(x => x.cab + "\n(...)\n– " + x.desp).join("\n\n") });
         }
