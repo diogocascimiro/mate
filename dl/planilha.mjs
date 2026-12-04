@@ -351,6 +351,14 @@ export function planilhaDL(linhas){
       add({ b: faixa([pagDe(a), pagDe(s.b - 2)]), c: `RELATÓRIO DE VISITA: ${sigla(m[1])}, ${dia}`, e: 1, j: `RQC ${num(m[2])} ${m[3]}`, h: `RQC ${num(m[2])} ${m[3]}`, nb: s.txt.slice(m.index, m.index + 900).trim() + "\n(...)" });
     }
   } }
+  // 11. ERRATAS: uma por matéria ("PROJETO DE RESOLUÇÃO Nº 148/2026", "MENSAGEM Nº 304/2026"...)
+  { const s = secao("ERRATAS"); if (s) {
+    const TPE = { "PROJETO DE LEI COMPLEMENTAR": "PLC", "PROJETO DE LEI": "PL", "PROJETO DE RESOLUÇÃO": "PRE", "PROPOSTA DE EMENDA À CONSTITUIÇÃO": "PEC", "REQUERIMENTO": "RQN", "REQUERIMENTO DE COMISSÃO": "RQC", "MENSAGEM": "MSG", "VETO": "VET" };
+    const L = [];
+    for (const m of s.txt.matchAll(/^(PROJETO DE LEI COMPLEMENTAR|PROJETO DE LEI|PROJETO DE RESOLUÇÃO|PROPOSTA DE EMENDA À CONSTITUIÇÃO|REQUERIMENTO DE COMISSÃO|REQUERIMENTO|MENSAGEM|VETO) Nº ([\d.]+)\/(\d{4})$/gm))
+      L.push({ k: `${TPE[m[1]]} ${num(m[2])} ${m[3]}`, p: pagDe(s.a + m.index) });
+    if (L.length) add({ b: faixa(L.map(x => x.p)), c: "ERRATAS", e: L.length, j: L.map(x => `${x.k} e pág ${x.p}`).join(" ou "), h: L.map(x => `${x.k} – pág ${x.p}`).join("\n"), nb: s.txt.trim().slice(0, 3000) });
+  } }
   for (const o of out) if (o.nb.length > 45000) o.nb = o.nb.slice(0, 45000) + "\n(...)";
   return { linhas: out, pendentes: pend };
 }
