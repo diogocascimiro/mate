@@ -137,6 +137,9 @@ export function planilhaDL(linhas){
       for (const ln of bl.txt.split("\n")) {
         if (/^REQUERIMENTOS?$/.test(ln.trim())) base = "RQN"; else if (/^PROJETOS? DE LEI COMPLEMENTAR$/.test(ln.trim())) base = "PLC"; else if (/^PROJETOS? DE LEI$/.test(ln.trim())) base = "PL";
         const m = ln.match(/^Nº ([\d.]+)\/(\d{4}),/); if (m) L.push({ k: `${base} ${num(m[1])} ${m[2]}`, p: pagDe(bl.a + bl.txt.indexOf(ln)) });
+        // uma proposição só: "REQUERIMENTO Nº 20.557/2026" (título da própria proposição)
+        const u = ln.trim().match(/^(REQUERIMENTO|PROJETO DE LEI COMPLEMENTAR|PROJETO DE LEI) Nº ([\d.]+)\/(\d{4})$/);
+        if (u) L.push({ k: `${/COMPLEMENTAR/.test(u[1]) ? "PLC" : /PROJETO/.test(u[1]) ? "PL" : "RQN"} ${num(u[2])} ${u[3]}`, p: pagDe(bl.a + bl.txt.indexOf(ln)) });
       }
       if (L.length) add({ b: faixa(L.map(x => x.p)), c: "PROPOSIÇÕES NÃO RECEBIDAS", e: L.length, j: L.map(x => `${x.k} e pág ${x.p}`).join(" ou "), h: L.map(x => `${x.k} – pág ${x.p}`).join("\n"), nb: bl.txt.trim() });
     } }
@@ -186,6 +189,18 @@ export function planilhaDL(linhas){
         j: nsP.map(([n, y]) => `RQC ${n} ${y}`).join(" ou "), h: nsP.map(([n, y]) => `RQC ${n} ${y}`).join("\n"), nb: cabTxt + "\n(...)\n" + recP.map(r => r.trecho).join("\n") });
       for (const r of f.matchAll(/((?:Em seguida, )?é aprovado o relatório da visita (?:a|ao|à|aos|às) .*?realizada em (\d{1,2})\/(\d{1,2})\/(\d{4})\.)/gi))
         add({ b: faixa([pg, pagDe(ini + m.index + m[0].length - 2)]), c: `REQUERIMENTOS DE COMISSÃO: ${sg}, ${dt} - RELATÓRIO`, e: 1, j: "{VISITA}", h: "{VISITA}", nb: cabTxt + "\n(...)\n" + r[1], visita: { sigla: sg, data: `${r[4]}-${r[3].padStart(2, "0")}-${r[2].padStart(2, "0")}` } });
+    } }
+  // 4b. DECISÃO DA PRESIDÊNCIA publicada solta (fora da ata de Plenário): título em maiúsculas, em negrito
+  { const vistos = new Set();
+    for (const m of full.matchAll(/^DECISÃO DA PRESIDÊNCIA\n/gm)) {
+      if (!negrito.has(m.index) || m.index < fimSumario) continue;
+      let a = m.index; while (full.startsWith("DECISÃO DA PRESIDÊNCIA\n", a + 23)) a += 23;   // título repetido
+      if (vistos.has(a)) continue; vistos.add(a);
+      const corpo0 = a + 23, prox = negritos(corpo0, full.length).find(x => /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9ºª ,.–-]{6,}$/.test(x.t) && x.t !== "DECISÃO DA PRESIDÊNCIA");
+      const b = prox ? prox.pos : Math.min(full.length, corpo0 + 3000), txt = full.slice(m.index, b);
+      const u = new Map(); for (const r of refs(flat(full.slice(corpo0, b)))) if (!u.has(r)) u.set(r, pagDe(corpo0));
+      if (u.size) add({ b: faixa([pagDe(m.index), pagDe(b - 2)]), c: "DECISÃO DA PRESIDÊNCIA", e: u.size,
+        j: [...u].map(([k, p]) => `${ano4(k)} e pág ${p}`).join(" ou "), h: [...u].map(([k, p]) => `${ano4(k)} – pág ${p}`).join("\n"), nb: txt.trim() });
     } }
   // 5. MATÉRIA DE REUNIÃO DO PLENÁRIO
   { const s = secao("MATÉRIA DE REUNIÃO DO PLENÁRIO"); if (s) {
