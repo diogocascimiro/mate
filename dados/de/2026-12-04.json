@@ -9,28 +9,28 @@
      "prop": "LEI 26104/2026",
      "pag": 1,
      "norma": "Lei 26104 2026",
-     "status": "aguardando",
-     "mate": "",
-     "origem": ""
+     "status": "ok",
+     "mate": "Lei 26104 publicada no Diário do Executivo em 4 12 2026",
+     "origem": "PL 6220/2026"
     },
     {
      "prop": "LEI 26103/2026",
      "pag": 1,
      "norma": "Lei 26103 2026",
-     "status": "aguardando",
-     "mate": "",
-     "origem": ""
+     "status": "ok",
+     "mate": "Lei 26103 publicada no Diário do Executivo em 4 12 2026",
+     "origem": "PL 4370/2025"
     },
     {
      "prop": "LEI 26102/2026",
      "pag": 1,
      "norma": "Lei 26102 2026",
-     "status": "aguardando",
-     "mate": "",
-     "origem": ""
+     "status": "ok",
+     "mate": "Lei 26102 publicada no Diário do Executivo em 4 12 2026",
+     "origem": "PL 4987/2025"
     }
    ]
   }
  ],
- "conferido_em": "2026-12-04T14:13:23.680Z"
+ "conferido_em": "2026-12-04T16:10:12.118Z"
 }
