@@ -1,0 +1,24 @@
+{
+ "versao": 27,
+ "id": "2691440",
+ "data": "2026-12-03",
+ "url": "https://mediaserver.almg.gov.br/acervo/691/440/2691440.pdf",
+ "obs": "",
+ "paginas": 1,
+ "extraido_em": "2026-12-04T12:08:16.390Z",
+ "grupos": [
+  {
+   "desc": "ERRATAS",
+   "pag": "1",
+   "props": [],
+   "erratas": [
+    {
+     "titulo": "",
+     "texto": "",
+     "pag": 1
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-04T12:09:05.677Z"
+}

@@ -1,0 +1,1711 @@
+{
+ "versao": 27,
+ "id": "2691434",
+ "data": "2026-12-04",
+ "url": "https://mediaserver.almg.gov.br/acervo/691/434/2691434.pdf",
+ "obs": "",
+ "paginas": 114,
+ "extraido_em": "2026-12-04T12:08:19.024Z",
+ "grupos": [
+  {
+   "desc": "PROPOSIÇÕES DE LEI",
+   "pag": "2 - 6",
+   "props": [
+    {
+     "prop": "PL 2461/2024",
+     "pag": 2,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 2",
+     "origem": "Proposição de Lei 27102"
+    },
+    {
+     "prop": "PL 3285/2025",
+     "pag": 2,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 2",
+     "origem": "Proposição de Lei 27103"
+    },
+    {
+     "prop": "PL 4695/2025",
+     "pag": 2,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 2",
+     "origem": "Proposição de Lei 27104"
+    },
+    {
+     "prop": "PL 5486/2026",
+     "pag": 3,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 3",
+     "origem": "Proposição de Lei 27105"
+    },
+    {
+     "prop": "PL 5496/2026",
+     "pag": 3,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 3",
+     "origem": "Proposição de Lei 27106"
+    },
+    {
+     "prop": "PL 5633/2026",
+     "pag": 3,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 3",
+     "origem": "Proposição de Lei 27107"
+    },
+    {
+     "prop": "PL 4325/2025",
+     "pag": 4,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 4",
+     "origem": "Proposição de Lei 27108"
+    },
+    {
+     "prop": "PL 5443/2026",
+     "pag": 4,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 4",
+     "origem": "Proposição de Lei 27109"
+    },
+    {
+     "prop": "PL 5270/2026",
+     "pag": 4,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 4",
+     "origem": "Proposição de Lei 27110"
+    },
+    {
+     "prop": "PL 4830/2025",
+     "pag": 5,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 5",
+     "origem": "Proposição de Lei 27111"
+    },
+    {
+     "prop": "PL 5714/2026",
+     "pag": 5,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 5",
+     "origem": "Proposição de Lei 27112"
+    },
+    {
+     "prop": "PL 5866/2026",
+     "pag": 5,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 5",
+     "origem": "Proposição de Lei 27113"
+    },
+    {
+     "prop": "PL 3573/2025",
+     "pag": 6,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 6",
+     "origem": "Proposição de Lei 27114"
+    }
+   ]
+  },
+  {
+   "desc": "OFÍCIOS - OUTROS",
+   "pag": "8",
+   "props": [
+    {
+     "prop": "PLC 118/2026",
+     "pag": 8,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 8"
+    }
+   ]
+  },
+  {
+   "desc": "OFÍCIOS - REQUERIMENTOS",
+   "pag": "8",
+   "props": [
+    {
+     "prop": "RQN 5131/2023",
+     "pag": 8,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 8"
+    },
+    {
+     "prop": "RQN 12331/2025",
+     "pag": 8,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 8"
+    },
+    {
+     "prop": "RQN 19407/2026",
+     "pag": 8,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 8"
+    },
+    {
+     "prop": "RQN 19408/2026",
+     "pag": 8,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 8"
+    },
+    {
+     "prop": "RQN 19965/2026",
+     "pag": 8,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 8"
+    }
+   ]
+  },
+  {
+   "desc": "OFÍCIOS - PROJETOS DE LEI",
+   "pag": "8",
+   "props": [
+    {
+     "prop": "PL 6310/2026",
+     "pag": 8,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 8"
+    }
+   ]
+  },
+  {
+   "desc": "APRESENTAÇÃO DE PROPOSIÇÕES: PROJETOS DE LEI",
+   "pag": "9 - 18",
+   "props": [
+    {
+     "prop": "PL 6331/2026",
+     "pag": 9,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 9"
+    },
+    {
+     "prop": "PL 6332/2026",
+     "pag": 10,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 10"
+    },
+    {
+     "prop": "PL 6333/2026",
+     "pag": 11,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 11"
+    },
+    {
+     "prop": "PL 6335/2026",
+     "pag": 12,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 12"
+    },
+    {
+     "prop": "PL 6339/2026",
+     "pag": 14,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 14"
+    },
+    {
+     "prop": "PL 6343/2026",
+     "pag": 14,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 14"
+    },
+    {
+     "prop": "PL 6344/2026",
+     "pag": 16,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6352/2026",
+     "pag": 18,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6370/2026",
+     "pag": 18,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "VOTAÇÕES NOMINAIS",
+   "pag": "20 - 59",
+   "props": [
+    {
+     "prop": "PL 5234/2026",
+     "pag": 20,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PRE 135/2026",
+     "pag": 26,
+     "status": "ok",
+     "mate": "Publicada no DL em 4 12 2026, pág 1"
+    },
+    {
+     "prop": "PRE 143/2026",
+     "pag": 28,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PLC 71/2025",
+     "pag": 30,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PLC 120/2026",
+     "pag": 31,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5654/2026",
+     "pag": 33,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 2987/2024",
+     "pag": 35,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3597/2022",
+     "pag": 37,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 71/2023",
+     "pag": 38,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 1824/2023",
+     "pag": 40,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 1947/2024",
+     "pag": 42,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3307/2025",
+     "pag": 43,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3360/2025",
+     "pag": 45,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3531/2025",
+     "pag": 46,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4290/2025",
+     "pag": 47,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4446/2025",
+     "pag": 49,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4926/2025",
+     "pag": 51,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6220/2026",
+     "pag": 52,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 2380/2024",
+     "pag": 54,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3662/2025",
+     "pag": 56,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4783/2025",
+     "pag": 57,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5549/2026",
+     "pag": 59,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: ADMINISTRAÇÃO PÚBLICA, 17/11",
+   "pag": "70",
+   "props": [
+    {
+     "prop": "RQC 23978/2026",
+     "pag": 70,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: TRABALHO, DA PREVIDÊNCIA E DA ASSISTÊNCIA SOCIAL, 26/11",
+   "pag": "70 - 71",
+   "props": [
+    {
+     "prop": "RQC 24163/2026",
+     "pag": 70,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24164/2026",
+     "pag": 70,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24168/2026",
+     "pag": 71,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24169/2026",
+     "pag": 71,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24170/2026",
+     "pag": 71,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: EDUCAÇÃO, CIÊNCIA E TECNOLOGIA, ",
+   "pag": "72",
+   "props": [
+    {
+     "prop": "RQC 24080/2026",
+     "pag": 72,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: ADMINISTRAÇÃO PÚBLICA, ",
+   "pag": "75 - 76",
+   "props": [
+    {
+     "prop": "RQC 22312/2026",
+     "pag": 75,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 22313/2026",
+     "pag": 75,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 22314/2026",
+     "pag": 75,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24201/2026",
+     "pag": 76,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24202/2026",
+     "pag": 76,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: SAÚDE, 02/12",
+   "pag": "77",
+   "props": [
+    {
+     "prop": "RQC 24148/2026",
+     "pag": 77,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24187/2026",
+     "pag": 77,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24190/2026",
+     "pag": 77,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24206/2026",
+     "pag": 77,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: TRABALHO, DA PREVIDÊNCIA E DA ASSISTÊNCIA SOCIAL, 02/12",
+   "pag": "78 - 79",
+   "props": [
+    {
+     "prop": "RQC 24171/2026",
+     "pag": 78,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24172/2026",
+     "pag": 78,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24173/2026",
+     "pag": 78,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24225/2026",
+     "pag": 78,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24226/2026",
+     "pag": 79,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24227/2026",
+     "pag": 79,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24228/2026",
+     "pag": 79,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24229/2026",
+     "pag": 79,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24234/2026",
+     "pag": 79,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24235/2026",
+     "pag": 79,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: DIREITOS HUMANOS, 02/12",
+   "pag": "80 - 81",
+   "props": [
+    {
+     "prop": "RQC 24259/2026",
+     "pag": 80,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24262/2026",
+     "pag": 81,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24263/2026",
+     "pag": 81,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24264/2026",
+     "pag": 81,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24265/2026",
+     "pag": 81,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24266/2026",
+     "pag": 81,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: EDUCAÇÃO, CIÊNCIA E TECNOLOGIA, 03/12",
+   "pag": "83 - 84",
+   "props": [
+    {
+     "prop": "RQC 24176/2026",
+     "pag": 83,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24200/2026",
+     "pag": 83,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24208/2026",
+     "pag": 83,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24209/2026",
+     "pag": 83,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24210/2026",
+     "pag": 83,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24211/2026",
+     "pag": 83,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24212/2026",
+     "pag": 83,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24213/2026",
+     "pag": 83,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24214/2026",
+     "pag": 83,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24215/2026",
+     "pag": 84,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24230/2026",
+     "pag": 84,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24231/2026",
+     "pag": 84,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24232/2026",
+     "pag": 84,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24276/2026",
+     "pag": 84,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24277/2026",
+     "pag": 84,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24278/2026",
+     "pag": 84,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24279/2026",
+     "pag": 84,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 24280/2026",
+     "pag": 84,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "DECISÃO DA PRESIDÊNCIA",
+   "pag": "85",
+   "props": [
+    {
+     "prop": "PRE 143/2026",
+     "pag": 85,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "PARECERES",
+   "pag": "86 - 103",
+   "props": [
+    {
+     "prop": "PL 4529/2025",
+     "pag": 86,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PRE 116/2026",
+     "pag": 87,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5765/2026",
+     "pag": 88,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6113/2026",
+     "pag": 89,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4745/2025",
+     "pag": 90,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6015/2026",
+     "pag": 91,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6232/2026",
+     "pag": 93,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PLC 71/2025",
+     "pag": 94,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PLC 96/2026",
+     "pag": 99,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PLC 120/2026",
+     "pag": 101,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6209/2026",
+     "pag": 103,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "CORRESPONDÊNCIA: OFÍCIOS - PROJETOS DE LEI",
+   "pag": "105 - 106",
+   "props": [
+    {
+     "prop": "PL 1348/2023",
+     "pag": 105,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3525/2025",
+     "pag": 105,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3770/2025",
+     "pag": 105,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3805/2025",
+     "pag": 105,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3905/2025",
+     "pag": 105,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4044/2025",
+     "pag": 105,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4257/2025",
+     "pag": 105,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4736/2025",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4745/2025",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4917/2025",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5075/2026",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5394/2026",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5395/2026",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5411/2026",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5732/2026",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5935/2026",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6032/2026",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6048/2026",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6101/2026",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6161/2026",
+     "pag": 106,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "CORRESPONDÊNCIA: OFÍCIOS - OUTROS",
+   "pag": "106",
+   "props": [
+    {
+     "prop": "PLC 118/2026",
+     "pag": 106,
+     "status": "ok",
+     "mate": "Publicado no DL em 4 12 2026, pág 8"
+    }
+   ]
+  },
+  {
+   "desc": "CORRESPONDÊNCIA: OFÍCIOS - REQUERIMENTOS",
+   "pag": "107 - 113",
+   "props": [
+    {
+     "prop": "RQN 13533/2025",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 16094/2025",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 17683/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 18080/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19173/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19368/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19369/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19370/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19371/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19372/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19373/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19374/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19375/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19376/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19377/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19378/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19379/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19380/2026",
+     "pag": 107,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19381/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19387/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19388/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19440/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19441/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19442/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19443/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19444/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19447/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19448/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19449/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19451/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19452/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19455/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19456/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19457/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19458/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19459/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19464/2026",
+     "pag": 108,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19465/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19467/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19468/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19469/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19470/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19471/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19474/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19477/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19488/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19495/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19499/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19502/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19503/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19509/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19513/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19516/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19534/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19535/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19536/2026",
+     "pag": 109,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19537/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19538/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19540/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19542/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19543/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19544/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19545/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19546/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19558/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19591/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19594/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19598/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19605/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19608/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19609/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19610/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19615/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19616/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19618/2026",
+     "pag": 110,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19619/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19621/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19622/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19623/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19624/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19626/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19627/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19628/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19632/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19633/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19634/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19636/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19637/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19639/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19642/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19643/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19645/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19647/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19648/2026",
+     "pag": 111,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19652/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19660/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19666/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19679/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19682/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19684/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19688/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19689/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19690/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19692/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19693/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19697/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19700/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19702/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19704/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19705/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19706/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19716/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19750/2026",
+     "pag": 112,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19753/2026",
+     "pag": 113,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19754/2026",
+     "pag": 113,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19764/2026",
+     "pag": 113,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19770/2026",
+     "pag": 113,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19783/2026",
+     "pag": 113,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19932/2026",
+     "pag": 113,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19945/2026",
+     "pag": 113,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 19962/2026",
+     "pag": 113,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQN 20084/2026",
+     "pag": 113,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "ERRATAS",
+   "pag": "114",
+   "props": [
+    {
+     "prop": "PRE 148/2026",
+     "pag": 114,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "MSG 304/2026",
+     "pag": 114,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PLC 71/2025",
+     "pag": 114,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ],
+   "erratas": [
+    {
+     "titulo": "PROJETO DE RESOLUÇÃO Nº 148/2026",
+     "texto": "Na publicação da matéria em epígrafe, na edição de 3/12/2026, na pág. 33, no fecho, após a data, acrescente-se o seguinte: “Mesa da Assembleia”.",
+     "pag": 114
+    },
+    {
+     "titulo": "MENSAGEM Nº 304/2026",
+     "texto": "Na publicação da matéria em epígrafe, na edição de 3/12/2026, na pág. 153, no despacho, onde se lê: “– Anexe-se ao Projeto de Lei Complementar nº 72/2025.”, leia-se: “– Anexe-se ao Projeto de Lei Complementar nº 71/2025.”.",
+     "pag": 114
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-04T12:14:32.130Z"
+}
