@@ -96,10 +96,11 @@ export function planilhaDL(linhas){
           const alvo = refs(m[1].replace(/\s+/g, " "));
           if (!alvo.length || /publicad[oa] na edi[cç][aã]o anterior/.test(m[0])) continue;
           const pos = bl.a + bl.txt.indexOf("\n") + 1 + m.index + m[0].length - 2;
-          docs.push({ p: pagDe(pos), alvo: alvo[0], txt: flat(m[0]) });
+          // "Anexe-se aos Requerimentos nºs 19.407 e 19.408/2026": um lançamento em cada proposição
+          for (const al of new Set(alvo)) docs.push({ p: pagDe(pos), alvo: al, txt: flat(m[0]) });
         }
       }
-      for (const [rot, rx] of [["OFÍCIOS - PROJETOS DE LEI", /^(PL|PLC|PRE|PEC) /], ["OFÍCIOS - REQUERIMENTOS", /^(RQN|RQC) /]]) {
+      for (const [rot, rx] of [["OFÍCIOS - PROJETOS DE LEI COMPLEMENTAR", /^PLC /], ["OFÍCIOS - REQUERIMENTOS", /^(RQN|RQC) /], ["OFÍCIOS - PROJETOS DE LEI", /^(PL|PRE|PEC) /]]) {
         const D = docs.filter(d => rx.test(d.alvo)); if (!D.length) continue;
         const u = new Map(); for (const d of D) if (!u.has(d.alvo)) u.set(d.alvo, d.p);
         add({ b: faixa(D.map(d => d.p)), c: rot, e: D.length, j: [...u].map(([k, p]) => `${ano4(k)} e pág ${p}`).join(" ou "),
@@ -186,7 +187,7 @@ export function planilhaDL(linhas){
       const rec = [];
       for (const r of f.matchAll(/(É recebido pela presidência, submetido a votação e aprovado o Requerimento(?: em Comissão)? nº ([\d.]+)\/(\d{4}).*?)(?= Cumprida| É recebido| São recebidos| Em seguida|$)/g)) rec.push({ trecho: r[1], ns: [[num(r[2]), r[3]]] });
       for (const r of f.matchAll(/(São recebidos pela presidência, submetidos a votação, cada um por sua vez, e aprovados os seguintes requerimentos:.*?)(?= Cumprida| Em seguida| É recebido| São recebidos|$)/g))
-        rec.push({ trecho: r[1], ns: [...r[1].matchAll(/nº (\d{1,2}\.\d{3})\/(\d{4})/g)].map(x => [num(x[1]), x[2]]) });
+        rec.push({ trecho: r[1], ns: [...r[1].matchAll(/[:;]\s*nº (\d{1,3}(?:\.\d{3})*)\/(\d{4})/g)].map(x => [num(x[1]), x[2]]) });
       const ns = rec.flatMap(r => r.ns);
       if (ns.length) add({ b: faixa([pg, pagDe(ini + m.index + m[0].length - 2)]), c: `REQUERIMENTOS DE COMISSÃO: ${sg}, ${dt} - RECEBIDOS E APROVADOS`, e: ns.length,
         j: ns.map(([n, y]) => `RQC ${n} ${y}`).join(" ou "), h: ns.map(([n, y]) => `RQC ${n} ${y}`).join("\n"), nb: cabTxt + "\n(...)\n" + rec.map(r => r.trecho).join("\n") });
@@ -194,7 +195,7 @@ export function planilhaDL(linhas){
       const recP = [];
       for (const r of f.matchAll(/(É recebido pela presidência, para posterior apreciação, o Requerimento(?: em Comissão)? nº ([\d.]+)\/(\d{4}).*?)(?= Cumprida| É recebido| São recebidos| Em seguida|$)/g)) recP.push({ trecho: r[1], ns: [[num(r[2]), r[3]]] });
       for (const r of f.matchAll(/(São recebidos pela presidência, para posterior apreciação, os seguintes requerimentos:.*?)(?= Cumprida| Em seguida| É recebido| São recebidos|$)/g))
-        recP.push({ trecho: r[1], ns: [...r[1].matchAll(/nº (\d{1,2}\.\d{3})\/(\d{4})/g)].map(x => [num(x[1]), x[2]]) });
+        recP.push({ trecho: r[1], ns: [...r[1].matchAll(/[:;]\s*nº (\d{1,3}(?:\.\d{3})*)\/(\d{4})/g)].map(x => [num(x[1]), x[2]]) });
       const nsP = recP.flatMap(r => r.ns);
       if (nsP.length) add({ b: faixa([pg, pagDe(ini + m.index + m[0].length - 2)]), c: `REQUERIMENTOS DE COMISSÃO: ${sg}, ${dt} - RECEBIDOS`, e: nsP.length,
         j: nsP.map(([n, y]) => `RQC ${n} ${y}`).join(" ou "), h: nsP.map(([n, y]) => `RQC ${n} ${y}`).join("\n"), nb: cabTxt + "\n(...)\n" + recP.map(r => r.trecho).join("\n") });

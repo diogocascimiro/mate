@@ -16,7 +16,7 @@ const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIR_DL = path.join(RAIZ, "dados", "dl"), DIR_DE = path.join(RAIZ, "dados", "de"), DIR_PZ = path.join(RAIZ, "dados", "prazo"), DIR_PL = path.join(RAIZ, "dados", "planilha");
-const VERSAO_PLANILHA = 12;         // muda quando a montagem das linhas da planilha muda: refaz
+const VERSAO_PLANILHA = 13;         // muda quando a montagem das linhas da planilha muda: refaz
 for (const d of [DIR_DL, DIR_DE, DIR_PZ, DIR_PL]) fs.mkdirSync(d, { recursive: true });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
