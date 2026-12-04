@@ -204,6 +204,7 @@ export function planilhaDL(linhas){
     } }
   // 5. MATÉRIA DE REUNIÃO DO PLENÁRIO
   { const s = secao("MATÉRIA DE REUNIÃO DO PLENÁRIO"); if (s) {
+    const addT = o => add({ ...o, c: "TRAMITAÇÃO DE PROPOSIÇÕES: " + o.c });   // linhas desta seção levam o prefixo (a fórmula do T usa a data da reunião)
     const t = s.txt;
     // mensagens do governador com emenda/substitutivo
     for (const m of t.matchAll(/MENSAGEM Nº (\d+)\/(\d{4})\n([\s\S]*?)(?=\nMENSAGEM Nº|\nRECEBIMENTO DE PROPOSI|\nOF[IÍ]CIO|$)/g)) {
@@ -216,7 +217,7 @@ export function planilhaDL(linhas){
       if (anex) J.push(`${anex[1] ? "PLC" : "PL"} ${num(anex[2])} ${anex[3]} e pág ${pagDe(a + m[0].length - 2)}`);
       J.push(`MSG ${m[1]} ${m[2]} e pág ${pagDe(a)}`);
       const corpo = m[3].slice(0, m[3].indexOf("governador do Estado.") + 21);
-      add({ b: faixa([pagDe(a), pagDe(a + m[0].length - 2)]), c: "MENSAGEM DO GOVERNADOR QUE ENCAMINHA EMENDA OU SUBSTITUTIVO" + (desp ? ", " + desp.toUpperCase() : ""), e: J.length, j: J.join(" ou "), h: J.map(x => x.replace(" e pág ", " – pág ")).join("\n"),
+      addT({ b: faixa([pagDe(a), pagDe(a + m[0].length - 2)]), c: "MENSAGEM DO GOVERNADOR QUE ENCAMINHA EMENDA OU SUBSTITUTIVO" + (desp ? ", " + desp.toUpperCase() : ""), e: J.length, j: J.join(" ou "), h: J.map(x => x.replace(" e pág ", " – pág ")).join("\n"),
         nb: "MENSAGEM Nº " + m[1] + "/" + m[2] + "\n" + corpo + (anex ? "\n(...)\n" + anex[0] + "." : "") });
     }
     // requerimentos recebidos
@@ -249,7 +250,7 @@ export function planilhaDL(linhas){
         const L = itens.filter(x => x.cat === cat).sort((x, y) => +x.n - +y.n);
         if (!L.length) continue;
         const ano = (bloco.match(/Nº \d{1,2}\.\d{3}\/(\d{4})/) || [, ""])[1];
-        add({ b: faixa(L.map(x => x.p)), c: "APRESENTAÇÃO DE PROPOSIÇÕES: REQUERIMENTOS - " + cat, e: L.length,
+        addT({ b: faixa(L.map(x => x.p)), c: "APRESENTAÇÃO DE PROPOSIÇÕES: REQUERIMENTOS - " + cat, e: L.length,
           j: L.map(x => `RQN ${x.n} ${ano} e pág ${x.p}`).join(" ou "),
           h: L.map(x => `RQN ${x.n} ${ano} – pág ${x.p}` + (cat === "COMISSÕES TEMÁTICAS" ? " – " + x.desp.replace(/^Às? /, "") : cat === "ANEXAÇÃO" ? " – " + (x.desp.match(/Anexe-se a[o]? (.*?)(,|$)/) || [, ""])[1] : "")).join("\n"),
           nb: "REQUERIMENTOS\n" + L.map(x => cat === "COMISSÕES TEMÁTICAS" ? `Nº ${x.n.replace(/(\d+)(\d{3})$/, "$1.$2")}/${ano} – ${x.aut} → ${x.desp.replace(/^Às? /, "")}` : x.pt).join("\n") });
@@ -266,7 +267,7 @@ export function planilhaDL(linhas){
         const k = `${tp} ${num(m[2])} ${m[3]}`; if (!ps.has(k)) ps.set(k, { p: pagDe(a0 + m.index), o: [] });
         ps.get(k).o.push(m[0]);
       }
-      if (ps.size) add({ b: faixa([pagDe(a0), pagDe(a0 + bloco.length - 2)]), c: "EMENDAS OU SUBSTITUTIVOS PUBLICADOS", e: ps.size,
+      if (ps.size) addT({ b: faixa([pagDe(a0), pagDe(a0 + bloco.length - 2)]), c: "EMENDAS OU SUBSTITUTIVOS PUBLICADOS", e: ps.size,
         j: [...ps].map(([k, v]) => `${k} e pág ${v.p}`).join(" ou "), h: [...ps].map(([k, v]) => `${k} – pág ${v.p} – ${v.o.length} ${v.o.length > 1 ? "itens" : "item"}`).join("\n"),
         nb: bloco.split("\n").filter(l => /^(RECEBIMENTO|– Fo|seguinte|SUBSTITUTIVO Nº|EMENDAS? )/.test(l)).join("\n") });
     }
@@ -278,7 +279,7 @@ export function planilhaDL(linhas){
       // faixas "20.428 a 20.434"
       const lista = []; const fb = flat(bl);
       for (const x of fb.matchAll(/(\d{1,2}\.\d{3})(?:\/\d{4})?(?:\s+a\s+(\d{1,2}\.\d{3}))?/g)) { const a = +num(x[1]), b = x[2] ? +num(x[2]) : a; for (let k = a; k <= b; k++) lista.push(String(k)); }
-      if (lista.length) add({ b: String(pagDe(s.a + i + 1)), c: "COMUNICAÇÃO DA PRESIDÊNCIA", e: lista.length, j: lista.map(n => `RQN ${n} ${ano}`).join(" ou "), h: lista.map(n => `RQN ${n} ${ano}`).join("\n"), nb: bl.trim() });
+      if (lista.length) addT({ b: String(pagDe(s.a + i + 1)), c: "COMUNICAÇÃO DA PRESIDÊNCIA", e: lista.length, j: lista.map(n => `RQN ${n} ${ano}`).join(" ou "), h: lista.map(n => `RQN ${n} ${ano}`).join("\n"), nb: bl.trim() });
     } }
     // Leitura de Comunicações
     { const i = t.indexOf("\nLEITURA DE COMUNICAÇÕES\n"); if (i >= 0) {
@@ -294,7 +295,7 @@ export function planilhaDL(linhas){
         if (y) for (const z of L) if (z.semAno) { z.ano = y; z.semAno = false; }
       }
       const Ls = [...new Set(L.filter(z => z.ano && z.n > 31).map(z => `${z.tp} ${z.n} ${z.ano}`))];
-      if (Ls.length) add({ b: faixa([pagDe(s.a + i + 1), pagDe(s.a + i + bl.length)]), c: "LEITURA DE COMUNICAÇÕES", e: Ls.length, j: Ls.join(" ou "), h: Ls.join("\n"), nb: bl.trim() });
+      if (Ls.length) addT({ b: faixa([pagDe(s.a + i + 1), pagDe(s.a + i + bl.length)]), c: "LEITURA DE COMUNICAÇÕES", e: Ls.length, j: Ls.join(" ou "), h: Ls.join("\n"), nb: bl.trim() });
     } }
     // Parecer de Plenário sobre emendas (relator designado)
     for (const m of t.matchAll(/PARECER SOBRE AS? EMENDAS? (?:NºS? [\d E,]+ )?AO (PROJETO DE LEI COMPLEMENTAR|PROJETO DE LEI) Nº ([\d.]+)\/(\d{4})\n([\s\S]*?)Sala das Reuniões, ([^\n]*)\n([^\n]*), relator/g)) {

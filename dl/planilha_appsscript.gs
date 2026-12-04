@@ -60,6 +60,8 @@ function dlParecer_(n) {
   if (!/^PARECERES( |$)/.test(x) || /VETO/.test(x)) return null;
   return { sub: x !== 'PARECERES' };
 }
+// tira o "TRAMITAÇÃO DE PROPOSIÇÕES:" da frente (linhas da matéria de reunião do Plenário vêm com ele do DL; na aba, às vezes sem)
+function dlSemTram_(n) { return String(n || '').replace(/^TRAMITACAO DE PROPOSICOES /, ''); }
 function dlVazio_(v) { v = String(v || '').trim(); return v === '' || v === '?'; }
 
 function dlPreencher_(sh, isoEscolhida) {
@@ -118,7 +120,7 @@ function dlPreencher_(sh, isoEscolhida) {
         if (usadas[r]) continue;
         const cs = dlNorm_(vals[r][2]); if (!cs) continue;
         const ok = par ? (dlParecer_(cs) && (cs === 'PARECERES' || cs === 'TRAMITACAO DE PROPOSICOES PARECERES' || dlPrefixo_(cs, cN)) && !vals[r][3].trim())
-                       : (dlPrefixo_(cs, cN) || dlPrefixo_(cN, cs));
+                       : (dlSemTram_(cs) === dlSemTram_(cN) || dlPrefixo_(dlSemTram_(cs), dlSemTram_(cN)) || dlPrefixo_(dlSemTram_(cN), dlSemTram_(cs)));
         if (ok) cands.push(r);
       }
       if (cands.length) {
