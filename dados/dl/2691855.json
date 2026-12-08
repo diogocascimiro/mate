@@ -1,0 +1,260 @@
+{
+ "versao": 27,
+ "id": "2691855",
+ "data": "2026-12-05",
+ "url": "https://mediaserver.almg.gov.br/acervo/691/855/2691855.pdf",
+ "obs": "",
+ "paginas": 58,
+ "extraido_em": "2026-12-08T21:54:53.399Z",
+ "grupos": [
+  {
+   "desc": "PROPOSIÇÕES DE LEI",
+   "pag": "1 - 8",
+   "props": [
+    {
+     "prop": "PL 71/2023",
+     "pag": 1,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27115"
+    },
+    {
+     "prop": "PL 1824/2023",
+     "pag": 1,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27116"
+    },
+    {
+     "prop": "PL 1947/2024",
+     "pag": 2,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27117"
+    },
+    {
+     "prop": "PL 2987/2024",
+     "pag": 2,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27118"
+    },
+    {
+     "prop": "PL 3087/2024",
+     "pag": 3,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27119"
+    },
+    {
+     "prop": "PL 3307/2025",
+     "pag": 3,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27120"
+    },
+    {
+     "prop": "PL 3360/2025",
+     "pag": 3,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27121"
+    },
+    {
+     "prop": "PL 3531/2025",
+     "pag": 4,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27122"
+    },
+    {
+     "prop": "PL 3597/2022",
+     "pag": 4,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27123"
+    },
+    {
+     "prop": "PL 4290/2025",
+     "pag": 6,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27124"
+    },
+    {
+     "prop": "PL 4446/2025",
+     "pag": 6,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27125"
+    },
+    {
+     "prop": "PL 4926/2025",
+     "pag": 6,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27126"
+    },
+    {
+     "prop": "PL 5654/2026",
+     "pag": 7,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27127"
+    },
+    {
+     "prop": "PL 5752/2026",
+     "pag": 8,
+     "status": "aguardando",
+     "mate": "",
+     "origem": "Proposição de Lei 27128"
+    }
+   ]
+  },
+  {
+   "desc": "PARECERES",
+   "pag": "39 - 56",
+   "props": [
+    {
+     "prop": "PL 1030/2023",
+     "pag": 39,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 2131/2024",
+     "pag": 40,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 2620/2024",
+     "pag": 41,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3387/2025",
+     "pag": 41,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 3958/2025",
+     "pag": 42,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4676/2025",
+     "pag": 43,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4720/2025",
+     "pag": 44,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4989/2025",
+     "pag": 44,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5329/2026",
+     "pag": 45,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5660/2026",
+     "pag": 46,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5679/2026",
+     "pag": 47,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5747/2026",
+     "pag": 47,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5777/2026",
+     "pag": 48,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5917/2026",
+     "pag": 49,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5940/2026",
+     "pag": 50,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5971/2026",
+     "pag": 50,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5988/2026",
+     "pag": 51,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6028/2026",
+     "pag": 52,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6037/2026",
+     "pag": 53,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6040/2026",
+     "pag": 53,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6083/2026",
+     "pag": 54,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6207/2026",
+     "pag": 55,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PRE 148/2026",
+     "pag": 56,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-08T21:56:47.234Z"
+}

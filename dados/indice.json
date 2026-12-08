@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-04T20:09:35.348Z",
+ "atualizado_em": "2026-12-08T21:56:51.245Z",
  "edicoes": [
   {
    "fonte": "PRAZO",
@@ -17,6 +17,17 @@
    "arquivo": "dados/prazo/2687986.json",
    "contagem": {
     "aguardando": 157
+   }
+  },
+  {
+   "fonte": "DL",
+   "id": "2691855",
+   "data": "2026-12-05",
+   "url": "https://mediaserver.almg.gov.br/acervo/691/855/2691855.pdf",
+   "obs": "",
+   "arquivo": "dados/dl/2691855.json",
+   "contagem": {
+    "aguardando": 37
    }
   },
   {
