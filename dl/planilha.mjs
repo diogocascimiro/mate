@@ -36,7 +36,7 @@ export function planilhaDL(linhas){
   const negrito = new Set(); { let pos = 0; for (const l of ls) { if (l.b > 0.8) negrito.add(pos); pos += l.t.length + 1; } }
   // títulos de seção em negrito (linha inteira)
   const titulo = (rx, de = 0) => { const r = new RegExp(rx.source, "gm"); r.lastIndex = de; let m; while ((m = r.exec(full))) if (negrito.has(m.index)) return m.index; return -1; };
-  const SECOES = ["RESOLUÇÕES", "PROPOSIÇÕES DE LEI COMPLEMENTAR", "PROPOSIÇÕES DE LEI", "LEIS", "ATAS", "MATÉRIA DE REUNIÃO DO PLENÁRIO", "MATÉRIA VOTADA", "ORDENS DO DIA", "EDITAIS DE CONVOCAÇÃO", "PARECERES", "RELATÓRIOS DE VISITA", "MATÉRIA ADMINISTRATIVA", "ERRATAS", "MANIFESTAÇÕES", "CORRESPONDÊNCIA DESPACHADA PELO 1º-SECRETÁRIO", "TRAMITAÇÃO DE PROPOSIÇÕES", "COMUNICAÇÕES DESPACHADAS PELO PRESIDENTE"];
+  const SECOES = ["RESOLUÇÕES", "PROPOSIÇÕES DE LEI COMPLEMENTAR", "PROPOSIÇÕES DE LEI", "LEIS", "EMENDAS A MATÉRIA ORÇAMENTÁRIA", "ATAS", "MATÉRIA DE REUNIÃO DO PLENÁRIO", "MATÉRIA VOTADA", "ORDENS DO DIA", "EDITAIS DE CONVOCAÇÃO", "PARECERES", "RELATÓRIOS DE VISITA", "MATÉRIA ADMINISTRATIVA", "ERRATAS", "MANIFESTAÇÕES", "CORRESPONDÊNCIA DESPACHADA PELO 1º-SECRETÁRIO", "TRAMITAÇÃO DE PROPOSIÇÕES", "COMUNICAÇÕES DESPACHADAS PELO PRESIDENTE"];
   const inicioSumario = full.indexOf("SUMÁRIO");
   const fimSumario = inicioSumario < 0 ? 0 : (() => { let i = inicioSumario; for (const s of SECOES) { const k = full.indexOf("\n" + s + "\n", inicioSumario); if (k > i) i = Math.max(i, 0); } return inicioSumario + 1; })();
   const posSec = {};
@@ -80,6 +80,22 @@ export function planilhaDL(linhas){
       NB.push(rot + " Nº " + m[1] + "\n" + em);
     }
     add({ b: pags(s.a, s.b), c: sec, e: its.length, j: J.join(" ou "), h: H.join("\n"), nb: NB.join("\n") });
+  }
+  // 3b. EMENDAS A MATÉRIA ORÇAMENTÁRIA (emendas recebidas pela FFO, art. 204, § 3º): uma linha "EMENDAS OU SUBSTITUTIVOS PUBLICADOS"
+  //     com o projeto emendado ("as seguintes emendas ao Projeto de Lei nº 6.208/2026"; títulos "EMENDAS AO PROJETO DE LEI Nº ...")
+  { const s = secao("EMENDAS A MATÉRIA ORÇAMENTÁRIA");
+    if (s) {
+      const TP = { "PROJETO DE LEI": "PL", "PROJETO DE LEI COMPLEMENTAR": "PLC", "PROPOSTA DE EMENDA À CONSTITUIÇÃO": "PEC" };
+      const u = new Map();
+      for (const m of s.txt.matchAll(/emendas? ao (Projeto de Lei Complementar|Projeto de Lei|Proposta de Emenda à Constituição) n[º°]\s*([\d.]+)\/(\d{4})/gi)) {
+        const k = `${TP[m[1].toUpperCase()] || "PL"} ${num(m[2])} ${m[3]}`;
+        if (!u.has(k)) u.set(k, pagDe(s.a + m.index));
+      }
+      const nEm = (s.txt.match(/^EMENDA N[º°]\s*\d+/gm) || []).length;
+      if (u.size) add({ b: pags(s.a, s.b), c: "EMENDAS OU SUBSTITUTIVOS PUBLICADOS", e: u.size, j: [...u.keys()].join(" ou "),
+        h: [...u].map(([k, pg]) => `${k} – pág ${pg} – ${nEm} ${nEm === 1 ? "emenda" : "emendas"}`).join("\n"),
+        nb: s.txt.split("\n").slice(0, 3).join("\n").trim() + "\n(...)\n" + (s.txt.match(/^EMENDA N[º°]\s*\d+/gm) || []).join("\n") });
+    }
   }
   // 4a. ATA DE PLENÁRIO: ofícios, apresentação de proposições, proposições não recebidas, despacho de requerimentos,
   //     decisão da presidência e votações nominais. O que a ata diz que "foi publicado na edição anterior" não entra.
