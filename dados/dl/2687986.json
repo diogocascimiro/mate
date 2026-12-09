@@ -1766,7 +1766,7 @@
     {
      "prop": "RQN 20344/2026",
      "pag": 21,
-     "status": "aguardando",
+     "status": "nao_cadastrada",
      "mate": ""
     },
     {
@@ -3026,7 +3026,7 @@
     {
      "prop": "PL 6186/2026",
      "pag": 49,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
@@ -3722,13 +3722,13 @@
     {
      "prop": "PL 2478/2025",
      "pag": 182,
-     "status": "aguardando",
+     "status": "nao_cadastrada",
      "mate": ""
     },
     {
      "prop": "PL 2478/2024",
      "pag": 189,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
@@ -3752,7 +3752,7 @@
     {
      "prop": "PLC 96/2026",
      "pag": 202,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
@@ -3776,5 +3776,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-08T21:55:24.693Z"
+ "conferido_em": "2026-12-09T16:28:49.689Z"
 }
