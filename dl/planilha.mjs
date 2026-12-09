@@ -393,9 +393,11 @@ export function planilhaDL(linhas){
     tits.forEach((m, i) => {
       const p = pagDe(s.a + m.index), k = `${TPE[m[1]]} ${num(m[2])} ${m[3]}`;
       // errata de mensagem: a mensagem não é processo no Silegis, tramita dentro da proposição a que foi anexada.
-      // O lançamento vai em cada proposição citada na errata ("onde se lê ... PLC 72/2025", "leia-se ... PLC 71/2025")
+      // O lançamento vai na proposição citada no "leia-se" (a do "onde se lê" fica de fora)
       if (TPE[m[1]] === "MSG") {
-        const corpo = s.txt.slice(m.index + m[0].length, i + 1 < tits.length ? tits[i + 1].index : undefined);
+        // só a proposição do "leia-se": a do "onde se lê" nunca recebeu a mensagem no Silegis (DL 04/12/2026: MSG 304 -> PLC 71, não PLC 72)
+        const corpo0 = s.txt.slice(m.index + m[0].length, i + 1 < tits.length ? tits[i + 1].index : undefined);
+        const corpo = /leia-se/i.test(corpo0) ? corpo0.replace(/onde se l[eê]\s*:?\s*[“"][^”"]*[”"]/gi, " ") : corpo0;
         const cit = [...corpo.matchAll(/(Projeto de Lei Complementar|Projeto de Lei|Projeto de Resolução|Proposta de Emenda à Constituição)\s+nº\s+([\d.]+)\/(\d{4})/gi)]
           .map(r => `${TPE[r[1].toUpperCase()]} ${num(r[2])} ${r[3]}`);
         if (cit.length) { for (const kr of cit) if (!L.some(x => x.k === kr)) L.push({ k: kr, p }); return; }
