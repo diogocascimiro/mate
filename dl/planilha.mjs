@@ -50,6 +50,8 @@ export function planilhaDL(linhas){
   const secao = nome => { const i = ordem.findIndex(x => x[0] === nome); if (i < 0) return null; const a = ordem[i][1], b = i + 1 < ordem.length ? ordem[i + 1][1] : full.length; return { a, b, txt: full.slice(a, b) }; };
   const pags = (a, b) => faixa([pagDe(a), pagDe(Math.max(a, b - 2))]);
   const out = [], pend = [];
+  // ano da edição (cabeçalho "Sábado, 5 de dezembro de 2026"): número da Proposição de Lei é do ano do DL
+  const anoDL = ((linhas.find(l => /(-feira|^S[áa]bado), \d+ de \w+ de \d{4}$/.test(l.t)) || {}).t || "").match(/(\d{4})$/)?.[1] || String(new Date().getFullYear());
   const add = o => out.push(Object.assign({ d: "", e: 0, h: "", nb: "" }, o));
 
   // 1. RESOLUÇÕES
@@ -74,7 +76,7 @@ export function planilhaDL(linhas){
     for (const m of its) {
       const p = pagDe(s.a + m.index), em = flat(m[2]);
       pend.push({ tipo: tp, num: num(m[1]), ementa: em });
-      J.push(`{${tp} ${m[1]}} e pág ${p}`); H.push(`{${tp} ${m[1]}} – ${tp} ${m[1]} – pág ${p}`);
+      J.push(`{${tp} ${m[1]}} e ${tp} ${num(m[1])} ${anoDL} e pág ${p}`);   // "PL 71 2023 e PRL 27115 2026 e pág 1" (formato da equipe) H.push(`{${tp} ${m[1]}} – ${tp} ${m[1]} – pág ${p}`);
       NB.push(rot + " Nº " + m[1] + "\n" + em);
     }
     add({ b: pags(s.a, s.b), c: sec, e: its.length, j: J.join(" ou "), h: H.join("\n"), nb: NB.join("\n") });
