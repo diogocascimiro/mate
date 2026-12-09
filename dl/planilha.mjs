@@ -243,9 +243,9 @@ export function planilhaDL(linhas){
       if (!alvo) continue;
       const tp = alvo[2] ? "PLC" : "PL", anex = f.match(/Anexe-se ao Projeto de Lei( Complementar)? nº ([\d.]+)\/(\d{4})/i);
       const desp = anex ? "ANEXAÇÃO" : (f.match(/– À (Comissão[^.]*)\./) || [, ""])[1];
+      // um lançamento só, na proposição que recebe a emenda/substitutivo (a mensagem não é processo no Silegis).
+      // Anexação a outra proposição é quase sempre erro do DL, retificado por errata (MSG 304/2026: "Anexe-se ao PLC 72" -> PLC 71)
       const J = [`${tp} ${num(alvo[3])} ${alvo[4]} e pág ${pagDe(a)}`];
-      if (anex) J.push(`${anex[1] ? "PLC" : "PL"} ${num(anex[2])} ${anex[3]} e pág ${pagDe(a + m[0].length - 2)}`);
-      J.push(`MSG ${m[1]} ${m[2]} e pág ${pagDe(a)}`);
       const corpo = m[3].slice(0, m[3].indexOf("governador do Estado.") + 21);
       addT({ b: faixa([pagDe(a), pagDe(a + m[0].length - 2)]), c: "MENSAGEM DO GOVERNADOR QUE ENCAMINHA EMENDA OU SUBSTITUTIVO" + (desp ? ", " + desp.toUpperCase() : ""), e: J.length, j: J.join(" ou "), h: J.map(x => x.replace(" e pág ", " – pág ")).join("\n"),
         nb: "MENSAGEM Nº " + m[1] + "/" + m[2] + "\n" + corpo + (anex ? "\n(...)\n" + anex[0] + "." : "") });
