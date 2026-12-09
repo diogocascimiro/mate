@@ -5,8 +5,8 @@
    "id": "2691434",
    "url": "https://mediaserver.almg.gov.br/acervo/691/434/2691434.pdf",
    "obs": "",
-   "versao": 16,
-   "gerado_em": "2026-12-09T16:56:54.376Z",
+   "versao": 18,
+   "gerado_em": "2026-12-09T18:08:47.843Z",
    "linhas": [
     {
      "d": "",
@@ -208,12 +208,12 @@
     },
     {
      "d": "",
-     "e": 3,
-     "h": "PRE 148 2026 – pág 114\nPLC 72 2025 – pág 114\nPLC 71 2025 – pág 114",
+     "e": 2,
+     "h": "PRE 148 2026 – pág 114\nPLC 71 2025 – pág 114",
      "nb": "ERRATAS\nPROJETO DE RESOLUÇÃO Nº 148/2026\nNa publicação da matéria em epígrafe, na edição de 3/12/2026, na pág. 33, no fecho, após a data, acrescente-se o seguinte:\n“Mesa da Assembleia”.\nMENSAGEM Nº 304/2026\nNa publicação da matéria em epígrafe, na edição de 3/12/2026, na pág. 153, no despacho, onde se lê:\n“– Anexe-se ao Projeto de Lei Complementar nº 72/2025.”, leia-se:\n“– Anexe-se ao Projeto de Lei Complementar nº 71/2025.”.",
      "b": "114",
      "c": "ERRATAS",
-     "j": "PRE 148 2026 e pág 114 ou PLC 72 2025 e pág 114 ou PLC 71 2025 e pág 114"
+     "j": "PRE 148 2026 e pág 114 ou PLC 71 2025 e pág 114"
     }
    ]
   }
