@@ -11,7 +11,7 @@ import { extrairDL, refs, refsErrata } from "./extrair.js";
 import { planilhaDL } from "./planilha.mjs";
 
 const API = "https://dadosabertos.almg.gov.br/api/v2";
-const VERSAO = 27;                 // muda quando a extração muda: reprocessa as edições
+const VERSAO = 28;                 // muda quando a extração muda: reprocessa as edições
 const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");

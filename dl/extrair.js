@@ -11,9 +11,10 @@ const TIPOS = [
   [/^vetos?/i, "VET"],
   [/^indica[cç](ão|ao|ões|oes)/i, "IND"],
   [/^relat[oó]rios? de evento institucional/i, "REL"],
+  [/^propostas? de a[cç][aã]o legislativa/i, "PLE"],
 ];
 const QUEBRA = /^(emendas?|substitutivos?|of[ií]cios?|leis?|decretos?|resolu[cç](ão|ões)|pareceres?|atas?|portarias?|deliberaç(ão|ões)|editais?|avulsos?|subemendas?|artigos?|art\.|incisos?|processos?|contratos?|convênios?|reuni(ão|ões)|termos?)$/i;
-const KW = /(relat[oó]rios? de evento institucional|projetos? de lei complementar|projetos? de lei|projetos? de resolu[cç][aã]o|propostas? de emenda [aà] constitui[cç][aã]o|requerimentos? de comiss[aã]o|requerimentos?|mensage(?:m|ns)|vetos?|indica[cç](?:ão|ao|ões|oes)|emendas?|subemendas?|substitutivos?|of[ií]cios?|leis?|leis complementares|lei complementar|decretos?|resolu[cç](?:ão|ões)|pareceres?|deliberaç(?:ão|ões)|portarias?|atos?|avisos?|processos?)\s*:?\s*$/i;
+const KW = /(relat[oó]rios? de evento institucional|propostas? de a[cç][aã]o legislativa|projetos? de lei complementar|projetos? de lei|projetos? de resolu[cç][aã]o|propostas? de emenda [aà] constitui[cç][aã]o|requerimentos? de comiss[aã]o|requerimentos?|mensage(?:m|ns)|vetos?|indica[cç](?:ão|ao|ões|oes)|emendas?|subemendas?|substitutivos?|of[ií]cios?|leis?|leis complementares|lei complementar|decretos?|resolu[cç](?:ão|ões)|pareceres?|deliberaç(?:ão|ões)|portarias?|atos?|avisos?|processos?)\s*:?\s*$/i;
 function tipoDe(palavra){
   if (QUEBRA.test(palavra) || /^(leis? complementar(es)?|portarias?|atos?|avisos?|processos?)$/i.test(palavra)) return null;
   for (const [rx, sg] of TIPOS) if (rx.test(palavra)) return sg;
@@ -141,7 +142,7 @@ export function extrairDL(lines){
   const doSumario = new Set(lines.filter(l => l.p === 1 && l.b > 0.8).map(l => (l.t.match(/^\d+ [–-] (.+)$/) || [])[1]).filter(Boolean).map(norm));
   const ehTopo = t => { const n = norm(t); return doSumario.has(n) || TOPO.test(n); };
   const erratas = [];
-  let topo = null, topoTxt = null, ata = null, sub = null, doc = null, sumario = false, ultimaDescMsg = null;
+  let topo = null, topoTxt = null, ata = null, sub = null, doc = null, sumario = false, ultimaDescMsg = null, emendaOrc = null;
   const add = (desc, prop, pag) => {
     if (!grupos.has(desc)) grupos.set(desc, { desc, props: [], pags: new Set() });
     const g = grupos.get(desc);
@@ -166,9 +167,31 @@ export function extrairDL(lines){
         }
       } else for (const r of refs(buf, bRQC, true, bTipo)) {
         if (bFiltro && !bFiltro.test(r.prop)) continue;
+        // Leitura de Comunicações: "aprovadas as Propostas de Ação Legislativa ... na forma de emendas aos Projetos de Lei nºs 6.186 e 6.187/2026":
+        // o projeto que recebe as emendas não foi aprovado na comissão (não entra na preclusão de prazo)
+        if (/^LEITURA/.test(bdesc) && /emendas?\s+aos?\s+Projetos?\s+de\s+Lei(\s+Complementar)?\s+n[º°]s?\.?\s*[\d.\/,\se]*$/i.test(buf.slice(Math.max(0, r.idx - 90), r.idx))) continue;
         let d = bdesc;
-        if (d === "OFÍCIOS" || d === "CORRESPONDÊNCIA: OFÍCIOS") d += " - " + (/^RQ/.test(r.prop) ? "REQUERIMENTOS" : /^PL /.test(r.prop) ? "PROJETOS DE LEI" : "OUTROS");
+        if (d === "OFÍCIOS" || d === "CORRESPONDÊNCIA: OFÍCIOS") d += " - " + (/^RQ/.test(r.prop) ? "REQUERIMENTOS" : /^PL /.test(r.prop) ? "PROJETOS DE LEI" : /^PLC /.test(r.prop) ? "PROJETOS DE LEI COMPLEMENTAR" : "OUTROS");
         add(d, r.prop, pagDe(r.idx));
+      }
+      // Leitura de Comunicações: "aprovadas as Propostas de Ação Legislativa nºs 216 a 218, ...; 223, 224 e 266/2026 na forma de ...; e 222/2026 ...;
+      // e que foram rejeitadas as Propostas ... nºs 229 e 271/2026": a lista segue depois do ";" sem repetir "nºs" (DL 2/12/2026, pág. 49).
+      // Todas entram (aprovadas e rejeitadas), como na planilha; o projeto de lei que recebe as emendas não entra.
+      if (/^LEITURA/.test(bdesc)) {
+        const rxP = /Propostas?\s+de\s+A[cç][aã]o\s+Legislativa\s+n[º°]s?\.?\s*/gi; let mp;
+        while ((mp = rxP.exec(buf))) {
+          const ini = rxP.lastIndex, resto = buf.slice(ini);
+          const fimRel = resto.search(/;\s*e\s+pel[ao]s?\s|\.\s+[A-ZÀ-Ú(–-]|\.\s*$|\bpel[ao]s?\s+Comiss/);
+          let seg = resto.slice(0, fimRel < 0 ? resto.length : fimRel);
+          seg = seg.replace(/Projetos?\s+de\s+Lei(\s+Complementar)?\s+n[º°]s?\.?\s*[\d.]+(\s*(,|e)\s*[\d.]+)*\s*\/\s*\d{4}/gi, x => " ".repeat(x.length));
+          seg = seg.replace(/Propostas?\s+de\s+A[cç][aã]o\s+Legislativa\s+n[º°]s?\.?/gi, x => " ".repeat(x.length));
+          const rn = /(\d{1,5})(?:\s+a\s+(\d{1,5}))?(?:\s*\/\s*((?:19|20)\d\d))?/g; let k, pend = [];
+          while ((k = rn.exec(seg))) {
+            const a1 = +k[1], a2 = k[2] ? +k[2] : a1;
+            if (a2 >= a1 && a2 - a1 <= 300) for (let x = a1; x <= a2; x++) pend.push([x, ini + k.index]);
+            if (k[3]) { for (const [x, ix] of pend) add(bdesc, "PLE " + x + "/" + k[3], pagDe(ix)); pend = []; }
+          }
+        }
       }
     }
     buf = ""; mapa = []; bdesc = null; bRQC = false; bFiltro = null; bTipo = null;
@@ -186,7 +209,7 @@ export function extrairDL(lines){
     // dentro de ERRATAS, título em negrito seguido de "Na publicação/Na edição/onde se lê" é a epígrafe de mais uma errata, mesmo que pareça nome de seção ("LEIS", "ACORDO DE LÍDERES")
     const epigrafe = topoTxt === "ERRATAS" && bold && (() => { for (let j = li + 1; j < lines.length && j <= li + 4; j++) { if (lines[j].b > 0.8) continue; return /^(Na publica[cç][aã]o|Na edi[cç][aã]o|No (avulso|sum[aá]rio)|Onde se l[eê])/i.test(lines[j].t); } return false; })();
     if (bold && upper && !/^\d/.test(t) && ehTopo(t) && !epigrafe) {
-      flush(); topo = norm(t); topoTxt = /^ERRATA/.test(topo) ? "ERRATAS" : t; ata = null; sub = null; doc = null; sumario = false; ultimaDescMsg = null;
+      flush(); topo = norm(t); topoTxt = /^ERRATA/.test(topo) ? "ERRATAS" : t; ata = null; sub = null; doc = null; sumario = false; ultimaDescMsg = null; emendaOrc = null;
       if (topoTxt === "ERRATAS") { add("ERRATAS", null, l.p); erratas.push({ titulo: "", texto: "", pag: l.p }); }
       continue;
     }
@@ -211,6 +234,13 @@ export function extrairDL(lines){
     // "Despacho de Requerimentos" (caixa baixa, negrito) vem logo depois da Comunicação da Presidência, que é seção de topo:
     // é outro grupo; sem isso, os requerimentos despachados entravam na comunicação (e na preclusão de prazo)
     if (bold && !upper && /^Despacho de Requerimentos?$/i.test(t) && /^COMUNICACAO DA PRESIDENCIA/.test(topo)) { flush(); topoTxt = "DESPACHO DE REQUERIMENTOS"; continue; }
+    // "Leitura de Comunicações" (caixa baixa, negrito) também vem dentro da Comunicação da Presidência: é o grupo de onde saem
+    // os projetos de lei e requerimentos aprovados nas comissões (preclusão de prazo); sem isso, ficava tudo na comunicação
+    // e os projetos de lei não entravam na preclusão (DL 2/12/2026, pág. 49)
+    if (bold && !upper && /^Leitura de Comunica[cç][oõ]es$/i.test(t) && /^COMUNICACAO DA PRESIDENCIA/.test(topo)) { flush(); topoTxt = "LEITURA DE COMUNICAÇÕES"; continue; }
+    // parecer em seguida à comunicação (ex.: "PARECER SOBRE AS EMENDAS NºS 2 E 16 AO PROJETO DE LEI Nº 5.234/2026", DL 3/12/2026, pág. 173):
+    // encerra a comunicação; sem isso, o requerimento citado no relatório do parecer entrava na preclusão de prazo
+    if (bold && upper && /^PARECER(ES)?\b/.test(t) && /^(COMUNICACAO DA PRESIDENCIA|DECISAO DA PRESIDENCIA)/.test(topo)) { flush(); topo = null; continue; }
     const plenMat = /^MATERIA DE REUNIAO D[OE] PLENARIO/.test(topo);
     const temNum = /n[º°o]\s*[\d.]+\/\d{4}/i.test(t);
     if (bold && t.length < 90 && !temNum && ((!upper && !plenMat && (topo !== "ATAS" || ATA_SUB.test(t))) || (plenMat && upper && !TIT_DOC.test(t) && !/^ANEXOS?\b/.test(t)))) { flush(); sub = t; doc = null; ultimaDescMsg = null; continue; }
@@ -274,6 +304,12 @@ export function extrairDL(lines){
       continue;
     } else if (/^EMENDAS A MATERIA ORCAMENTARIA/.test(topo)) {   // só o título "EMENDAS AO PROJETO DE LEI Nº 6.186/2026"; as justificativas citam outras proposições
       if (bold && /^EMENDAS? AO /i.test(t)) for (const r of refs(t).slice(0, 1)) add(topoTxt, r, l.p);
+      // outro formato (DL 5/12/2026, págs. 30-39): "– Foram recebidas ... as seguintes emendas ao Projeto de Lei nº 6.208/2026." e depois
+      // só "EMENDA Nº 1", "EMENDA Nº 2"...; o projeto vem da frase de abertura (pode quebrar em duas linhas). Na planilha: EMENDAS OU SUBSTITUTIVOS PUBLICADOS
+      else if (!bold && /seguintes\s+emendas/i.test(t + " " + ((lines[li - 1] || {}).t || ""))) {
+        const m = (t + " " + ((lines[li + 1] || {}).t || "")).match(/emendas\s+ao\s+(Projeto\s+de\s+Lei(?:\s+Complementar)?|Projeto\s+de\s+Resolu[cç][aã]o)\s+n[º°]\s*([\d.]+)\/(\d{4})/i);
+        if (m) { emendaOrc = TIPO_TITULO(norm(m[1])) + " " + m[2].replace(/\./g, "") + "/" + m[3]; add("EMENDAS OU SUBSTITUTIVOS PUBLICADOS", emendaOrc, l.p); }
+      } else if (bold && /^EMENDA N[º°]/i.test(t) && emendaOrc) add("EMENDAS OU SUBSTITUTIVOS PUBLICADOS", null, l.p);   // estende as páginas até a última emenda
       continue;
     } else if (/^PROPOSICOES DE LEI/.test(topo)) {
       const m = bold && t.match(/^PROPOSI[CÇ][AÃ]O DE LEI N[º°]\s*([\d.]+)$/i);
