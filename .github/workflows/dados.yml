@@ -66,6 +66,9 @@ jobs:
           for h in 10 12 14 16 18 20 22; do t=$(( h * 3600 + 7 * 60 )); if [ "$t" -gt $(( agora + 60 )) ]; then alvo=$t; break; fi; done
           if [ -z "$alvo" ]; then echo "Ultima rodada do dia."; exit 0; fi
           espera=$(( alvo - agora ))
+          # o job tem limite de 130 min: espera longa (ex.: rodada da madrugada, porque o schedule do GitHub atrasa horas)
+          # e feita em etapas de ate 115 min; a rodada disparada no fim da etapa recalcula e continua a corrente
+          if [ "$espera" -gt 6900 ]; then espera=6900; fi
           echo "Proxima rodada em ${espera}s"
           sleep "$espera"
           gh workflow run dados.yml --repo "$GITHUB_REPOSITORY" --ref main
