@@ -1,11 +1,11 @@
 {
- "versao": 27,
+ "versao": 28,
  "id": "2691855",
  "data": "2026-12-05",
  "url": "https://mediaserver.almg.gov.br/acervo/691/855/2691855.pdf",
- "obs": "",
+ "obs": "Nomeação de candidato da especialidade de Técnico de Apoio Legislativo - Cód. 101",
  "paginas": 58,
- "extraido_em": "2026-12-08T21:54:53.399Z",
+ "extraido_em": "2026-12-15T19:52:05.137Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -108,6 +108,18 @@
      "status": "ok",
      "mate": "publicada no DL em 5 12 2026, pág 8",
      "origem": "Proposição de Lei 27128"
+    }
+   ]
+  },
+  {
+   "desc": "EMENDAS OU SUBSTITUTIVOS PUBLICADOS",
+   "pag": "30 - 39",
+   "props": [
+    {
+     "prop": "PL 6208/2026",
+     "pag": 30,
+     "status": "ok",
+     "mate": "publicadas no DL em 5 12 2026, pág 30 "
     }
    ]
   },
@@ -256,5 +268,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-09T20:09:19.896Z"
+ "conferido_em": "2026-12-15T19:58:18.384Z"
 }

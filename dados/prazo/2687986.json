@@ -753,8 +753,8 @@
     },
     {
      "prop": "RQN 19554/2026",
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
     },
     {
      "prop": "RQN 19563/2026",
@@ -792,7 +792,83 @@
      "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
     }
    ]
+  },
+  {
+   "desc": "PRECLUSÃO DE PRAZO: PROJETOS DE LEI",
+   "pag": "02/12/2026",
+   "props": [
+    {
+     "prop": "PL 5110/2026",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 378/2023",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 5518/2026",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 3725/2025",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 2146/2024",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 4766/2025",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 2170/2024",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 2914/2024",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 4422/2025",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 5446/2026",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 5680/2026",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 5828/2026",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 5891/2026",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    },
+    {
+     "prop": "PL 5925/2026",
+     "status": "ok",
+     "mate": "Encerrado o prazo do artigo 104 do Regimento Interno, sem apresentação de recurso."
+    }
+   ]
   }
  ],
- "conferido_em": "2026-12-09T20:09:25.944Z"
+ "conferido_em": "2026-12-15T20:18:14.671Z"
 }

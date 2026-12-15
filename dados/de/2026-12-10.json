@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-10",
+ "grupos": [
+  {
+   "desc": "LEIS",
+   "pag": "1",
+   "props": [
+    {
+     "prop": "LEI 26109/2026",
+     "pag": 1,
+     "norma": "Lei 26109 2026",
+     "status": "ok",
+     "mate": "Lei 26109 publicada no Diário do Executivo em 10 12 2026",
+     "origem": "PL 3991/2022"
+    },
+    {
+     "prop": "LEI 26108/2026",
+     "pag": 1,
+     "norma": "Lei 26108 2026",
+     "status": "ok",
+     "mate": "Lei 26108 publicada no Diário do Executivo em 10 12 2026",
+     "origem": "PL 2027/2024"
+    },
+    {
+     "prop": "LEI 26107/2026",
+     "pag": 1,
+     "norma": "Lei 26107 2026",
+     "status": "ok",
+     "mate": "Lei 26107 publicada no Diário do Executivo em 10 12 2026",
+     "origem": "PL 4404/2025"
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-15T20:18:14.659Z"
+}

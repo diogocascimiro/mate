@@ -1,11 +1,11 @@
 {
- "versao": 27,
+ "versao": 28,
  "id": "2689649",
  "data": "2026-12-03",
  "url": "https://mediaserver.almg.gov.br/acervo/689/649/2689649.pdf",
  "obs": "",
  "paginas": 253,
- "extraido_em": "2026-12-03T12:30:38.972Z",
+ "extraido_em": "2026-12-15T19:52:01.693Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -36,7 +36,7 @@
      "prop": "PL 1208/2023",
      "pag": 4,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 5",
+     "mate": "publicada no DL em 3 12 2026, pág 4",
      "origem": "Proposição de Lei 27081"
     },
     {
@@ -64,7 +64,7 @@
      "prop": "PL 1077/2019",
      "pag": 7,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 3",
+     "mate": "publicada no DL em 3 12 2026, pág 129",
      "origem": "Proposição de Lei 27085"
     },
     {
@@ -113,7 +113,7 @@
      "prop": "PL 3317/2025",
      "pag": 10,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 10",
+     "mate": "publicada no DL em 3 12 2026, pág 110",
      "origem": "Proposição de Lei 27092"
     },
     {
@@ -148,14 +148,14 @@
      "prop": "PL 5180/2026",
      "pag": 12,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 12",
+     "mate": "publicada no DL em 3 12 2026, pág 109",
      "origem": "Proposição de Lei 27097"
     },
     {
      "prop": "PL 6177/2026",
      "pag": 13,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 13",
+     "mate": "publicada no DL em 3 12 2026, pág 124",
      "origem": "Proposição de Lei 27098"
     },
     {
@@ -176,7 +176,7 @@
      "prop": "PL 6220/2026",
      "pag": 14,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 14",
+     "mate": "publicada no DL em 3 12 2026, pág 134",
      "origem": "Proposição de Lei 27101"
     }
    ]
@@ -920,32 +920,32 @@
     {
      "prop": "PL 790/2023",
      "pag": 111,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 111"
     },
     {
      "prop": "PL 1291/2023",
      "pag": 114,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 114"
     },
     {
      "prop": "PLC 96/2026",
      "pag": 116,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 116"
     },
     {
      "prop": "PL 5482/2026",
      "pag": 119,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 119"
     },
     {
      "prop": "PL 5799/2026",
      "pag": 121,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 121 "
     },
     {
      "prop": "PL 6177/2026",
@@ -968,8 +968,8 @@
     {
      "prop": "PL 6219/2026",
      "pag": 131,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 131"
     },
     {
      "prop": "PL 6220/2026",
@@ -992,8 +992,8 @@
     {
      "prop": "PL 6219/2026",
      "pag": 130,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 131"
     },
     {
      "prop": "PL 6220/2026",
@@ -1767,7 +1767,7 @@
   },
   {
    "desc": "COMUNICAÇÃO DA PRESIDÊNCIA",
-   "pag": "172 - 174",
+   "pag": "172 - 173",
    "props": [
     {
      "prop": "RQN 20660/2026",
@@ -1882,24 +1882,6 @@
      "pag": 173,
      "status": "ok",
      "mate": "publicada no DL em 3 12 2026, pág 173"
-    },
-    {
-     "prop": "PL 5234/2026",
-     "pag": 173,
-     "status": "ok",
-     "mate": "Publicado no DL em 3 12 2026, pág 173"
-    },
-    {
-     "prop": "MSG 253/2026",
-     "pag": 173,
-     "status": "aguardando",
-     "mate": ""
-    },
-    {
-     "prop": "RQN 19946/2026",
-     "pag": 173,
-     "status": "aguardando",
-     "mate": ""
     }
    ]
   },
@@ -2180,11 +2162,11 @@
     {
      "prop": "PL 5773/2026",
      "pag": 251,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     }
    ]
   }
  ],
- "conferido_em": "2026-12-09T20:08:53.499Z"
+ "conferido_em": "2026-12-15T19:57:03.523Z"
 }

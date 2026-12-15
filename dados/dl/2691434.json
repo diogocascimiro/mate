@@ -1,11 +1,11 @@
 {
- "versao": 27,
+ "versao": 28,
  "id": "2691434",
  "data": "2026-12-04",
  "url": "https://mediaserver.almg.gov.br/acervo/691/434/2691434.pdf",
  "obs": "",
  "paginas": 114,
- "extraido_em": "2026-12-04T12:08:19.024Z",
+ "extraido_em": "2026-12-15T19:52:03.830Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -56,22 +56,22 @@
     {
      "prop": "PL 4325/2025",
      "pag": 4,
-     "status": "ok",
-     "mate": "publicada no DL em 4 12 2026, pág 4",
+     "status": "pendente",
+     "mate": "",
      "origem": "Proposição de Lei 27108"
     },
     {
      "prop": "PL 5443/2026",
      "pag": 4,
-     "status": "ok",
-     "mate": "publicada no DL em 4 12 2026, pág 4",
+     "status": "pendente",
+     "mate": "",
      "origem": "Proposição de Lei 27109"
     },
     {
      "prop": "PL 5270/2026",
      "pag": 4,
-     "status": "ok",
-     "mate": "publicada no DL em 4 12 2026, pág 4",
+     "status": "pendente",
+     "mate": "",
      "origem": "Proposição de Lei 27110"
     },
     {
@@ -105,7 +105,7 @@
    ]
   },
   {
-   "desc": "OFÍCIOS - OUTROS",
+   "desc": "OFÍCIOS - PROJETOS DE LEI COMPLEMENTAR",
    "pag": "8",
    "props": [
     {
@@ -231,8 +231,8 @@
     {
      "prop": "PL 5234/2026",
      "pag": 20,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 20"
     },
     {
      "prop": "PRE 135/2026",
@@ -261,104 +261,104 @@
     {
      "prop": "PL 5654/2026",
      "pag": 33,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 33"
     },
     {
      "prop": "PL 2987/2024",
      "pag": 35,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 35"
     },
     {
      "prop": "PL 3597/2022",
      "pag": 37,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 37"
     },
     {
      "prop": "PL 71/2023",
      "pag": 38,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 39"
     },
     {
      "prop": "PL 1824/2023",
      "pag": 40,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 40"
     },
     {
      "prop": "PL 1947/2024",
      "pag": 42,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 42"
     },
     {
      "prop": "PL 3307/2025",
      "pag": 43,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 43"
     },
     {
      "prop": "PL 3360/2025",
      "pag": 45,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 45"
     },
     {
      "prop": "PL 3531/2025",
      "pag": 46,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 46"
     },
     {
      "prop": "PL 4290/2025",
      "pag": 47,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 47"
     },
     {
      "prop": "PL 4446/2025",
      "pag": 49,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 49"
     },
     {
      "prop": "PL 4926/2025",
      "pag": 51,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 51"
     },
     {
      "prop": "PL 6220/2026",
      "pag": 52,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 52"
     },
     {
      "prop": "PL 2380/2024",
      "pag": 54,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 54"
     },
     {
      "prop": "PL 3662/2025",
      "pag": 56,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 56"
     },
     {
      "prop": "PL 4783/2025",
      "pag": 57,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 57"
     },
     {
      "prop": "PL 5549/2026",
      "pag": 59,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 59"
     }
    ]
   },
@@ -921,7 +921,7 @@
    ]
   },
   {
-   "desc": "CORRESPONDÊNCIA: OFÍCIOS - OUTROS",
+   "desc": "CORRESPONDÊNCIA: OFÍCIOS - PROJETOS DE LEI COMPLEMENTAR",
    "pag": "106",
    "props": [
     {
@@ -1707,5 +1707,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-09T20:09:19.896Z"
+ "conferido_em": "2026-12-15T19:57:48.765Z"
 }

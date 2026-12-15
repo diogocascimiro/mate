@@ -1,11 +1,11 @@
 {
- "versao": 27,
+ "versao": 28,
  "id": "2687992",
  "data": "2026-12-01",
  "url": "https://mediaserver.almg.gov.br/acervo/687/992/2687992.pdf",
  "obs": "",
  "paginas": 1,
- "extraido_em": "2026-12-02T12:07:21.977Z",
+ "extraido_em": "2026-12-15T19:51:50.694Z",
  "grupos": [
   {
    "desc": "ERRATAS",
@@ -20,5 +20,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-09T20:08:34.444Z"
+ "conferido_em": "2026-12-15T19:54:21.236Z"
 }

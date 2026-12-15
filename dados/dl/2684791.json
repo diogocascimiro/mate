@@ -1,11 +1,11 @@
 {
- "versao": 27,
+ "versao": 28,
  "id": "2684791",
  "data": "2026-12-01",
  "url": "https://mediaserver.almg.gov.br/acervo/684/791/2684791.pdf",
  "obs": "",
  "paginas": 42,
- "extraido_em": "2026-12-02T12:07:20.966Z",
+ "extraido_em": "2026-12-15T19:51:50.414Z",
  "grupos": [
   {
    "desc": "PARECERES",
@@ -115,5 +115,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-09T20:08:34.444Z"
+ "conferido_em": "2026-12-15T19:54:21.235Z"
 }

@@ -1,0 +1,43 @@
+{
+ "versao": 28,
+ "id": "2693823",
+ "data": "2026-12-10",
+ "url": "https://mediaserver.almg.gov.br/acervo/693/823/2693823.pdf",
+ "obs": "",
+ "paginas": 2,
+ "extraido_em": "2026-12-15T19:52:59.355Z",
+ "grupos": [
+  {
+   "desc": "PARECERES",
+   "pag": "1",
+   "props": [
+    {
+     "prop": "PL 3772/2025",
+     "pag": 1,
+     "status": "ok",
+     "mate": "Publicado no DL em 10 12 2026, pág 67"
+    }
+   ]
+  },
+  {
+   "desc": "ERRATAS",
+   "pag": "2",
+   "props": [
+    {
+     "prop": "PL 3772/2025",
+     "pag": 2,
+     "status": "ok",
+     "mate": "Publicado no DL em 10 12 2026, pág 67"
+    }
+   ],
+   "erratas": [
+    {
+     "titulo": "PARECER PARA O 1º TURNO DO PROJETO DE LEI Nº 3.772/2025 Comissão de Constituição e Justiça",
+     "texto": "Fica sem efeito a publicação da matéria em epígrafe, na edição de 10/12/2026, nas págs. 66 e 67.",
+     "pag": 2
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-15T20:08:03.234Z"
+}
