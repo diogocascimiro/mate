@@ -647,9 +647,10 @@ function renderTab(){
 // (aprovação conclusiva "Aprovada a proposição em turno único"; relator com "Dr."/"Dra." no nome)
 // dia de implantar o RQC: 2 dias úteis depois da reunião; vence quando hoje já passou desse dia
 const somaUteis = (d, n) => { let s = d; while (n > 0) { s = new Date(new Date(s + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10); if (ehUtil(s)) n--; } return s; };
-const rqcVencido = i => hoje > somaUteis(i.data, 2);
+// relatório aprovado em reunião de comissão: aguarda solução de outro setor (na planilha a linha "RQC: ... - RELATÓRIO" fica laranja), então não vence
+const rqcVencido = i => !/relat[oó]rio/i.test(i.acao || "") && hoje > somaUteis(i.data, 2);
 const ausentes = new Set();   // proposição que ainda não aparece na base pública do portal
-const obsPortal = i => i.mate ? "" : /^RQC /.test(i.prop) ? (rqcVencido(i) ? (ausentes.has(i.prop) ? "Prazo de implantação vencido — provável ementa não revisada" : "Prazo de implantação vencido") : "") : ausentes.has(i.prop) ? "Ainda não aparece no portal" : "";
+const obsPortal = i => i.mate ? "" : /^RQC /.test(i.prop) ? (rqcVencido(i) ? (ausentes.has(i.prop) ? "Prazo de implantação vencido — provável ementa não revisada" : "Prazo de implantação vencido") : /relat[oó]rio/i.test(i.acao || "") && hoje > somaUteis(i.data, 2) ? "Relatório: aguardando outro setor" : "") : ausentes.has(i.prop) ? "Ainda não aparece no portal" : "";
 const normC = s => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 function reconferir(i){
   if (!i._de) i._de = i.status;
@@ -712,8 +713,32 @@ async function especiais(itens){
   };
   for (let k = 0; k < fila.length; k += 8) await Promise.all(fila.slice(k, k + 8).map(um));
 }
+// Parecer com relatoria divergente do resultado da reunião no portal: o DL é a fonte (o resultado pode ter saído errado).
+// Se o MATE já tem "Publicado no DL em ..., pág N" e a assinatura do parecer no DL traz o mesmo relator do MATE, confere.
+// (Cultura 14/12/2026, PL 5343/2026: resultado no portal com Dep. Lohanna; DL de 15/12, pág. 38, e MATE com Dep. Beatriz Cerqueira)
+const textoDL = new Map();
+async function pareceresPeloDL(itens){
+  const fila = itens.filter(i => i.status === "divergente" && /^parecer aprovado/i.test(i.acao || "") && /Publicado no DL em \d{1,2} \d{1,2} \d{4}, p[áa]g \d+/i.test(i.mate || ""));
+  for (const i of fila) {
+    try {
+      const m = i.mate.match(/Publicado no DL em (\d{1,2}) (\d{1,2}) (\d{4}), p[áa]g (\d+)/i);
+      const data = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`, pag = +m[4];
+      const rel = (i.mate.match(/Relatoria: Dep\. ([^.‖]+?)\./i) || [])[1]; if (!rel) continue;
+      const ed = ((indice && indice.edicoes) || []).find(e => e.fonte === "DL" && e.data === data); if (!ed) continue;
+      const ch = data + "_" + ed.id;
+      if (!textoDL.has(ch)) { let tx = ""; try { const r = await fetch(DADOS + "/dados/planilha/texto/" + ch + ".txt", { cache: "no-store" }); if (r.ok) tx = await r.text(); } catch (e) {} textoDL.set(ch, tx); }
+      const txt = textoDL.get(ch).split("\n").filter(l => { const p = parseInt(l, 10); return p >= pag - 1 && p <= pag + 8; }).map(l => l.replace(/^\d+[* ]\| /, "")).join(" ");
+      const [, na] = i.prop.split(" "); const [n, a] = na.split("/");
+      const k = txt.search(new RegExp("PARECER [^|]{0,80}?N[º°]\\s*" + n.replace(/\B(?=(\d{3})+(?!\d))/g, ".").replace(/\./g, "\\.") + "\\/" + a)); if (k < 0) continue;
+      const ass = txt.slice(k).match(/Sala das Comiss[õo]es,[^.]*\.\s*([^]{0,300}?)(?=\s[A-ZÁÉÍÓÚ][A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{6,}|$)/); if (!ass) continue;
+      const relDL = (ass[1].match(/(?:^|[–-])\s*([^–,]+?),\s*relatora?\b/i) || [])[1]; if (!relDL) continue;
+      if (normC(relDL) === normC(rel)) { if (!i._de) i._de = i.status; i.status = "ok"; i.mate += " ‖ Relatoria conforme o DL de " + m[1] + "/" + m[2] + " (pág. " + pag + "): o resultado da reunião no portal diverge."; }
+    } catch (e) {}
+  }
+}
 async function ajustarResumo(data, itens){
   await especiais(itens);
+  await pareceresPeloDL(itens);
   itens.forEach(reconferir);
   const mud = itens.filter(i => i._de && i._de !== i.status); if (!mud.length || !resumo || !resumo.dias) return;
   for (const i of mud) {
