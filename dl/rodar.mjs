@@ -11,7 +11,7 @@ import { extrairDL, refs, refsErrata } from "./extrair.js";
 import { planilhaDL } from "./planilha.mjs";
 
 const API = "https://dadosabertos.almg.gov.br/api/v2";
-const VERSAO = 30;                 // muda quando a extração muda: reprocessa as edições
+const VERSAO = 31;                 // muda quando a extração muda: reprocessa as edições
 const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -305,7 +305,7 @@ async function rodarDL(){
       if (/^PROPLEI /.test(p.prop)) {   // Proposição de Lei: o lançamento vai no projeto de origem
         const n = p.prop.split(" ")[1];
         let o = null;
-        try { const j = await api(`/proposicoes/pesquisa/avancada?tp=5&p=1&expr=${encodeURIComponent("Proposição de Lei " + n)}`); o = ((j && j.resultado && j.resultado.listaItem) || []).find(o => (o.listaHistoricoTramitacoes || []).some(h => new RegExp("Proposi[cç][aã]o de Lei " + n + "\\b").test(h.historico || ""))); } catch {}
+        try { const j = await api(`/proposicoes/pesquisa/avancada?tp=10&p=1&expr=${encodeURIComponent('"Proposição de Lei ' + n + '"')}`); o = ((j && j.resultado && j.resultado.listaItem) || []).find(o => (o.listaHistoricoTramitacoes || []).some(h => new RegExp("Proposi[cç][aã]o de Lei " + n + "\\b").test(h.historico || ""))); } catch {}
         if (!o) { p.status = uteisDesde(e.data) <= CARENCIA ? "aguardando" : "revisar"; continue; }
         p.origem = "Proposição de Lei " + n; p.prop = o.siglaTipoProjeto + " " + o.numero + "/" + o.ano;
         cacheHist.set(p.prop, o.listaHistoricoTramitacoes || []);

@@ -613,10 +613,14 @@ function renderTab(){
     }
     // Requerimentos de comissões, como na planilha: "RQC: SAÚDE, APROVADOS"
     const grupos = [];
+    // RQC recebido numa reunião anterior do mesmo dia (ex.: Saúde extraordinária 9h45 recebe, ordinária 10h aprova): a segunda é só "APROVADOS"
+    const recebidoAntes = new Map();
+    for (const r of com) for (const i of visiveis) if (i.reuniao_id === r.id && /^RQC /.test(i.prop) && /recebid/i.test(i.acao) && !/aprovad/i.test(i.acao)) { const h = recebidoAntes.get(i.prop); if (!h || r.hora < h) recebidoAntes.set(i.prop, r.hora); }
     for (const r of com) {
       const rq = visiveis.filter(i => i.reuniao_id === r.id && /^RQC /.test(i.prop));
       // RQC sem tramitação anterior à reunião (nem publicado, nem recebido antes): "RECEBIDOS E APROVADOS", como na planilha
-      const cat = i => /relat[oó]rio/i.test(i.acao) ? "RELATÓRIO" : /aprovad/i.test(i.acao) ? (i.anterior === 1 ? "APROVADOS" : "RECEBIDOS E APROVADOS") : /recebid/i.test(i.acao) ? "RECEBIDOS" : i.acao.toUpperCase();
+      const antes = i => i.anterior === 1 || (recebidoAntes.has(i.prop) && recebidoAntes.get(i.prop) < r.hora);
+      const cat = i => /relat[oó]rio/i.test(i.acao) ? "RELATÓRIO" : /aprovad/i.test(i.acao) ? (antes(i) ? "APROVADOS" : "RECEBIDOS E APROVADOS") : /recebid/i.test(i.acao) ? "RECEBIDOS" : i.acao.toUpperCase();
       const porCat = new Map(); rq.forEach(i => { const c = cat(i); if (!porCat.has(c)) porCat.set(c, []); porCat.get(c).push(i); });
       for (const [c, l] of porCat) grupos.push([r, c, l]);
     }

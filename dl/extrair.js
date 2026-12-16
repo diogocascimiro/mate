@@ -39,7 +39,7 @@ export function refs(texto, forcarRQC, comPos, tipoBase){
     if (kw && /^(sub)?emendas?$|^substitutivos?$/i.test(kw[1].trim()) && tipo) emendaNaLista = true;
     else if (kw) tipo = tipoDe(kw[1]);
     else if (!/([;:.()]|[;,]\s*e)\s*[–-]?\s*$/.test(antes) && antes.trim()) tipo = null;   // item de lista também termina em "; e"
-    else if (tipoBase && (!tipo || /;\s*(e\s*)?$/.test(antes))) tipo = tipoBase;   // lista ("...; nº 23.409/2026, ..."): cada item volta ao tipo da lista, mesmo depois de "Projeto de Lei nº ..." citado no item anterior
+    else if (tipoBase && (!tipo || /[;.]\s*(e\s*)?$/.test(antes))) tipo = tipoBase;   // "." também: item novo depois de "... Projeto de Lei nº 6.309/2026, que ... menciona." (DL 16/12/2026, pág. 20)   // lista ("...; nº 23.409/2026, ..."): cada item volta ao tipo da lista, mesmo depois de "Projeto de Lei nº ..." citado no item anterior
     // ata de comissão: correspondência "prestando informações relativas ao Requerimento nº ..." só cita requerimento antigo (não é RQC a lançar)
     // idem para "voto de congratulações formulado em atenção ao Requerimento nº ..." e "de que trata o Requerimento nº ..."
     if (forcarRQC && /\b(relativ[ao]s?|referentes?|em resposta|em atenção|de que trata)\s+(a|ao|aos|à|às|o|os)\s+requerimentos?(\s+em\s+comiss[aã]o)?\s*$/i.test(antes)) { tipo = null; continue; }
@@ -61,6 +61,8 @@ export function refs(texto, forcarRQC, comPos, tipoBase){
       if (antesC === "/" || antesC === "-" || /^\/\d/.test(depois) || /^[ªº°\-]/.test(depois)) { pend = []; continue; }
       // número de ofício com "nº" digitado errado ("Ofício º 1079/2026/GAB-GM", DL 11/12/2026, pág. 21): não é proposição
       if (/of[ií]cio(-e)?\s*n?[º°]?\s*$/i.test(trecho.slice(Math.max(0, k.index - 14), k.index))) { pend = []; continue; }
+      // "Ofício Pres. nº 73/2026, da Câmara dos Deputados" (DL 16/12/2026, pág. 167): sigla do órgão entre "Ofício" e "nº" também não é proposição
+      if (/of[ií]cio(-e)?(\s+(?!requerimento|projeto|proposi)[A-ZÀ-Ú][\wÀ-ú.\-\/]*){1,4}\s+n[º°]\s*$/i.test(texto.slice(Math.max(0, i + desloc + k.index - 50), i + desloc + k.index))) { pend = []; continue; }
       const n = parseInt(k[1].replace(/\./g, ""), 10);
       const entre = trecho.slice(Math.max(0, k.index - 4), k.index);
       if (/\sa\s+$/.test(entre) && pend.length) { const ini2 = pend[pend.length - 1]; if (n > ini2 && n - ini2 <= 600) for (let x = ini2 + 1; x < n; x++) pend.push(x); }
@@ -178,6 +180,8 @@ export function extrairDL(lines){
         if (/^LEITURA/.test(bdesc) && /emendas?\s+aos?\s+Projetos?\s+de\s+Lei(\s+Complementar)?\s+n[º°]s?\.?\s*[\d.\/,\se]*$/i.test(buf.slice(Math.max(0, r.idx - 90), r.idx))) continue;
         let d = bdesc;
         if (d === "OFÍCIOS" || d === "CORRESPONDÊNCIA: OFÍCIOS") d += " - " + (/^RQ/.test(r.prop) ? "REQUERIMENTOS" : /^PL /.test(r.prop) ? "PROJETOS DE LEI" : /^PLC /.test(r.prop) ? "PROJETOS DE LEI COMPLEMENTAR" : "OUTROS");
+        // ofício com pedido de prorrogação de prazo deferido ("(– Prorrogado o prazo, nos termos do art. 7º ...)"): linha própria, como na planilha
+        if (/^(CORRESPONDÊNCIA: )?OFÍCIOS - REQUERIMENTOS$/.test(d)) { const resto = buf.slice(r.idx, r.idx + 500), fp = resto.search(/\(\s*[–-]/); if (fp >= 0 && !/\)|of[ií]cio/i.test(resto.slice(0, fp)) && /^\(\s*[–-]\s*prorrogad[oa]\s+o\s+prazo/i.test(resto.slice(fp))) d = "OFÍCIOS - PRORROGAÇÃO DE PRAZO"; }
         add(d, r.prop, pagDe(r.idx));
       }
       // Leitura de Comunicações: "aprovadas as Propostas de Ação Legislativa nºs 216 a 218, ...; 223, 224 e 266/2026 na forma de ...; e 222/2026 ...;
@@ -230,13 +234,22 @@ export function extrairDL(lines){
       flush();
       let titulo = t; if (lines[li + 1] && lines[li + 1].b > 0.8 && !/^Presid/.test(lines[li + 1].t)) titulo += " " + lines[li + 1].t;
       const c = titulo.match(/COMISS[AÃ]O (?:DE |DO |DA |DOS |DAS )?(.+?) NA \d/);
-      const d = titulo.match(/EM (\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      const d = titulo.match(/EM (\d{1,2})[º°]?\/(\d{1,2})\/(\d{4})/);   // "EM 1º/12/2026"
       ata = { comissao: c ? c[1] : null, data: d ? d[1].padStart(2, "0") + "/" + d[2].padStart(2, "0") : "" };
       sub = null; doc = null; sumario = !ata.comissao; if (ata.comissao && lines[li + 1] && lines[li + 1].b > 0.8) li++; continue;
     }
     if (sumario) { if (bold && /^(Comparecimento|Abertura)/.test(t)) sumario = false; else continue; }
     if (topo === "ATAS" && ata && !ata.comissao) plen.push(l);   // ata de Plenário: guardada para as votações nominais (abaixo)
-    if (topo === "ATAS" && ata && ata.comissao) { push("REQUERIMENTOS DE COMISSÃO: " + ata.comissao + ", " + ata.data, t, l.p, true, /^RQC /, "RQC"); continue; }
+    if (topo === "ATAS" && ata && ata.comissao) {
+      // relatório aprovado na reunião que cita o requerimento de origem ("é aprovado ... o relatório final ..., referente ao Requerimento nº 13.318/2025",
+      // DL 16/12/2026, pág. 19; "aprovado o relatório de visita ..., em atendimento ao Requerimento de Comissão nº ..."): linha "- RELATÓRIO", como na planilha
+      ata.jan = ((ata.jan || "") + " " + t).slice(-700); ata.rel = ata.rel || new Set();
+      for (const m of ata.jan.matchAll(/aprovad[oa]s?\b(?:(?!\bRequerimentos?\b)[\s\S]){0,250}?\brelat[óo]rios?\b(?:(?!\b(?:aprovad|Requerimentos?\s+n[º°]s?\s*[\d.]+\/\d{4}\s*[,;]?\s*da\s+deputad))[\s\S]){0,350}?(?:referente|em atendimento|decorrente|em cumprimento)\s+(?:a[oà]?|d[oa])\s+Requerimento(?:\s+de\s+Comiss[aã]o)?\s+n[º°]\s*([\d.]+)\/(\d{4})/gi)) {
+        const prop = "RQC " + m[1].replace(/\./g, "") + "/" + m[2];
+        if (!ata.rel.has(prop)) { ata.rel.add(prop); add("REQUERIMENTOS DE COMISSÃO: " + ata.comissao + ", " + ata.data + " - RELATÓRIO", prop, l.p); }
+      }
+      push("REQUERIMENTOS DE COMISSÃO: " + ata.comissao + ", " + ata.data, t, l.p, true, /^RQC /, "RQC"); continue;
+    }
     // "Despacho de Requerimentos" (caixa baixa, negrito) vem logo depois da Comunicação da Presidência, que é seção de topo:
     // é outro grupo; sem isso, os requerimentos despachados entravam na comunicação (e na preclusão de prazo)
     if (bold && !upper && /^Despacho de Requerimentos?$/i.test(t) && /^COMUNICACAO DA PRESIDENCIA/.test(topo)) { flush(); topoTxt = "DESPACHO DE REQUERIMENTOS"; continue; }
@@ -330,6 +343,12 @@ export function extrairDL(lines){
   }
   flush();
   votacoesNominais(plen, add);
+  // RQC do relatório aprovado não é requerimento recebido/aprovado na reunião: sai da linha principal da ata
+  for (const g of grupos.values()) if (/^REQUERIMENTOS DE COMISSÃO: .* - RELATÓRIO$/.test(g.desc)) {
+    const pr = grupos.get(g.desc.replace(/ - RELATÓRIO$/, "")); if (!pr) continue;
+    const fora = new Set(g.props.map(x => x.prop || x)); pr.props = pr.props.filter(x => !fora.has(x.prop || x));
+  }
+  for (const [k, g] of [...grupos]) if (!g.props.length && /^REQUERIMENTOS DE COMISSÃO: /.test(g.desc)) grupos.delete(k);
   const out = [];
   for (const g of grupos.values()) {
     const ps = [...g.pags].sort((a, b) => a - b);
