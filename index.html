@@ -400,13 +400,13 @@ async function get(u){
   return j;
 }
 function el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-const TIPO_NOME = { PL:"Projeto de Lei", PLC:"Projeto de Lei Complementar", PRE:"Projeto de Resolução", PEC:"Proposta de Emenda à Constituição", RQC:"Requerimento de Comissão", RQN:"Requerimento", VET:"Veto", MSG:"Mensagem", IND:"Indicação", OFI:"Ofício", LEI:"Lei", LCP:"Lei Complementar", EMC:"Emenda à Constituição", PROPLEI:"Proposição de Lei", PLE:"Proposta de Ação Legislativa" };
+const TIPO_NOME = { PL:"Projeto de Lei", PLC:"Projeto de Lei Complementar", PRE:"Projeto de Resolução", PEC:"Proposta de Emenda à Constituição", RQC:"Requerimento de Comissão", RQN:"Requerimento", VET:"Veto", MSG:"Mensagem", IND:"Indicação", OFI:"Ofício", LEI:"Lei", LCP:"Lei Complementar", EMC:"Emenda à Constituição", PROPLEI:"Proposição de Lei", RESOL:"Resolução", PLE:"Proposta de Ação Legislativa" };
 const TIPO_COR = { PL:"#5aa293", PLC:"#3f8f86", PRE:"#6c8fb3", PEC:"#8a6bb0", RQC:"#4f86a8", RQN:"#4f86a8", VET:"#a8566a", MSG:"#b08a3e", LEI:"#7a6a3a", LCP:"#7a6a3a", EMC:"#7a6a3a", PROPLEI:"#8c7b4f" };
 function propCell(prop){
   const [tp, na] = prop.split(" ");
   const td = el("td", "p");
   const a = el("a", "propb"); a.href = "https://www.almg.gov.br/projetos-de-lei/" + tp + "/" + na; a.target = "_blank"; a.rel = "noopener"; a.title = "Abrir no portal da ALMG";
-  if (/^(LEI|LCP|EMC)$/.test(tp)) a.href = "https://www.almg.gov.br/legislacao-mineira/texto/" + tp + "/" + na.replace("/", "/") + "/"; if (tp === "PROPLEI" || tp === "OFI" || tp === "MSG") { a.removeAttribute("href"); a.title = ""; }
+  if (/^(LEI|LCP|EMC)$/.test(tp)) a.href = "https://www.almg.gov.br/legislacao-mineira/texto/" + tp + "/" + na.replace("/", "/") + "/"; if (tp === "PROPLEI" || tp === "RESOL" || tp === "OFI" || tp === "MSG") { a.removeAttribute("href"); a.title = ""; }
   const sg = el("span", "sg", tp === "PROPLEI" ? "PLE" : tp); sg.style.background = TIPO_COR[tp] || "#5aa293";
   const nm = el("span", "nm"); nm.append(el("b", null, na), el("small", null, (TIPO_NOME[tp] || tp).toUpperCase()));
   a.append(sg, nm); td.appendChild(a); return td;

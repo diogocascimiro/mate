@@ -14,7 +14,7 @@ const TIPOS = [
   [/^propostas? de a[cç][aã]o legislativa/i, "PLE"],
 ];
 const QUEBRA = /^(emendas?|substitutivos?|of[ií]cios?|leis?|decretos?|resolu[cç](ão|ões)|pareceres?|atas?|portarias?|deliberaç(ão|ões)|editais?|avulsos?|subemendas?|artigos?|art\.|incisos?|processos?|contratos?|convênios?|reuni(ão|ões)|termos?)$/i;
-const KW = /(relat[oó]rios? de evento institucional|propostas? de a[cç][aã]o legislativa|projetos? de lei complementar|projetos? de lei|projetos? de resolu[cç][aã]o|propostas? de emenda [aà] constitui[cç][aã]o|requerimentos? de comiss[aã]o|requerimentos?|mensage(?:m|ns)|vetos?|indica[cç](?:ão|ao|ões|oes)|emendas?|subemendas?|substitutivos?|of[ií]cios?|leis?|leis complementares|lei complementar|decretos?|resolu[cç](?:ão|ões)|pareceres?|deliberaç(?:ão|ões)|portarias?|atos?|avisos?|processos?)\s*:?\s*$/i;
+const KW = /(relat[oó]rios? de evento institucional|propostas? de a[cç][aã]o legislativa|projetos? de lei complementar|projetos? de lei|projetos? de resolu[cç][aã]o|propostas? de emenda [aà] constitui[cç][aã]o|requerimentos? (?:de|em) comiss[aã]o|requerimentos?|mensage(?:m|ns)|vetos?|indica[cç](?:ão|ao|ões|oes)|emendas?|subemendas?|substitutivos?|of[ií]cios?|leis?|leis complementares|lei complementar|decretos?|resolu[cç](?:ão|ões)|pareceres?|deliberaç(?:ão|ões)|portarias?|atos?|avisos?|processos?)\s*:?\s*$/i;
 function tipoDe(palavra){
   if (QUEBRA.test(palavra) || /^(leis? complementar(es)?|portarias?|atos?|avisos?|processos?)$/i.test(palavra)) return null;
   for (const [rx, sg] of TIPOS) if (rx.test(palavra)) return sg;
@@ -96,7 +96,7 @@ function classeRQ(item){
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/\s+/g, " ").trim();
 const TOPO = /^(ATAS|MAT[EÉ]RIA DE REUNI[AÃ]O D[OE] PLEN[AÁ]RIO|PARECERES|PARECERES SOBRE VETOS?|TRAMITA[CÇ][AÃ]O DE PROPOSI[CÇ][OÕ]ES|CORRESPOND[EÊ]NCIA DESPACHADA PELO 1[ºo°]-SECRET[AÁ]RIO|ERRATAS?|MAT[EÉ]RIA ADMINISTRATIVA|EDITAIS DE CONVOCA[CÇ][AÃ]O|ORDENS? DO DIA|LEIS PROMULGADAS|PROPOSI[CÇ][OÕ]ES DE LEI|RESOLU[CÇ][AÃ]O|RESOLU[CÇ][OÕ]ES|MANIFESTA[CÇ][OÕ]ES|PRONUNCIAMENTOS|COMUNICA[CÇ][OÕ]ES DESPACHADAS PELO PRESIDENTE|DECIS[AÃ]O DA PRESID[EÊ]NCIA|ACORDO DE L[IÍ]DERES|COMUNICA[CÇ][AÃ]O DA PRESID[EÊ]NCIA|EMENDAS? OU SUBSTITUTIVOS? PUBLICADOS|EMENDAS N[AÃ]O RECEBIDAS PUBLICADAS|VOTA[CÇ][OÕ]ES NOMINAIS|PROPOSI[CÇ][OÕ]ES N[AÃ]O RECEBIDAS|ORDEM DO DIA|LEIS)$/;
 const IGNORA_TOPO = /^(MAT[EÉ]RIA ADMINISTRATIVA|MAT[EÉ]RIA VOTADA|ASSEMBLEIA FISCALIZA|EDITAIS DE CONVOCA|ORDENS? DO DIA|ORDEM DO DIA|PRONUNCIAMENTOS|MESA DA ASSEMBLEIA|SUM[AÁ]RIO)/;
-const IGNORA_SUB = /^(Comparecimento|Abertura|Atas|Encerramento|Quest(ão|ões) de Ordem|Falta de Qu[oó]rum|Abertura de Inscri|1ª Parte|2ª Parte|1ª Fase|2ª Fase|3ª Fase|Presid[eê]ncia d|Oradores Inscritos|Registro de Presen|Interrup|Suspens|Inexist[eê]ncia de Qu[oó]rum|Comunica[cç][oõ]es$|Discuss[aã]o e Vota[cç][aã]o de Pareceres$)/i;
+const IGNORA_SUB = /^(Comparecimento|Abertura|Reabertura|Atas|Encerramento|Quest(ão|ões) de Ordem|Falta de Qu[oó]rum|Abertura de Inscri|1ª Parte|2ª Parte|1ª Fase|2ª Fase|3ª Fase|Presid[eê]ncia d|Oradores Inscritos|Registro de Presen|Interrup|Suspens|Inexist[eê]ncia de Qu[oó]rum|Comunica[cç][oõ]es$|Discuss[aã]o e Vota[cç][aã]o de Pareceres$)/i;
 const SUB_NOME = s => norm(s);
 const ATA_SUB = /^(Atas|Correspond[eê]ncia|Apresenta[cç][aã]o de Proposi[cç][oõ]es|Recebimento de Proposi[cç][oõ]es|Palavras d[ao] President[ea]|Comunica[cç](ão|ões) da Presid[eê]ncia|Leitura de Comunica[cç][oõ]es|Designa[cç][aã]o de Comiss(ão|ões)|Decis(ão|ões) da Presid[eê]ncia|Despacho de Requerimentos?|Vota[cç][aã]o de Requerimentos?|Acordo de L[ií]deres|Quest(ão|ões) de Ordem|Comunica[cç][oõ]es|Discuss[aã]o e Vota[cç][aã]o d|Mat[eé]ria Votada|Vota[cç](ão|ões) Nomina|Homenagem P[oó]stuma|Declara[cç](ão|ões) de Voto|Encerramento|Comparecimento|Abertura|[123]ª (Parte|Fase)|Ordem do Dia|Inexist[eê]ncia de Qu[oó]rum|Falta de Qu[oó]rum|Oradores Inscritos|Registro de Presen|Suspens|Reabertura|Interrup|Prorroga|Leitura e Aprova|Requerimentos?$|Pronunciamentos|Questão de Ordem|Recebimento de Correspond|Pareceres|Recebimento|Vota[cç][aã]o|Elei[cç][aã]o)/i;
 const IGNORA_SUB2 = /^(Discuss[aã]o e Vota[cç][aã]o d|Mat[eé]ria Votada|Homenagem P[oó]stuma|Declara[cç](ão|ões) de Voto|Pronunciamentos|Elei[cç][aã]o)/i;
@@ -272,8 +272,17 @@ export function extrairDL(lines){
     if (topo === "ATAS" || plenMat) {
       if (!sub || IGNORA_SUB.test(sub) || IGNORA_SUB2.test(sub)) continue;
       const S = SUB_NOME(sub);
+      // "RECEBIMENTO DE EMENDAS" na Matéria de Reunião do Plenário ("– Foram recebidas na 6ª Reunião Extraordinária ... as seguintes emendas ao
+      // Projeto de Lei nº 6.219/2026." e depois "EMENDA Nº 1", "EMENDA Nº 2"...; DL 11/12/2026, págs. 136-138): EMENDAS OU SUBSTITUTIVOS PUBLICADOS
+      if (/^RECEBIMENTO DE EMENDAS/.test(S)) {
+        if (!bold && /seguintes\s+emendas/i.test(t + " " + ((lines[li - 1] || {}).t || ""))) {
+          const m = (t + " " + ((lines[li + 1] || {}).t || "")).match(/emendas\s+ao\s+(Projeto\s+de\s+Lei(?:\s+Complementar)?|Projeto\s+de\s+Resolu[cç][aã]o)\s+n[º°]\s*([\d.]+)\/(\d{4})/i);
+          if (m) { emendaOrc = TIPO_TITULO(norm(m[1])) + " " + m[2].replace(/\./g, "") + "/" + m[3]; add("EMENDAS OU SUBSTITUTIVOS PUBLICADOS", emendaOrc, l.p); }
+        } else if (bold && /^EMENDA N[º°]/i.test(t) && emendaOrc) add("EMENDAS OU SUBSTITUTIVOS PUBLICADOS", null, l.p);
+        continue;
+      }
       if (/^(RECEBIMENTO DE )?CORRESPONDENCIA/.test(S)) {
-        if (doc && /^MENSAGEM/.test(doc)) {
+        if (doc && /^MENSAGEM/.test(doc) && !/^MENSAGE(M|NS) POR CORREIO/.test(doc)) {   // "MENSAGEM POR CORREIO ELETRÔNICO" é correspondência, como os ofícios
           if (bold && /^MENSAGEM/.test(t)) {
             const nx = lines.slice(li + 1, li + 120).find(x => x.b > 0.8 && x.t === x.t.toUpperCase() && !/^MENSAGEM/.test(x.t)); const tp = nx ? nx.t.replace(/\s+N[º°O].*$/i, "") : "PROPOSIÇÃO";
             // texto da própria mensagem (até o próximo título): retificação, emenda/substitutivo ou encaminhamento de projeto
@@ -329,6 +338,11 @@ export function extrairDL(lines){
         const m = (t + " " + ((lines[li + 1] || {}).t || "")).match(/emendas\s+ao\s+(Projeto\s+de\s+Lei(?:\s+Complementar)?|Projeto\s+de\s+Resolu[cç][aã]o)\s+n[º°]\s*([\d.]+)\/(\d{4})/i);
         if (m) { emendaOrc = TIPO_TITULO(norm(m[1])) + " " + m[2].replace(/\./g, "") + "/" + m[3]; add("EMENDAS OU SUBSTITUTIVOS PUBLICADOS", emendaOrc, l.p); }
       } else if (bold && /^EMENDA N[º°]/i.test(t) && emendaOrc) add("EMENDAS OU SUBSTITUTIVOS PUBLICADOS", null, l.p);   // estende as páginas até a última emenda
+      continue;
+    } else if (/^RESOLUC(OES|AO)$/.test(topo)) {
+      // Resolução promulgada: o lançamento é no projeto de resolução de origem (resolvido em rodar.mjs pela busca "Resolução N")
+      const m = bold && t.match(/^RESOLU[CÇ][AÃ]O N[º°]\s*([\d.]+),/i);
+      if (m) add("RESOLUÇÃO", "RESOL " + m[1].replace(/\./g, ""), l.p);
       continue;
     } else if (/^PROPOSICOES DE LEI/.test(topo)) {
       const m = bold && t.match(/^PROPOSI[CÇ][AÃ]O DE LEI N[º°]\s*([\d.]+)$/i);
