@@ -339,6 +339,11 @@ export function extrairDL(lines){
         if (m) { emendaOrc = TIPO_TITULO(norm(m[1])) + " " + m[2].replace(/\./g, "") + "/" + m[3]; add("EMENDAS OU SUBSTITUTIVOS PUBLICADOS", emendaOrc, l.p); }
       } else if (bold && /^EMENDA N[º°]/i.test(t) && emendaOrc) add("EMENDAS OU SUBSTITUTIVOS PUBLICADOS", null, l.p);   // estende as páginas até a última emenda
       continue;
+    } else if (/^LEIS( PROMULGADAS)?$/.test(topo)) {
+      // Lei promulgada pela Assembleia (DL 15/12/2026, pág. 1, "LEI Nº 26.111"): o lançamento é no projeto de origem ("Lei 26111 publicada no DL em ...")
+      const m = bold && t.match(/^LEI N[º°]\s*([\d.]+),/i);
+      if (m) add("LEIS PROMULGADAS", "LEIPROM " + m[1].replace(/\./g, ""), l.p);
+      continue;
     } else if (/^RESOLUC(OES|AO)$/.test(topo)) {
       // Resolução promulgada: o lançamento é no projeto de resolução de origem (resolvido em rodar.mjs pela busca "Resolução N")
       const m = bold && t.match(/^RESOLU[CÇ][AÃ]O N[º°]\s*([\d.]+),/i);
@@ -347,6 +352,8 @@ export function extrairDL(lines){
     } else if (/^PROPOSICOES DE LEI/.test(topo)) {
       const m = bold && t.match(/^PROPOSI[CÇ][AÃ]O DE LEI N[º°]\s*([\d.]+)$/i);
       if (m) add("PROPOSIÇÕES DE LEI", "PROPLEI " + m[1].replace(/\./g, ""), l.p);
+      const mc = bold && t.match(/^PROPOSI[CÇ][AÃ]O DE LEI COMPLEMENTAR N[º°]\s*([\d.]+)$/i);   // "PROPOSIÇÃO DE LEI COMPLEMENTAR Nº 200" (DL 12/12/2026, pág. 2)
+      if (mc) add("PROPOSIÇÕES DE LEI COMPLEMENTAR", "PROPLC " + mc[1].replace(/\./g, ""), l.p);
       continue;
     } else if (/^CORRESPOND/.test(topo)) desc = "CORRESPONDÊNCIA: OFÍCIOS";
     else desc = topoTxt;
