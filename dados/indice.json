@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-15T20:18:14.675Z",
+ "atualizado_em": "2026-12-16T12:19:26.095Z",
  "edicoes": [
   {
    "fonte": "PRAZO",
@@ -8,6 +8,18 @@
    "arquivo": "dados/prazo/2694792.json",
    "contagem": {
     "aguardando": 90
+   }
+  },
+  {
+   "fonte": "DL",
+   "id": "2697662",
+   "data": "2026-12-16",
+   "url": "https://mediaserver.almg.gov.br/acervo/697/662/2697662.pdf",
+   "obs": "",
+   "arquivo": "dados/dl/2697662.json",
+   "contagem": {
+    "aguardando": 137,
+    "ok": 117
    }
   },
   {
@@ -40,7 +52,7 @@
    "arquivo": "dados/dl/2695323.json",
    "contagem": {
     "ok": 70,
-    "aguardando": 30
+    "pendente": 30
    }
   },
   {
@@ -60,7 +72,7 @@
    "arquivo": "dados/dl/2694792.json",
    "contagem": {
     "ok": 263,
-    "aguardando": 17
+    "pendente": 17
    }
   },
   {
@@ -139,8 +151,7 @@
    "obs": "",
    "arquivo": "dados/dl/2691434.json",
    "contagem": {
-    "ok": 256,
-    "pendente": 3
+    "ok": 259
    }
   },
   {
@@ -179,7 +190,7 @@
    "obs": "",
    "arquivo": "dados/dl/2687986.json",
    "contagem": {
-    "ok": 671
+    "ok": 669
    }
   },
   {
@@ -736,26 +747,6 @@
    "contagem": {
     "ok": 2
    }
-  },
-  {
-   "fonte": "DL",
-   "id": "2656412",
-   "data": "2026-10-16",
-   "url": "https://mediaserver.almg.gov.br/acervo/656/412/2656412.pdf",
-   "obs": "",
-   "arquivo": "dados/dl/2656412.json",
-   "contagem": {
-    "ok": 343
-   }
-  },
-  {
-   "fonte": "DL",
-   "id": "2658754",
-   "data": "2026-10-16",
-   "url": "https://mediaserver.almg.gov.br/acervo/658/754/2658754.pdf",
-   "obs": "",
-   "arquivo": "dados/dl/2658754.json",
-   "contagem": {}
   }
  ]
 }

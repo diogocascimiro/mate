@@ -1,11 +1,11 @@
 {
- "versao": 28,
+ "versao": 30,
  "id": "2687986",
  "data": "2026-12-02",
  "url": "https://mediaserver.almg.gov.br/acervo/687/986/2687986.pdf",
  "obs": "",
  "paginas": 202,
- "extraido_em": "2026-12-15T19:51:57.769Z",
+ "extraido_em": "2026-12-16T12:07:25.419Z",
  "grupos": [
   {
    "desc": "REQUERIMENTOS DE COMISSÃO: DEFESA DOS DIREITOS DA MULHER, 17/11",
@@ -4108,20 +4108,7 @@
   {
    "desc": "ERRATAS",
    "pag": "201 - 202",
-   "props": [
-    {
-     "prop": "PL 5180/2026",
-     "pag": 202,
-     "status": "ok",
-     "mate": "Publicado no DL em 2 12 2026, pág 176"
-    },
-    {
-     "prop": "PL 3317/2025",
-     "pag": 202,
-     "status": "ok",
-     "mate": "Publicado no DL em 2 12 2026, pág 170"
-    }
-   ],
+   "props": [],
    "erratas": [
     {
      "titulo": "TERMO DE CONTRATO Nº 55/2026 Número no Siad: 9525080",
@@ -4136,5 +4123,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-15T19:56:18.156Z"
+ "conferido_em": "2026-12-16T12:09:23.299Z"
 }

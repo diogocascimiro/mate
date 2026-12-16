@@ -1,11 +1,11 @@
 {
- "versao": 28,
+ "versao": 30,
  "id": "2694792",
  "data": "2026-12-11",
  "url": "https://mediaserver.almg.gov.br/acervo/694/792/2694792.pdf",
  "obs": "",
  "paginas": 220,
- "extraido_em": "2026-12-15T19:53:04.862Z",
+ "extraido_em": "2026-12-16T12:08:16.792Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -435,19 +435,19 @@
     {
      "prop": "PL 1529/2023",
      "pag": 65,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 3440/2025",
      "pag": 68,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 4889/2025",
      "pag": 70,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
@@ -465,79 +465,79 @@
     {
      "prop": "PLC 71/2025",
      "pag": 84,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PLC 120/2026",
      "pag": 86,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 75/2019",
      "pag": 88,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 2734/2021",
      "pag": 90,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 2785/2021",
      "pag": 91,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 3587/2025",
      "pag": 95,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 4482/2025",
      "pag": 97,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 5367/2026",
      "pag": 101,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 2898/2024",
      "pag": 103,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 3843/2025",
      "pag": 104,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 4069/2025",
      "pag": 106,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 4562/2025",
      "pag": 110,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 5433/2026",
      "pag": 112,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
@@ -555,7 +555,7 @@
     {
      "prop": "PL 6232/2026",
      "pag": 118,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     }
    ]
@@ -1809,5 +1809,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-15T20:14:30.206Z"
+ "conferido_em": "2026-12-16T12:11:02.177Z"
 }
