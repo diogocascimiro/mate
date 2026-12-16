@@ -5,7 +5,7 @@ const TIPOS = [
   [/^projetos? de lei/i, "PL"],
   [/^projetos? de resolu[cç][aã]o/i, "PRE"],
   [/^propostas? de emenda [aà] constitui[cç][aã]o/i, "PEC"],
-  [/^requerimentos? de comiss[aã]o/i, "RQC"],
+  [/^requerimentos? (de|em) comiss[aã]o/i, "RQC"],
   [/^requerimentos?/i, "RQN"],
   [/^mensage(m|ns)/i, "MSG"],
   [/^vetos?/i, "VET"],

@@ -11,7 +11,7 @@ import { extrairDL, refs, refsErrata } from "./extrair.js";
 import { planilhaDL } from "./planilha.mjs";
 
 const API = "https://dadosabertos.almg.gov.br/api/v2";
-const VERSAO = 33;                 // muda quando a extração muda: reprocessa as edições
+const VERSAO = 34;                 // muda quando a extração muda: reprocessa as edições
 const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -303,7 +303,7 @@ async function rodarDL(){
     for (const g of ed.grupos) for (const p of g.props) {
       if (p.status === "ok") continue;
       if (/^(PROPLEI|PROPLC|RESOL|LEIPROM) /.test(p.prop)) {   // Proposição de Lei (Complementar) / Resolução promulgada: o lançamento vai no projeto de origem
-        const n = p.prop.split(" ")[1], nome = /^LEIPROM/.test(p.prop) ? "Lei" : /^RESOL/.test(p.prop) ? "Resolução" : /^PROPLC/.test(p.prop) ? "Proposição de Lei Complementar" : "Proposição de Lei", rxN = /^LEIPROM/.test(p.prop) ? "promulgada\\. Lei " : /^RESOL/.test(p.prop) ? "Resolu[cç][aã]o " : /^PROPLC/.test(p.prop) ? "Proposi[cç][aã]o de Lei Complementar " : "Proposi[cç][aã]o de Lei ";
+        const n = p.prop.split(" ")[1], nome = /^LEIPROM/.test(p.prop) ? "Lei" : /^RESOL/.test(p.prop) ? "Resolução" : /^PROPLC/.test(p.prop) ? "Proposição de Lei Complementar" : "Proposição de Lei", rxN = /^LEIPROM/.test(p.prop) ? "promulgada\\.\\s+Lei " : /^RESOL/.test(p.prop) ? "Resolu[cç][aã]o " : /^PROPLC/.test(p.prop) ? "Proposi[cç][aã]o de Lei Complementar " : "Proposi[cç][aã]o de Lei ";
         let o = null;
         try { const j = await api(`/proposicoes/pesquisa/avancada?tp=10&p=1&expr=${encodeURIComponent('"' + nome + ' ' + n + '"')}`); o = ((j && j.resultado && j.resultado.listaItem) || []).find(o => (o.listaHistoricoTramitacoes || []).some(h => new RegExp(rxN + n + "\\b").test(h.historico || ""))); } catch {}
         if (!o) { p.status = uteisDesde(e.data) <= CARENCIA ? "aguardando" : "revisar"; continue; }
