@@ -1,12 +1,39 @@
 {
- "versao": 31,
+ "versao": 32,
  "id": "2696516",
  "data": "2026-12-15",
  "url": "https://mediaserver.almg.gov.br/acervo/696/516/2696516.pdf",
  "obs": "",
  "paginas": 108,
- "extraido_em": "2026-12-16T19:07:04.203Z",
+ "extraido_em": "2026-12-16T19:29:42.604Z",
  "grupos": [
+  {
+   "desc": "RESOLUÇÃO",
+   "pag": "1 - 2",
+   "props": [
+    {
+     "prop": "PRE 143/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "Publicada no DL em 15 12 2026, pág 1",
+     "origem": "Resolução 5677"
+    },
+    {
+     "prop": "PRE 145/2026",
+     "pag": 2,
+     "status": "ok",
+     "mate": "Publicada no DL em 15 12 2026, pág 2",
+     "origem": "Resolução 5678"
+    },
+    {
+     "prop": "PRE 146/2026",
+     "pag": 2,
+     "status": "ok",
+     "mate": "Publicada no DL em 15 12 2026, pág 2",
+     "origem": "Resolução 5679"
+    }
+   ]
+  },
   {
    "desc": "PROPOSIÇÕES DE LEI",
    "pag": "3 - 7",
@@ -350,5 +377,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:11:01.546Z"
+ "conferido_em": "2026-12-16T19:33:46.676Z"
 }

@@ -1,12 +1,32 @@
 {
- "versao": 31,
+ "versao": 32,
  "id": "2689649",
  "data": "2026-12-03",
  "url": "https://mediaserver.almg.gov.br/acervo/689/649/2689649.pdf",
  "obs": "",
  "paginas": 253,
- "extraido_em": "2026-12-16T19:05:51.565Z",
+ "extraido_em": "2026-12-16T19:28:51.069Z",
  "grupos": [
+  {
+   "desc": "RESOLUÇÃO",
+   "pag": "1",
+   "props": [
+    {
+     "prop": "PRE 141/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "Publicada no DL em 3 12 2026, pág 1",
+     "origem": "Resolução 5673"
+    },
+    {
+     "prop": "PRE 142/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "Publicada no DL em 3 12 2026, pág 1",
+     "origem": "Resolução 5674"
+    }
+   ]
+  },
   {
    "desc": "PROPOSIÇÕES DE LEI",
    "pag": "2 - 14",
@@ -980,26 +1000,14 @@
    ]
   },
   {
-   "desc": "REABERTURA DA REUNIÃO",
-   "pag": "128 - 134",
+   "desc": "REQUERIMENTOS DE COMISSÃO: EXTRAORDINÁRIA DE TURISMO E GASTRONOMIA, 27/05",
+   "pag": "137",
    "props": [
     {
-     "prop": "PL 1077/2019",
-     "pag": 128,
+     "prop": "RQC 21777/2026",
+     "pag": 137,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 3"
-    },
-    {
-     "prop": "PL 6219/2026",
-     "pag": 130,
-     "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 131"
-    },
-    {
-     "prop": "PL 6220/2026",
-     "pag": 134,
-     "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 14"
+     "mate": "Publicado no DL em 3 12 2026, pág 137"
     }
    ]
   },
@@ -2162,5 +2170,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:08:44.713Z"
+ "conferido_em": "2026-12-16T19:31:25.159Z"
 }

@@ -1,12 +1,25 @@
 {
- "versao": 31,
+ "versao": 32,
  "id": "2694792",
  "data": "2026-12-11",
  "url": "https://mediaserver.almg.gov.br/acervo/694/792/2694792.pdf",
  "obs": "",
  "paginas": 220,
- "extraido_em": "2026-12-16T19:06:55.983Z",
+ "extraido_em": "2026-12-16T19:29:37.980Z",
  "grupos": [
+  {
+   "desc": "RESOLUÇÃO",
+   "pag": "1",
+   "props": [
+    {
+     "prop": "PRE 148/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "Publicado no DL em 11 12 2026, pág 184",
+     "origem": "Resolução 5676"
+    }
+   ]
+  },
   {
    "desc": "PROPOSIÇÕES DE LEI",
    "pag": "13",
@@ -40,7 +53,7 @@
   },
   {
    "desc": "OFÍCIOS - REQUERIMENTOS",
-   "pag": "21 - 123",
+   "pag": "21 - 124",
    "props": [
     {
      "prop": "RQN 3380/2023",
@@ -187,6 +200,12 @@
      "mate": "Publicado no DL em 11 12 2026, pág 22"
     },
     {
+     "prop": "RQN 22934/2026",
+     "pag": 22,
+     "status": "nao_cadastrada",
+     "mate": ""
+    },
+    {
      "prop": "RQN 19734/2026",
      "pag": 123,
      "status": "ok",
@@ -221,6 +240,12 @@
      "pag": 123,
      "status": "ok",
      "mate": "Publicado no DL em 11 12 2026, pág 123"
+    },
+    {
+     "prop": "RQN 20303/2026",
+     "pag": 124,
+     "status": "ok",
+     "mate": "Publicado no DL em 11 12 2026, pág 124"
     }
    ]
   },
@@ -563,18 +588,6 @@
      "pag": 118,
      "status": "pendente",
      "mate": ""
-    }
-   ]
-  },
-  {
-   "desc": "REABERTURA DA REUNIÃO",
-   "pag": "120",
-   "props": [
-    {
-     "prop": "PL 807/2019",
-     "pag": 120,
-     "status": "ok",
-     "mate": "Publicado no DL em 11 12 2026, pág 167"
     }
    ]
   },
@@ -1329,6 +1342,18 @@
    ]
   },
   {
+   "desc": "EMENDAS OU SUBSTITUTIVOS PUBLICADOS",
+   "pag": "136",
+   "props": [
+    {
+     "prop": "PL 6219/2026",
+     "pag": 136,
+     "status": "ok",
+     "mate": "publicadas no DL em 11 12 2026, pág 137 e 138"
+    }
+   ]
+  },
+  {
    "desc": "PARECERES",
    "pag": "140 - 209",
    "props": [
@@ -1815,5 +1840,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:09:55.139Z"
+ "conferido_em": "2026-12-16T19:32:40.408Z"
 }

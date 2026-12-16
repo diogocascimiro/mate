@@ -1,12 +1,25 @@
 {
- "versao": 31,
+ "versao": 32,
  "id": "2691434",
  "data": "2026-12-04",
  "url": "https://mediaserver.almg.gov.br/acervo/691/434/2691434.pdf",
  "obs": "",
  "paginas": 114,
- "extraido_em": "2026-12-16T19:05:57.858Z",
+ "extraido_em": "2026-12-16T19:28:53.567Z",
  "grupos": [
+  {
+   "desc": "RESOLUÇÃO",
+   "pag": "1",
+   "props": [
+    {
+     "prop": "PRE 135/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicada no DL em 4 12 2026, pág 26",
+     "origem": "Resolução 5675"
+    }
+   ]
+  },
   {
    "desc": "PROPOSIÇÕES DE LEI",
    "pag": "2 - 6",
@@ -1707,5 +1720,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:09:02.259Z"
+ "conferido_em": "2026-12-16T19:31:43.587Z"
 }
