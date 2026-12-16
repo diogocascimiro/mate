@@ -266,8 +266,8 @@
     {
      "prop": "PLC 101/2026",
      "pag": 130,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 16 12 2026, pág 130"
     },
     {
      "prop": "PL 5842/2026",
@@ -1610,5 +1610,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T14:12:56.579Z"
+ "conferido_em": "2026-12-16T16:10:05.479Z"
 }
