@@ -1,12 +1,25 @@
 {
- "versao": 32,
+ "versao": 33,
  "id": "2695323",
  "data": "2026-12-12",
  "url": "https://mediaserver.almg.gov.br/acervo/695/323/2695323.pdf",
  "obs": "",
  "paginas": 95,
- "extraido_em": "2026-12-16T19:29:39.677Z",
+ "extraido_em": "2026-12-16T19:35:54.705Z",
  "grupos": [
+  {
+   "desc": "PROPOSIÇÕES DE LEI COMPLEMENTAR",
+   "pag": "2",
+   "props": [
+    {
+     "prop": "PLC 120/2026",
+     "pag": 2,
+     "status": "ok",
+     "mate": "publicada no DL em 12 12 2026, pág 2",
+     "origem": "Proposição de Lei Complementar 200"
+    }
+   ]
+  },
   {
    "desc": "PROPOSIÇÕES DE LEI",
    "pag": "3 - 8",
@@ -645,5 +658,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:33:25.881Z"
+ "conferido_em": "2026-12-16T19:39:44.888Z"
 }

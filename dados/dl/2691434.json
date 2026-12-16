@@ -1,11 +1,11 @@
 {
- "versao": 32,
+ "versao": 33,
  "id": "2691434",
  "data": "2026-12-04",
  "url": "https://mediaserver.almg.gov.br/acervo/691/434/2691434.pdf",
  "obs": "",
  "paginas": 114,
- "extraido_em": "2026-12-16T19:28:53.567Z",
+ "extraido_em": "2026-12-16T19:34:53.484Z",
  "grupos": [
   {
    "desc": "RESOLUÇÃO",
@@ -1720,5 +1720,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:31:43.587Z"
+ "conferido_em": "2026-12-16T19:38:00.070Z"
 }

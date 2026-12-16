@@ -1,11 +1,11 @@
 {
- "versao": 32,
+ "versao": 33,
  "id": "2689649",
  "data": "2026-12-03",
  "url": "https://mediaserver.almg.gov.br/acervo/689/649/2689649.pdf",
  "obs": "",
  "paginas": 253,
- "extraido_em": "2026-12-16T19:28:51.069Z",
+ "extraido_em": "2026-12-16T19:34:50.940Z",
  "grupos": [
   {
    "desc": "RESOLUÇÃO",
@@ -24,6 +24,19 @@
      "status": "ok",
      "mate": "Publicada no DL em 3 12 2026, pág 1",
      "origem": "Resolução 5674"
+    }
+   ]
+  },
+  {
+   "desc": "PROPOSIÇÕES DE LEI COMPLEMENTAR",
+   "pag": "2",
+   "props": [
+    {
+     "prop": "PLC 63/2021",
+     "pag": 2,
+     "status": "ok",
+     "mate": "publicada no DL em 3 12 2026, pág 125",
+     "origem": "Proposição de Lei Complementar 198"
     }
    ]
   },
@@ -2170,5 +2183,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:31:25.159Z"
+ "conferido_em": "2026-12-16T19:37:42.007Z"
 }

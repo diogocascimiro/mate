@@ -1,12 +1,43 @@
 {
- "versao": 32,
+ "versao": 33,
  "id": "2693820",
  "data": "2026-12-10",
  "url": "https://mediaserver.almg.gov.br/acervo/693/820/2693820.pdf",
  "obs": "",
  "paginas": 418,
- "extraido_em": "2026-12-16T19:29:09.150Z",
+ "extraido_em": "2026-12-16T19:35:08.408Z",
  "grupos": [
+  {
+   "desc": "LEIS PROMULGADAS",
+   "pag": "1 - 2",
+   "props": [
+    {
+     "prop": "LEIPROM 26105",
+     "pag": 1,
+     "status": "revisar",
+     "mate": ""
+    },
+    {
+     "prop": "LEIPROM 26106",
+     "pag": 2,
+     "status": "revisar",
+     "mate": ""
+    }
+   ]
+  },
+  {
+   "desc": "PROPOSIÇÕES DE LEI COMPLEMENTAR",
+   "pag": "2",
+   "props": [
+    {
+     "prop": "PLC 71/2025",
+     "pag": 2,
+     "status": "ok",
+     "mate": "Publicado no DL em 10 12 2026, pág 155",
+     "origem": "Proposição de Lei Complementar 199"
+    }
+   ]
+  },
   {
    "desc": "PROPOSIÇÕES DE LEI",
    "pag": "4 - 6",
@@ -2445,5 +2476,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:32:11.089Z"
+ "conferido_em": "2026-12-16T19:38:30.983Z"
 }

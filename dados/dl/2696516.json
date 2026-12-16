@@ -1,12 +1,24 @@
 {
- "versao": 32,
+ "versao": 33,
  "id": "2696516",
  "data": "2026-12-15",
  "url": "https://mediaserver.almg.gov.br/acervo/696/516/2696516.pdf",
  "obs": "",
  "paginas": 108,
- "extraido_em": "2026-12-16T19:29:42.604Z",
+ "extraido_em": "2026-12-16T19:35:58.725Z",
  "grupos": [
+  {
+   "desc": "LEIS PROMULGADAS",
+   "pag": "1",
+   "props": [
+    {
+     "prop": "LEIPROM 26111",
+     "pag": 1,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  },
   {
    "desc": "RESOLUÇÃO",
    "pag": "1 - 2",
@@ -377,5 +389,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:33:46.676Z"
+ "conferido_em": "2026-12-16T19:40:06.706Z"
 }

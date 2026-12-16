@@ -1,11 +1,11 @@
 {
- "versao": 32,
+ "versao": 33,
  "id": "2687986",
  "data": "2026-12-02",
  "url": "https://mediaserver.almg.gov.br/acervo/687/986/2687986.pdf",
  "obs": "",
  "paginas": 202,
- "extraido_em": "2026-12-16T19:28:46.524Z",
+ "extraido_em": "2026-12-16T19:34:45.967Z",
  "grupos": [
   {
    "desc": "REQUERIMENTOS DE COMISSÃO: DEFESA DOS DIREITOS DA MULHER, 17/11",
@@ -4123,5 +4123,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:30:50.209Z"
+ "conferido_em": "2026-12-16T19:37:05.490Z"
 }
