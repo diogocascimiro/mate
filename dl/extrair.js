@@ -59,6 +59,8 @@ export function refs(texto, forcarRQC, comPos, tipoBase){
     while ((k = rn.exec(trecho))) {
       const antesC = trecho[k.index - 1], depois = trecho.slice(rn.lastIndex, rn.lastIndex + 3);
       if (antesC === "/" || antesC === "-" || /^\/\d/.test(depois) || /^[ªº°\-]/.test(depois)) { pend = []; continue; }
+      // número de ofício com "nº" digitado errado ("Ofício º 1079/2026/GAB-GM", DL 11/12/2026, pág. 21): não é proposição
+      if (/of[ií]cio(-e)?\s*n?[º°]?\s*$/i.test(trecho.slice(Math.max(0, k.index - 14), k.index))) { pend = []; continue; }
       const n = parseInt(k[1].replace(/\./g, ""), 10);
       const entre = trecho.slice(Math.max(0, k.index - 4), k.index);
       if (/\sa\s+$/.test(entre) && pend.length) { const ini2 = pend[pend.length - 1]; if (n > ini2 && n - ini2 <= 600) for (let x = ini2 + 1; x < n; x++) pend.push(x); }
