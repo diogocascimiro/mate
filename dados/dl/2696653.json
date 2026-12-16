@@ -1,11 +1,11 @@
 {
- "versao": 30,
+ "versao": 31,
  "id": "2696653",
  "data": "2026-12-02",
  "url": "https://mediaserver.almg.gov.br/acervo/696/653/2696653.pdf",
  "obs": "",
  "paginas": 1,
- "extraido_em": "2026-12-16T12:07:25.806Z",
+ "extraido_em": "2026-12-16T19:05:46.420Z",
  "grupos": [
   {
    "desc": "ERRATAS",
@@ -20,5 +20,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T18:07:30.246Z"
+ "conferido_em": "2026-12-16T19:08:12.362Z"
 }

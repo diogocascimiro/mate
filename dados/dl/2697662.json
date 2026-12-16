@@ -1,33 +1,36 @@
 {
- "versao": 30,
+ "versao": 31,
  "id": "2697662",
  "data": "2026-12-16",
  "url": "https://mediaserver.almg.gov.br/acervo/697/662/2697662.pdf",
  "obs": "",
  "paginas": 226,
- "extraido_em": "2026-12-16T12:08:51.820Z",
+ "extraido_em": "2026-12-16T19:07:37.007Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
    "pag": "1 - 14",
    "props": [
     {
-     "prop": "PROPLEI 27156",
+     "prop": "PL 807/2019",
      "pag": 1,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 16 12 2026, pág 1",
+     "origem": "Proposição de Lei 27156"
     },
     {
-     "prop": "PROPLEI 27157",
+     "prop": "PL 2521/2021",
      "pag": 3,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 16 12 2026, pág 3",
+     "origem": "Proposição de Lei 27157"
     },
     {
-     "prop": "PROPLEI 27158",
+     "prop": "PL 2574/2021",
      "pag": 3,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 16 12 2026, pág 3",
+     "origem": "Proposição de Lei 27158"
     },
     {
      "prop": "PL 731/2023",
@@ -158,7 +161,7 @@
    ]
   },
   {
-   "desc": "REQUERIMENTOS DE COMISSÃO: DEFESA DOS DIREITOS DA MULHER, ",
+   "desc": "REQUERIMENTOS DE COMISSÃO: DEFESA DOS DIREITOS DA MULHER, 01/12",
    "pag": "16",
    "props": [
     {
@@ -230,6 +233,18 @@
    ]
   },
   {
+   "desc": "REQUERIMENTOS DE COMISSÃO: SEGURANÇA PÚBLICA, 09/12 - RELATÓRIO",
+   "pag": "19",
+   "props": [
+    {
+     "prop": "RQC 13318/2025",
+     "pag": 19,
+     "status": "ok",
+     "mate": "publicada no DL em 16 12 2026, pág 18"
+    }
+   ]
+  },
+  {
    "desc": "REQUERIMENTOS DE COMISSÃO: ADMINISTRAÇÃO PÚBLICA, 10/12",
    "pag": "20",
    "props": [
@@ -241,6 +256,12 @@
     },
     {
      "prop": "RQC 24236/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 16 12 2026, pág 20"
+    },
+    {
+     "prop": "RQC 24410/2026",
      "pag": 20,
      "status": "ok",
      "mate": "Publicado no DL em 16 12 2026, pág 20"
@@ -1038,6 +1059,24 @@
      "mate": "Publicado no DL em 16 12 2026, pág 167"
     },
     {
+     "prop": "RQN 20432/2026",
+     "pag": 167,
+     "status": "ok",
+     "mate": "Publicado no DL em 16 12 2026, pág 167"
+    },
+    {
+     "prop": "RQN 20346/2026",
+     "pag": 167,
+     "status": "ok",
+     "mate": "Publicado no DL em 16 12 2026, pág 167"
+    }
+   ]
+  },
+  {
+   "desc": "OFÍCIOS - PRORROGAÇÃO DE PRAZO",
+   "pag": "167",
+   "props": [
+    {
      "prop": "RQN 5399/2023",
      "pag": 167,
      "status": "ok",
@@ -1045,24 +1084,6 @@
     },
     {
      "prop": "RQN 11160/2025",
-     "pag": 167,
-     "status": "ok",
-     "mate": "Publicado no DL em 16 12 2026, pág 167"
-    },
-    {
-     "prop": "RQN 20432/2026",
-     "pag": 167,
-     "status": "ok",
-     "mate": "Publicado no DL em 16 12 2026, pág 167"
-    },
-    {
-     "prop": "RQN 73/2026",
-     "pag": 167,
-     "status": "aguardando",
-     "mate": ""
-    },
-    {
-     "prop": "RQN 20346/2026",
      "pag": 167,
      "status": "ok",
      "mate": "Publicado no DL em 16 12 2026, pág 167"
@@ -1610,5 +1631,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T18:08:38.476Z"
+ "conferido_em": "2026-12-16T19:11:32.947Z"
 }

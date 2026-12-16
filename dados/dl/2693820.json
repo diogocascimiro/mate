@@ -1,11 +1,11 @@
 {
- "versao": 30,
+ "versao": 31,
  "id": "2693820",
  "data": "2026-12-10",
  "url": "https://mediaserver.almg.gov.br/acervo/693/820/2693820.pdf",
  "obs": "",
  "paginas": 418,
- "extraido_em": "2026-12-16T12:07:43.874Z",
+ "extraido_em": "2026-12-16T19:06:19.258Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -99,6 +99,18 @@
    ]
   },
   {
+   "desc": "REQUERIMENTOS DE COMISSÃO: ESPORTE, LAZER E JUVENTUDE, 02/12 - RELATÓRIO",
+   "pag": "16",
+   "props": [
+    {
+     "prop": "RQC 21878/2026",
+     "pag": 16,
+     "status": "ok",
+     "mate": "publicada no DL em 10 12 2026, pág 16"
+    }
+   ]
+  },
+  {
    "desc": "REQUERIMENTOS DE COMISSÃO: ESPORTE, LAZER E JUVENTUDE, 02/12",
    "pag": "16",
    "props": [
@@ -107,12 +119,6 @@
      "pag": 16,
      "status": "ok",
      "mate": "Publicado no DL em 10 12 2026, pág 16"
-    },
-    {
-     "prop": "RQC 21878/2026",
-     "pag": 16,
-     "status": "ok",
-     "mate": "publicada no DL em 10 12 2026, pág 16"
     }
    ]
   },
@@ -2439,5 +2445,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T18:07:30.248Z"
+ "conferido_em": "2026-12-16T19:09:30.579Z"
 }

@@ -1,11 +1,11 @@
 {
- "versao": 30,
+ "versao": 31,
  "id": "2696516",
  "data": "2026-12-15",
  "url": "https://mediaserver.almg.gov.br/acervo/696/516/2696516.pdf",
  "obs": "",
  "paginas": 108,
- "extraido_em": "2026-12-16T12:08:23.207Z",
+ "extraido_em": "2026-12-16T19:07:04.203Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -19,10 +19,11 @@
      "origem": "Proposição de Lei 27144"
     },
     {
-     "prop": "PROPLEI 27145",
+     "prop": "PL 2170/2024",
      "pag": 3,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 15 12 2026, pág 3",
+     "origem": "Proposição de Lei 27145"
     },
     {
      "prop": "PL 2393/2024",
@@ -39,10 +40,11 @@
      "origem": "Proposição de Lei 27147"
     },
     {
-     "prop": "PROPLEI 27148",
+     "prop": "PL 4422/2025",
      "pag": 4,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 15 12 2026, pág 4",
+     "origem": "Proposição de Lei 27148"
     },
     {
      "prop": "PL 4766/2025",
@@ -348,5 +350,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T18:08:33.316Z"
+ "conferido_em": "2026-12-16T19:11:01.546Z"
 }

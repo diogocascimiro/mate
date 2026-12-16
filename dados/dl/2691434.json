@@ -1,11 +1,11 @@
 {
- "versao": 30,
+ "versao": 31,
  "id": "2691434",
  "data": "2026-12-04",
  "url": "https://mediaserver.almg.gov.br/acervo/691/434/2691434.pdf",
  "obs": "",
  "paginas": 114,
- "extraido_em": "2026-12-16T12:07:31.823Z",
+ "extraido_em": "2026-12-16T19:05:57.858Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -411,7 +411,7 @@
    ]
   },
   {
-   "desc": "REQUERIMENTOS DE COMISSÃO: EDUCAÇÃO, CIÊNCIA E TECNOLOGIA, ",
+   "desc": "REQUERIMENTOS DE COMISSÃO: EDUCAÇÃO, CIÊNCIA E TECNOLOGIA, 01/12 - RELATÓRIO",
    "pag": "72",
    "props": [
     {
@@ -423,7 +423,7 @@
    ]
   },
   {
-   "desc": "REQUERIMENTOS DE COMISSÃO: ADMINISTRAÇÃO PÚBLICA, ",
+   "desc": "REQUERIMENTOS DE COMISSÃO: ADMINISTRAÇÃO PÚBLICA, 01/12",
    "pag": "75 - 76",
    "props": [
     {
@@ -1707,5 +1707,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T18:07:30.247Z"
+ "conferido_em": "2026-12-16T19:09:02.259Z"
 }

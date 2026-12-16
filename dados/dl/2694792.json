@@ -1,11 +1,11 @@
 {
- "versao": 30,
+ "versao": 31,
  "id": "2694792",
  "data": "2026-12-11",
  "url": "https://mediaserver.almg.gov.br/acervo/694/792/2694792.pdf",
  "obs": "",
  "paginas": 220,
- "extraido_em": "2026-12-16T12:08:16.792Z",
+ "extraido_em": "2026-12-16T19:06:55.983Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -187,36 +187,6 @@
      "mate": "Publicado no DL em 11 12 2026, pág 22"
     },
     {
-     "prop": "RQN 3382/2023",
-     "pag": 23,
-     "status": "ok",
-     "mate": "Publicado no DL em 11 12 2026, pág 23"
-    },
-    {
-     "prop": "RQN 5137/2023",
-     "pag": 23,
-     "status": "ok",
-     "mate": "Publicado no DL em 11 12 2026, pág 23"
-    },
-    {
-     "prop": "RQN 18454/2026",
-     "pag": 23,
-     "status": "ok",
-     "mate": "Publicado no DL em 11 12 2026, pág 23"
-    },
-    {
-     "prop": "RQN 19358/2026",
-     "pag": 23,
-     "status": "ok",
-     "mate": "Publicado no DL em 11 12 2026, pág 23"
-    },
-    {
-     "prop": "RQN 19763/2026",
-     "pag": 23,
-     "status": "ok",
-     "mate": "Publicado no DL em 11 12 2026, pág 23"
-    },
-    {
      "prop": "RQN 19734/2026",
      "pag": 123,
      "status": "ok",
@@ -251,6 +221,42 @@
      "pag": 123,
      "status": "ok",
      "mate": "Publicado no DL em 11 12 2026, pág 123"
+    }
+   ]
+  },
+  {
+   "desc": "OFÍCIOS - PRORROGAÇÃO DE PRAZO",
+   "pag": "23",
+   "props": [
+    {
+     "prop": "RQN 3382/2023",
+     "pag": 23,
+     "status": "ok",
+     "mate": "Publicado no DL em 11 12 2026, pág 23"
+    },
+    {
+     "prop": "RQN 5137/2023",
+     "pag": 23,
+     "status": "ok",
+     "mate": "Publicado no DL em 11 12 2026, pág 23"
+    },
+    {
+     "prop": "RQN 18454/2026",
+     "pag": 23,
+     "status": "ok",
+     "mate": "Publicado no DL em 11 12 2026, pág 23"
+    },
+    {
+     "prop": "RQN 19358/2026",
+     "pag": 23,
+     "status": "ok",
+     "mate": "Publicado no DL em 11 12 2026, pág 23"
+    },
+    {
+     "prop": "RQN 19763/2026",
+     "pag": 23,
+     "status": "ok",
+     "mate": "Publicado no DL em 11 12 2026, pág 23"
     }
    ]
   },
@@ -1809,5 +1815,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T18:07:51.402Z"
+ "conferido_em": "2026-12-16T19:09:55.139Z"
 }
