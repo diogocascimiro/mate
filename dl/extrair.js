@@ -98,6 +98,8 @@ const IGNORA_SUB2 = /^(Discuss[aã]o e Vota[cç][aã]o d|Mat[eé]ria Votada|Home
 // (“nº 12.465/2025, do deputado ...”: em ata de comissão é RQC); senão, a do texto.
 // O número citado em "onde se lê" é o errado, e "logo após o resumo do Requerimento nº X" é só referência.
 export function refsErrata(e){
+  // errata de ordem do dia, edital, contrato e outras matérias sem tramitação: não gera lançamento (DL 2/12/2026, pág. 202)
+  if (/^\s*(ORDEM DO DIA|ORDENS DO DIA|EDITA(L|IS)|TERMOS? D|EXTRATOS?|CONTRATOS?|AVISOS?|ATOS?\b|PORTARIAS?|DELIBERA|LICITA|PREG[AÃ]O)/i.test(e.titulo)) return [];
   const tit = refs(e.titulo);
   if (tit.length) {
     // "onde se lê: “Anexe-se ao Projeto de Lei nº 2.864/2024”, leia-se: “Anexe-se ao Projeto de Lei nº 2.865/2024”": o principal correto também recebe lançamento
@@ -318,6 +320,8 @@ export function extrairDL(lines){
     } else if (/^CORRESPOND/.test(topo)) desc = "CORRESPONDÊNCIA: OFÍCIOS";
     else desc = topoTxt;
     if (/^REQUERIMENTOS APROVADOS/.test(topo) && !bold) continue;   // só o título "REQUERIMENTO Nº ..."; o texto cita outros requerimentos
+    // relatório de visita: só o RQC da visita; o texto do relatório cita projetos de lei debatidos (DL 2/12/2026, págs. 182-189; DL 3/12/2026, pág. 251)
+    if (/^RELATORIOS? DE VISITA/.test(topo)) { push(desc, t, l.p, false, /^RQC /, doc ? TIPO_TITULO(doc) : null); continue; }
     push(desc, t, l.p, false, null, doc ? TIPO_TITULO(doc) : null);
   }
   flush();

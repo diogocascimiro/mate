@@ -160,8 +160,7 @@
    "obs": "",
    "arquivo": "dados/dl/2689649.json",
    "contagem": {
-    "ok": 332,
-    "pendente": 1
+    "ok": 332
    }
   },
   {
@@ -181,9 +180,7 @@
    "obs": "",
    "arquivo": "dados/dl/2687986.json",
    "contagem": {
-    "ok": 671,
-    "nao_cadastrada": 1,
-    "pendente": 2
+    "ok": 671
    }
   },
   {
