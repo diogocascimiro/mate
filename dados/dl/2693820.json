@@ -1,5 +1,5 @@
 {
- "versao": 28,
+ "versao": 29,
  "id": "2693820",
  "data": "2026-12-10",
  "url": "https://mediaserver.almg.gov.br/acervo/693/820/2693820.pdf",
@@ -90,12 +90,6 @@
    "desc": "REQUERIMENTOS DE COMISSÃO: SEGURANÇA PÚBLICA, 02/12",
    "pag": "16",
    "props": [
-    {
-     "prop": "RQC 20059/2026",
-     "pag": 16,
-     "status": "nao_cadastrada",
-     "mate": ""
-    },
     {
      "prop": "RQC 24224/2026",
      "pag": 16,

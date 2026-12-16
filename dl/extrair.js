@@ -49,6 +49,8 @@ export function refs(texto, forcarRQC, comPos, tipoBase){
     const rqnVotado = /(?:^|\s)(é|foi)\s+aprovad[oa]\s+o\s+requerimento\s*$/i.test(antes);
     let t = tipo; if (t === "RQN" && forcarRQC && !rqnVotado && !(kw && /^requerimentos$/i.test(kw[1].trim()) && /n[º°]s/i.test(texto.slice(ini, i)))) t = "RQC";   // "aprovados os Requerimentos nºs 19.294, ... e 19.401/2026" na ata de comissão: são RQN (dispensam o Plenário)
     const prox = q + 1 < pos.length ? pos[q + 1][0] : texto.length;
+    // "O Requerimento nº 20.059/2026 é retirado de pauta" (2ª Fase, pauta da reunião): é RQN, não RQC recebido (DL 10/12/2026, pág. 16)
+    if (t === "RQC" && forcarRQC && /^\s*[\d.]+\/\d{4}\s*,?\s*(é|foi)\s+(retirad|rejeitad|prejudicad|adiad|aprovad)/i.test(texto.slice(i, prox))) t = "RQN";
     const pv = texto.indexOf(";", i);
     const fim = Math.min(prox, pv < 0 ? texto.length : pv);
     let trecho = texto.slice(i, fim), desloc = 0;
