@@ -719,6 +719,7 @@ async function especiais(itens){
 const textoDL = new Map();
 async function pareceresPeloDL(itens){
   const fila = itens.filter(i => i.status === "divergente" && /^parecer aprovado/i.test(i.acao || "") && /Publicado no DL em \d{1,2} \d{1,2} \d{4}, p[áa]g \d+/i.test(i.mate || ""));
+  if (fila.length && !indice) { try { indice = await (await fetch(DADOS + "/dados/indice.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })).json(); } catch (e) {} }
   for (const i of fila) {
     try {
       const m = i.mate.match(/Publicado no DL em (\d{1,2}) (\d{1,2}) (\d{4}), p[áa]g (\d+)/i);
