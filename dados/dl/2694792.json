@@ -1,11 +1,11 @@
 {
- "versao": 33,
+ "versao": 34,
  "id": "2694792",
  "data": "2026-12-11",
  "url": "https://mediaserver.almg.gov.br/acervo/694/792/2694792.pdf",
  "obs": "",
  "paginas": 220,
- "extraido_em": "2026-12-16T19:35:52.435Z",
+ "extraido_em": "2026-12-16T19:42:41.822Z",
  "grupos": [
   {
    "desc": "RESOLUÇÃO",
@@ -200,10 +200,10 @@
      "mate": "Publicado no DL em 11 12 2026, pág 22"
     },
     {
-     "prop": "RQN 22934/2026",
+     "prop": "RQC 22934/2026",
      "pag": 22,
-     "status": "nao_cadastrada",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 11 12 2026, pág 22"
     },
     {
      "prop": "RQN 19734/2026",
@@ -1840,5 +1840,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:38:58.316Z"
+ "conferido_em": "2026-12-16T19:45:39.880Z"
 }

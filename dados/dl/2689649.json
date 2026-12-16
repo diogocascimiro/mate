@@ -1,11 +1,11 @@
 {
- "versao": 33,
+ "versao": 34,
  "id": "2689649",
  "data": "2026-12-03",
  "url": "https://mediaserver.almg.gov.br/acervo/689/649/2689649.pdf",
  "obs": "",
  "paginas": 253,
- "extraido_em": "2026-12-16T19:34:50.940Z",
+ "extraido_em": "2026-12-16T19:41:52.141Z",
  "grupos": [
   {
    "desc": "RESOLUÇÃO",
@@ -2183,5 +2183,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:37:42.007Z"
+ "conferido_em": "2026-12-16T19:44:25.083Z"
 }

@@ -1,27 +1,29 @@
 {
- "versao": 33,
+ "versao": 34,
  "id": "2693820",
  "data": "2026-12-10",
  "url": "https://mediaserver.almg.gov.br/acervo/693/820/2693820.pdf",
  "obs": "",
  "paginas": 418,
- "extraido_em": "2026-12-16T19:35:08.408Z",
+ "extraido_em": "2026-12-16T19:42:08.535Z",
  "grupos": [
   {
    "desc": "LEIS PROMULGADAS",
    "pag": "1 - 2",
    "props": [
     {
-     "prop": "LEIPROM 26105",
+     "prop": "PL 5064/2026",
      "pag": 1,
-     "status": "revisar",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 10 12 2026, pág 1",
+     "origem": "Lei 26105"
     },
     {
-     "prop": "LEIPROM 26106",
+     "prop": "PL 5436/2026",
      "pag": 2,
-     "status": "revisar",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 10 12 2026, pág 2",
+     "origem": "Lei 26106"
     }
    ]
   },
@@ -2476,5 +2478,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:38:30.983Z"
+ "conferido_em": "2026-12-16T19:45:15.202Z"
 }

@@ -1,11 +1,11 @@
 {
- "versao": 33,
+ "versao": 34,
  "id": "2694796",
  "data": "2026-12-10",
  "url": "https://mediaserver.almg.gov.br/acervo/694/796/2694796.pdf",
  "obs": "",
  "paginas": 1,
- "extraido_em": "2026-12-16T19:35:48.159Z",
+ "extraido_em": "2026-12-16T19:42:38.677Z",
  "grupos": [
   {
    "desc": "ERRATAS",
@@ -20,5 +20,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T19:38:30.985Z"
+ "conferido_em": "2026-12-16T19:45:15.203Z"
 }
