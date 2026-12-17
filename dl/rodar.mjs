@@ -11,7 +11,7 @@ import { extrairDL, refs, refsErrata } from "./extrair.js";
 import { planilhaDL } from "./planilha.mjs";
 
 const API = "https://dadosabertos.almg.gov.br/api/v2";
-const VERSAO = 35;                 // muda quando a extração muda: reprocessa as edições
+const VERSAO = 36;                 // muda quando a extração muda: reprocessa as edições
 const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -330,12 +330,21 @@ async function rodarDL(){
       const h = await historico(p.prop);
       const a = avaliar(e.data, h, rx);
       if (a) { p.status = a.status; p.mate = a.mate; }
+      // Comunicação da Presidência republicada: a decisão já foi lançada com a publicação anterior, não há lançamento novo
+      if (p.status !== "ok" && g.desc === "COMUNICAÇÃO DA PRESIDÊNCIA") { const ant = republicada(e.data, h); if (ant) { p.status = "ok"; p.mate = "Republicação; já lançado: " + ant; } }
     }
     ed.conferido_em = new Date().toISOString();
     gravar(f, ed);
     resumo.push({ fonte: "DL", id: e.id, data: e.data, url: e.url, obs: e.obs, arquivo: "dados/dl/" + e.id + ".json", contagem: contar(ed.grupos) });
   }
   return resumo;
+}
+
+// decisão já publicada em DL anterior à edição (republicação): devolve o trecho do lançamento
+function republicada(data, h){
+  for (const x of h || []) { const t = String(x.historico || "").replace(/\s+/g, " "); for (const m of t.matchAll(/Decis[ãa]o publicada no DL em (\d{1,2}) (\d{1,2}) (\d{4})(,? p[áa]gs?\.? ?[\d, e-]+)?/gi)) {
+    const d = `${m[3]}-${String(m[2]).padStart(2, "0")}-${String(m[1]).padStart(2, "0")}`; if (d < data) return m[0]; } }
+  return null;
 }
 
 // ---------- Diário do Executivo (leis sancionadas) ----------

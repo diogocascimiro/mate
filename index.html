@@ -439,12 +439,16 @@ async function reconfDL(e, j){
   };
   const vnLista = [...vnPend]; for (let i = 0; i < vnLista.length; i += 8) await Promise.all(vnLista.slice(i, i + 8).map(([pr, it]) => umVN(pr, it)));
   if (!fila.length) { const c = {}; for (const g of j.grupos || []) for (const p of g.props) c[p.status] = (c[p.status] || 0) + 1; e.contagem = c; return; }
+  const comun = new Set(); for (const g of j.grupos || []) if (g.desc === "COMUNICAÇÃO DA PRESIDÊNCIA") for (const p of g.props) comun.add(p);
   const um = async p => {
     const k = "dl|" + p.prop + "|" + e.data; let mate = null;
     try { mate = sessionStorage.getItem(k); } catch (er) {}
     if (mate === null) {
       const [tp, na] = p.prop.split(" "); const [n, a] = na.split("/");
-      try { const r = await (await fetch(`https://dadosabertos.almg.gov.br/api/v2/proposicoes/${tp}/${n}/${a}?formato=json`)).json(); const h = ((r.resultado.listaItem[0] || {}).listaHistoricoTramitacoes || []); const x = h.map(h => String(h.historico || "").replace(/\s+/g, " ").match(rx)).find(Boolean); mate = x ? x[0] : ""; } catch (er) { return; }
+      try { const r = await (await fetch(`https://dadosabertos.almg.gov.br/api/v2/proposicoes/${tp}/${n}/${a}?formato=json`)).json(); const h = ((r.resultado.listaItem[0] || {}).listaHistoricoTramitacoes || []); const x = h.map(h => String(h.historico || "").replace(/\s+/g, " ").match(rx)).find(Boolean); mate = x ? x[0] : "";
+        // Comunicação da Presidência republicada: a decisão já foi lançada com a publicação anterior
+        if (!mate && comun.has(p)) for (const t of h.map(h => String(h.historico || "").replace(/\s+/g, " "))) for (const m of t.matchAll(/Decis[ãa]o publicada no DL em (\d{1,2}) (\d{1,2}) (\d{4})(,? p[áa]gs?\.? ?[\d, e-]+)?/gi)) if (!mate && `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` < e.data) mate = "Republicação; já lançado: " + m[0];
+      } catch (er) { return; }
       try { if (mate) sessionStorage.setItem(k, mate); } catch (er) {}
     }
     if (mate) { p.status = "ok"; p.mate = mate; }
@@ -480,21 +484,6 @@ async function carregarDiarios(){
 async function reconfPZ(e, j){
   const ref = j.referencia; if (!ref) return;
   const fila = []; for (const g of j.grupos || []) if (g.desc !== "VOTAÇÕES NOMINAIS") for (const p of g.props) if (p.status !== "ok" && /^[A-Z]{2,4} \d+\/\d{4}$/.test(p.prop)) fila.push(p);
-  // votações nominais: cada votação é um lançamento "Votação nominal publicada no DL em <data>, pág N" (2 votações da mesma proposição = 2 lançamentos);
-  // "Publicado no DL em <data>" de outra matéria (parecer, redação final) não conta
-  const rxVN = new RegExp(`vota[cç][aã]o\\s+nominal\\s+publicada\\s+no\\s+DL\\s+em\\s+0?${+d}[\\/ .]0?${+m}[\\/ .]${y}(,?\\s*p[áa]gs?\\.?\\s*(\\d+))?`, "gi");
-  const vnPend = new Map(); for (const g of j.grupos || []) if (g.desc === "VOTAÇÕES NOMINAIS") for (const p of g.props) if (/^[A-Z]{2,4} \d+\/\d{4}$/.test(p.prop)) { if (!vnPend.has(p.prop)) vnPend.set(p.prop, []); vnPend.get(p.prop).push(p); }
-  const umVN = async (prop, itens) => {
-    if (itens.every(p => p.status === "ok")) return;
-    const [tp, na] = prop.split(" "); const [n, a] = na.split("/"); let h;
-    try { const r = await (await fetch(`https://dadosabertos.almg.gov.br/api/v2/proposicoes/${tp}/${n}/${a}?formato=json`)).json(); h = ((r.resultado.listaItem[0] || {}).listaHistoricoTramitacoes || []); } catch (er) { return; }
-    const livres = []; for (const x of h) for (const mm of String(x.historico || "").replace(/\s+/g, " ").matchAll(rxVN)) livres.push({ txt: mm[0], pag: mm[2] ? +mm[2] : null });
-    for (const it of itens) {
-      let k = livres.findIndex(o => o.pag !== null && o.pag === +it.pag); if (k < 0) k = livres.findIndex(o => o.pag === null || !itens.some(q => +q.pag === o.pag));
-      if (k >= 0) { const o = livres.splice(k, 1)[0]; it.status = "ok"; it.mate = o.txt; } else if (it.status === "ok") { it.status = "pendente"; it.mate = ""; }
-    }
-  };
-  const vnLista = [...vnPend]; for (let i = 0; i < vnLista.length; i += 8) await Promise.all(vnLista.slice(i, i + 8).map(([pr, it]) => umVN(pr, it)));
   if (!fila.length) { const c = {}; for (const g of j.grupos || []) for (const p of g.props) c[p.status] = (c[p.status] || 0) + 1; e.contagem = c; return; }
   const um = async p => {
     const k = "pz|" + p.prop + "|" + ref; let mate = null;
