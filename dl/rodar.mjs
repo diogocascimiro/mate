@@ -11,12 +11,12 @@ import { extrairDL, refs, refsErrata } from "./extrair.js";
 import { planilhaDL } from "./planilha.mjs";
 
 const API = "https://dadosabertos.almg.gov.br/api/v2";
-const VERSAO = 34;                 // muda quando a extração muda: reprocessa as edições
+const VERSAO = 35;                 // muda quando a extração muda: reprocessa as edições
 const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIR_DL = path.join(RAIZ, "dados", "dl"), DIR_DE = path.join(RAIZ, "dados", "de"), DIR_PZ = path.join(RAIZ, "dados", "prazo"), DIR_PL = path.join(RAIZ, "dados", "planilha");
-const VERSAO_PLANILHA = 18;         // muda quando a montagem das linhas da planilha muda: refaz
+const VERSAO_PLANILHA = 19;         // muda quando a montagem das linhas da planilha muda: refaz
 for (const d of [DIR_DL, DIR_DE, DIR_PZ, DIR_PL]) fs.mkdirSync(d, { recursive: true });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -300,8 +300,25 @@ async function rodarDL(){
     }
     // conferência: "Publicado(a) no DL em <data>"
     const rx = new RegExp(`publicad[oa]s?(\\s+na\\s+[íi]ntegra[^.]{0,80}?,)?\\s+no\\s+DL\\s+em\\s+${dataRx(e.data)}(,?\\s*p[áa]gs?\\.?\\s*[\\d, e-]+)?`, "i");
+    // votações nominais: cada votação é um lançamento "Votação nominal publicada no DL em <data>, pág N" (2 votações da mesma proposição = 2 lançamentos)
+    const rxVN = new RegExp(`vota[cç][aã]o\\s+nominal\\s+publicada\\s+no\\s+DL\\s+em\\s+${dataRx(e.data)}(,?\\s*p[áa]gs?\\.?\\s*(\\d+))?`, "gi");
+    for (const g of ed.grupos) if (g.desc === "VOTAÇÕES NOMINAIS") {
+      const porProp = new Map(); for (const p of g.props) { if (!porProp.has(p.prop)) porProp.set(p.prop, []); porProp.get(p.prop).push(p); }
+      for (const [prop, itens] of porProp) {
+        const h = await historico(prop);
+        if (h === undefined) continue;
+        const achados = []; for (const x of h || []) for (const m of String(x.historico || "").replace(/\s+/g, " ").matchAll(rxVN)) achados.push({ txt: m[0], pag: m[2] ? +m[2] : null });
+        const livres = [...achados];
+        const pegar = it => { let k = livres.findIndex(a => a.pag !== null && a.pag === +it.pag); if (k < 0) k = livres.findIndex(a => a.pag === null || !itens.some(o => +o.pag === a.pag)); return k < 0 ? null : livres.splice(k, 1)[0]; };
+        for (const it of itens) {
+          const a = pegar(it);
+          if (a) { it.status = "ok"; it.mate = a.txt; }
+          else { it.status = h === null ? (uteisDesde(e.data) <= CARENCIA ? "aguardando" : "nao_cadastrada") : uteisDesde(e.data) <= CARENCIA ? "aguardando" : "pendente"; it.mate = ""; }
+        }
+      }
+    }
     for (const g of ed.grupos) for (const p of g.props) {
-      if (p.status === "ok") continue;
+      if (p.status === "ok" || g.desc === "VOTAÇÕES NOMINAIS") continue;
       if (/^(PROPLEI|PROPLC|RESOL|LEIPROM) /.test(p.prop)) {   // Proposição de Lei (Complementar) / Resolução promulgada: o lançamento vai no projeto de origem
         const n = p.prop.split(" ")[1], nome = /^LEIPROM/.test(p.prop) ? "Lei" : /^RESOL/.test(p.prop) ? "Resolução" : /^PROPLC/.test(p.prop) ? "Proposição de Lei Complementar" : "Proposição de Lei", rxN = /^LEIPROM/.test(p.prop) ? "promulgada\\.\\s+Lei " : /^RESOL/.test(p.prop) ? "Resolu[cç][aã]o " : /^PROPLC/.test(p.prop) ? "Proposi[cç][aã]o de Lei Complementar " : "Proposi[cç][aã]o de Lei ";
         let o = null;

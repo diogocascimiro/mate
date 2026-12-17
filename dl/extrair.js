@@ -141,7 +141,7 @@ function votacoesNominais(plen, add){
     const ev = antes.lastIndexOf("Em votação");
     // página: onde começa o "Votaram..." (resultado), não o "Em votação" (pode estar na página anterior)
     const vt = txt.slice(m.index).search(/[Vv]ota(ram|u)\s+[“"]/);
-    add("VOTAÇÕES NOMINAIS", it.prop, pagDe(vt >= 0 ? m.index + vt : m.index));
+    add("VOTAÇÕES NOMINAIS", it.prop, pagDe(vt >= 0 ? m.index + vt : m.index), true);   // cada votação nominal é um lançamento, mesmo que seja da mesma proposição
   }
 }
 
@@ -151,10 +151,10 @@ export function extrairDL(lines){
   const ehTopo = t => { const n = norm(t); return doSumario.has(n) || TOPO.test(n); };
   const erratas = [];
   let topo = null, topoTxt = null, ata = null, sub = null, doc = null, sumario = false, ultimaDescMsg = null, emendaOrc = null;
-  const add = (desc, prop, pag) => {
+  const add = (desc, prop, pag, cadaUma) => {   // cadaUma: cada ocorrência é um lançamento (votações nominais: 2 votações da mesma proposição = 2 lançamentos)
     if (!grupos.has(desc)) grupos.set(desc, { desc, props: [], pags: new Set() });
     const g = grupos.get(desc);
-    if (prop && !g.props.some(x => x.prop === prop)) g.props.push({ prop, pag });
+    if (prop && (cadaUma || !g.props.some(x => x.prop === prop))) g.props.push({ prop, pag });
     g.pags.add(pag);
   };
   let buf = "", mapa = [], bdesc = null, bRQC = false, bFiltro = null, bTipo = null;
