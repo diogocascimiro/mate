@@ -102,6 +102,7 @@ export function planilhaDL(linhas){
   const MAIOR = /^(Comparecimento|Abertura|[123]ª (Parte|Fase)\b.*|Ata|Correspond[eê]ncia|OF[IÍ]CIOS?|MENSAGENS? POR CORREIO ELETR[OÔ]NICO|Apresenta[cç][aã]o de Proposi[cç][oõ]es|Proposi[cç][oõ]es N[aã]o Recebidas|Comunica[cç][oõ]es|Quest(ão|ões) de Ordem|Comunica[cç][aã]o da Presid[eê]ncia|Leitura de Comunica[cç][oõ]es|Decis(ão|ões) da Presid[eê]ncia|Despacho de Requerimentos?|Discuss[aã]o e Vota[cç][aã]o d.*|Registro de Presen[cç]a|Encerramento|Acordo de L[ií]deres|Vota[cç][aã]o de Requerimentos?|Homenagem P[oó]stuma|Suspens.*|Reabertura.*|Palavras d.*|Designa[cç][aã]o de Comiss.*|Oradores Inscritos|Abertura de Inscri.*|Inexist[eê]ncia de Qu[oó]rum|Falta de Qu[oó]rum)$/i;
   const negritos = (a, b) => { const L = []; const r = /[^\n]*\n/g; r.lastIndex = a; let m; while ((m = r.exec(full)) && m.index < b) { if (negrito.has(m.index)) L.push({ pos: m.index, t: m[0].trim() }); } return L; };
   const ano4 = s => s.replace(/^(\w+) (\d+)\/(\d{4})$/, "$1 $2 $3");
+  let vnBest = null;   // votações nominais: lançadas uma vez só, na ata de Plenário onde estão as votações
   function ataPlenario(a0, b0){
     const bs = negritos(a0, b0), maiores = bs.filter(x => MAIOR.test(x.t));
     const bloco = (rx, ate = MAIOR) => { const i = maiores.findIndex(x => rx.test(x.t)); if (i < 0) return null; const a = maiores[i].pos; const prox = bs.find(x => x.pos > a && ate.test(x.t)); const b = prox ? prox.pos : b0; return { a, b, txt: full.slice(a, b) }; };
@@ -182,15 +183,27 @@ export function planilhaDL(linhas){
     }
     // VOTAÇÕES NOMINAIS (mesma regra do extrator: manual GGA 4.12)
     { const vn = (gruposDL || []).find(g => g.desc === "VOTAÇÕES NOMINAIS");
-      if (vn && vn.props.length) add({ b: faixa(vn.props.map(x => x.pag)), c: "VOTAÇÕES NOMINAIS", e: vn.props.length,
-        j: vn.props.map(x => `${ano4(x.prop)} e pág ${x.pag}`).join(" ou "), h: vn.props.map(x => `${ano4(x.prop)} – pág ${x.pag}`).join("\n"),
-        nb: (() => { const dv = maiores.find(x => /^Discuss[aã]o e Vota[cç][aã]o de Proposi/i.test(x.t)); const T = flat(full.slice(dv ? dv.pos : a0, b0)); let de = 0; const NOMES = { PL: "Projeto de Lei", PLC: "Projeto de Lei Complementar", PRE: "Projeto de Resolu[cç][aã]o", PEC: "Proposta de Emenda [àa] Constitui[cç][aã]o", VET: "Veto" };
+      // cada votação é um lançamento; a 2ª votação da mesma proposição vai numa linha própria,
+      // porque a busca de processos do Silegis conta cada proposição uma vez só
+      if (vn && vn.props.length) { const txts = (() => { const dv = maiores.find(x => /^Discuss[aã]o e Vota[cç][aã]o de Proposi/i.test(x.t)); const T = flat(full.slice(dv ? dv.pos : a0, b0)); let de = 0; const NOMES = { PL: "Projeto de Lei", PLC: "Projeto de Lei Complementar", PRE: "Projeto de Resolu[cç][aã]o", PEC: "Proposta de Emenda [àa] Constitui[cç][aã]o", VET: "Veto" };
+          const ja = new Map();   // proposição já vista: posição do item e quantas votações já usadas
           return vn.props.map(x => { const [, t, n, y] = x.prop.match(/^(\w+) (\d+)\/(\d{4})$/);
+            const vj = ja.get(x.prop);
+            if (vj) {   // 2ª votação (substitutivo, emenda...) dentro do mesmo item da ata
+              vj.k++; const rv = /votaram “sim”/gi; rv.lastIndex = vj.pos; let v = -1; for (let q = 0; q < vj.k; q++) { const mv = rv.exec(T); if (!mv) { v = -1; break; } v = mv.index; }
+              if (v < 0 || v > vj.fim) return x.prop;
+              const ev = T.lastIndexOf("Em votação", v); const ini = ev > vj.pos ? ev : Math.max(vj.pos, v - 200);
+              // começa no "Em votação" e corta o miolo de "Registrem-se os votos..." até o resultado
+              const ini2 = T.indexOf(". –", ini); const corte = ini2 > 0 && ini2 < v ? T.slice(ini, ini2 + 1) + " (...) " : T.slice(ini, v).trim() + " ";
+              return corte + T.slice(v, v + 140) + " (...)"; }
             const rx = new RegExp("(Prosseguimento da (?:vota|discuss)[cç][aã]o|Vota[cç][aã]o|Discuss[aã]o), em [^.]{0,40}?, d[oa] " + (NOMES[t] || t) + " n[º°]\\s*" + n.replace(/(\d+)(\d{3})$/, "$1\\.?$2") + "\\/" + y, "g");
             rx.lastIndex = de; const m = rx.exec(T); if (!m) return x.prop; de = m.index + 1;
             const prox = T.slice(m.index + 20).search(/(Prosseguimento da (vota|discuss)[cç][aã]o|O presidente – (Vota[cç][aã]o|Discuss[aã]o)), em /); const fim = prox < 0 ? T.length : m.index + 20 + prox;
-            const v = T.indexOf("Votaram", m.index);
-            return T.slice(m.index, m.index + 300) + " (...)" + (v > 0 && v < fim ? " " + T.slice(v, v + 140) + " (...)" : ""); }).join("\n\n"); })() });
+            const v = T.indexOf("Votaram", m.index); ja.set(x.prop, { pos: m.index, fim, k: 1 });
+            return T.slice(m.index, m.index + 300) + " (...)" + (v > 0 && v < fim ? " " + T.slice(v, v + 140) + " (...)" : ""); }); })();
+        const n = txts.filter((t, i) => t !== vn.props[i].prop).length;
+        if (!vnBest || n > vnBest.n) vnBest = { n, txts, vn, pos: out.length };
+      }
     }
   }
   // 4. ATAS DE COMISSÃO: RQC recebidos e aprovados, relatórios aprovados
@@ -220,6 +233,11 @@ export function planilhaDL(linhas){
       for (const r of f.matchAll(/((?:Em seguida, )?é aprovado o relatório da visita (?:a|ao|à|aos|às) .*?realizada em (\d{1,2})\/(\d{1,2})\/(\d{4})\.)/gi))
         add({ b: faixa([pg, pagDe(ini + m.index + m[0].length - 2)]), c: `REQUERIMENTOS DE COMISSÃO: ${sg}, ${dt} - RELATÓRIO`, e: 1, j: "{VISITA}", h: "{VISITA}", nb: cabTxt + "\n(...)\n" + r[1], visita: { sigla: sg, data: `${r[4]}-${r[3].padStart(2, "0")}-${r[2].padStart(2, "0")}` } });
     } }
+  if (vnBest) { const { vn, txts, pos } = vnBest, vistos = new Set(), grupos = [[], []], novas = [];
+    vn.props.forEach((x, i) => { grupos[vistos.has(x.prop) ? 1 : 0].push([x, txts[i]]); vistos.add(x.prop); });
+    grupos.forEach((g, i) => { if (g.length) novas.push(Object.assign({ d: "", e: 0, h: "", nb: "" }, { b: faixa(g.map(([x]) => x.pag)), c: i ? "VOTAÇÕES NOMINAIS (2ª VOTAÇÃO)" : "VOTAÇÕES NOMINAIS", e: g.length,
+      j: g.map(([x]) => `${ano4(x.prop)} e pág ${x.pag}`).join(" ou "), h: g.map(([x]) => `${ano4(x.prop)} – pág ${x.pag}`).join("\n"), nb: g.map(([, t]) => t).join("\n\n") })); });
+    out.splice(pos, 0, ...novas); }
   // 4b. DECISÃO DA PRESIDÊNCIA publicada solta (fora da ata de Plenário): título em maiúsculas, em negrito
   { const vistos = new Set();
     for (const m of full.matchAll(/^DECISÃO DA PRESIDÊNCIA\n/gm)) {
