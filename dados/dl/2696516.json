@@ -246,8 +246,8 @@
     {
      "prop": "PL 4102/2025",
      "pag": 26,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 15 12 2026, pág 26"
     },
     {
      "prop": "PL 4216/2025",
@@ -390,5 +390,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-16T20:10:19.639Z"
+ "conferido_em": "2026-12-17T12:11:35.903Z"
 }

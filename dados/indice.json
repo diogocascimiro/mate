@@ -1,6 +1,27 @@
 {
- "atualizado_em": "2026-12-16T20:10:23.734Z",
+ "atualizado_em": "2026-12-17T12:20:30.206Z",
  "edicoes": [
+  {
+   "fonte": "PRAZO",
+   "id": "2699155",
+   "data": "2026-12-22",
+   "arquivo": "dados/prazo/2699155.json",
+   "contagem": {
+    "aguardando": 101
+   }
+  },
+  {
+   "fonte": "DL",
+   "id": "2699155",
+   "data": "2026-12-17",
+   "url": "https://mediaserver.almg.gov.br/acervo/699/155/2699155.pdf",
+   "obs": "",
+   "arquivo": "dados/dl/2699155.json",
+   "contagem": {
+    "ok": 226,
+    "aguardando": 225
+   }
+  },
   {
    "fonte": "PRAZO",
    "id": "2694792",
@@ -29,8 +50,7 @@
    "obs": "",
    "arquivo": "dados/dl/2696516.json",
    "contagem": {
-    "ok": 50,
-    "aguardando": 1
+    "ok": 51
    }
   },
   {
@@ -735,17 +755,6 @@
    "obs": "Nomeação de candidata da especialidade de Consultor Legislativo - Área II - Meio Ambiente e Desenvolvimento Agrário - Cód. 212",
    "arquivo": "dados/dl/2657188.json",
    "contagem": {}
-  },
-  {
-   "fonte": "DL",
-   "id": "2656631",
-   "data": "2026-10-17",
-   "url": "https://mediaserver.almg.gov.br/acervo/656/631/2656631.pdf",
-   "obs": "Nomeação de candidata da especialidades de Técnico de Apoio Legislativo - Cód. 101",
-   "arquivo": "dados/dl/2656631.json",
-   "contagem": {
-    "ok": 2
-   }
   }
  ]
 }
