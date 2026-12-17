@@ -281,7 +281,7 @@ export function planilhaDL(linhas){
         if (!L.length) continue;
         const ano = (bloco.match(/Nº \d{1,2}\.\d{3}\/(\d{4})/) || [, ""])[1];
         addT({ b: faixa(L.map(x => x.p)), c: "APRESENTAÇÃO DE PROPOSIÇÕES: REQUERIMENTOS - " + cat, e: L.length,
-          j: L.map(x => `RQN ${x.n} ${ano} e pág ${x.p}`).join(" ou "),
+          j: L.map(x => `RQN ${x.n} ${ano} e pág ${x.p}` + (cat === "COMISSÕES TEMÁTICAS" ? " e " + sigla(x.desp) : "")).join(" ou "),
           h: L.map(x => `RQN ${x.n} ${ano} – pág ${x.p}` + (cat === "COMISSÕES TEMÁTICAS" ? " – " + x.desp.replace(/^Às? /, "") : cat === "ANEXAÇÃO" ? " – " + (x.desp.match(/Anexe-se a[o]? (.*?)(,|$)/) || [, ""])[1] : "")).join("\n"),
           nb: "REQUERIMENTOS\n" + L.map(x => cat === "COMISSÕES TEMÁTICAS" ? `Nº ${x.n.replace(/(\d+)(\d{3})$/, "$1.$2")}/${ano} – ${x.aut} → ${x.desp.replace(/^Às? /, "")}` : x.pt).join("\n") });
       }
@@ -368,7 +368,7 @@ export function planilhaDL(linhas){
     for (const [ch, L] of [...grupos].sort((x, y) => ordT.indexOf(x[0].split("|")[1]) - ordT.indexOf(y[0].split("|")[1]))) {
       const [tipo, turno] = ch.split("|");
       add({ b: faixa([L[0].p, L[L.length - 1].pf]), c: "PARECERES - " + plural[tipo], ...(turno ? { d: turno } : {}), e: L.length,
-        j: L.map(x => `${x.tp} ${x.n} ${x.ano} e pág ${x.p} mesmo ${comCurta(x.com)} mesmo ${x.rel} mesmo ${x.data} mesmo ${x.cl}`).join(" ou "),
+        j: L.map(x => `${x.tp} ${x.n} ${x.ano}${turno ? " e " + ({ "1º turno": "primeiro turno", "2º turno": "segundo turno" }[turno] || turno) : ""} e pág ${x.p} mesmo ${comCurta(x.com)} mesmo ${x.rel} mesmo ${x.data} mesmo ${x.cl}`).join(" ou "),
         h: L.map(x => `${x.tp} ${x.n} ${x.ano} – pág ${x.p} – ${x.com.replace(/^Comissão (de|do|da|dos) /, "")} – ${x.rel} – ${x.cl}`).join("\n"),
         nb: L.map(x => x.nb).join("\n\n") });
     }
