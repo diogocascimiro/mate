@@ -2,19 +2,11 @@
  "data": "2026-12-10",
  "edicoes": [
   {
-   "id": "2694796",
-   "url": "https://mediaserver.almg.gov.br/acervo/694/796/2694796.pdf",
-   "obs": "",
-   "versao": 18,
-   "gerado_em": "2026-12-15T19:53:02.440Z",
-   "linhas": []
-  },
-  {
    "id": "2693820",
    "url": "https://mediaserver.almg.gov.br/acervo/693/820/2693820.pdf",
    "obs": "",
-   "versao": 18,
-   "gerado_em": "2026-12-17T20:07:32.975Z",
+   "versao": 19,
+   "gerado_em": "2026-12-17T21:05:15.761Z",
    "linhas": [
     {
      "d": "",
@@ -211,8 +203,8 @@
    "id": "2693823",
    "url": "https://mediaserver.almg.gov.br/acervo/693/823/2693823.pdf",
    "obs": "",
-   "versao": 18,
-   "gerado_em": "2026-12-17T20:07:34.042Z",
+   "versao": 19,
+   "gerado_em": "2026-12-17T21:05:20.341Z",
    "linhas": [
     {
      "d": "1º turno",
@@ -224,6 +216,14 @@
      "j": "PL 3772 2025 e pág 1 mesmo Comissão Constituição Justiça mesmo Maria Clara Marra mesmo 9 12 2026 mesmo aprovação na forma do substitutivo 1 ou PL 3772 2025 e pág 2 mesmo Comissão Constituição Justiça mesmo ? mesmo ? mesmo aprovação"
     }
    ]
+  },
+  {
+   "id": "2694796",
+   "url": "https://mediaserver.almg.gov.br/acervo/694/796/2694796.pdf",
+   "obs": "",
+   "versao": 19,
+   "gerado_em": "2026-12-17T21:05:23.497Z",
+   "linhas": []
   }
  ]
 }

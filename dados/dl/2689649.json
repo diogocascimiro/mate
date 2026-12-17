@@ -1,11 +1,11 @@
 {
- "versao": 34,
+ "versao": 35,
  "id": "2689649",
  "data": "2026-12-03",
  "url": "https://mediaserver.almg.gov.br/acervo/689/649/2689649.pdf",
  "obs": "",
  "paginas": 253,
- "extraido_em": "2026-12-16T19:41:52.141Z",
+ "extraido_em": "2026-12-17T21:04:28.698Z",
  "grupos": [
   {
    "desc": "RESOLUÇÃO",
@@ -942,73 +942,103 @@
      "prop": "PL 5180/2026",
      "pag": 109,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 12"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 109"
     },
     {
      "prop": "PL 3317/2025",
      "pag": 110,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 10"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 110"
     },
     {
      "prop": "PL 790/2023",
      "pag": 111,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 111"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 111"
+    },
+    {
+     "prop": "PL 790/2023",
+     "pag": 113,
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 113"
     },
     {
      "prop": "PL 1291/2023",
      "pag": 114,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 114"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 114"
     },
     {
      "prop": "PLC 96/2026",
      "pag": 116,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 116"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 116"
+    },
+    {
+     "prop": "PLC 96/2026",
+     "pag": 118,
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 118"
     },
     {
      "prop": "PL 5482/2026",
      "pag": 119,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 119"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 119"
     },
     {
      "prop": "PL 5799/2026",
      "pag": 121,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 121 "
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 121"
+    },
+    {
+     "prop": "PL 5799/2026",
+     "pag": 122,
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 122"
     },
     {
      "prop": "PL 6177/2026",
      "pag": 124,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 13"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 124"
     },
     {
      "prop": "PLC 63/2021",
      "pag": 125,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 2"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 125"
+    },
+    {
+     "prop": "PLC 63/2021",
+     "pag": 127,
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 127"
     },
     {
      "prop": "PL 1077/2019",
      "pag": 129,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 3"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 129"
     },
     {
      "prop": "PL 6219/2026",
      "pag": 131,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 131"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 131"
+    },
+    {
+     "prop": "PL 6219/2026",
+     "pag": 133,
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 133"
     },
     {
      "prop": "PL 6220/2026",
      "pag": 134,
      "status": "ok",
-     "mate": "publicada no DL em 3 12 2026, pág 14"
+     "mate": "Votação Nominal publicada no DL em 3 12 2026, pág 134"
     }
    ]
   },
@@ -2183,5 +2213,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-17T20:09:25.655Z"
+ "conferido_em": "2026-12-17T21:09:21.866Z"
 }

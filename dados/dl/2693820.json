@@ -1,11 +1,11 @@
 {
- "versao": 34,
+ "versao": 35,
  "id": "2693820",
  "data": "2026-12-10",
  "url": "https://mediaserver.almg.gov.br/acervo/693/820/2693820.pdf",
  "obs": "",
  "paginas": 418,
- "extraido_em": "2026-12-16T19:42:08.535Z",
+ "extraido_em": "2026-12-17T21:04:45.081Z",
  "grupos": [
   {
    "desc": "LEIS PROMULGADAS",
@@ -2478,5 +2478,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-17T20:09:25.657Z"
+ "conferido_em": "2026-12-17T21:10:44.832Z"
 }

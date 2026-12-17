@@ -1,11 +1,11 @@
 {
- "versao": 34,
+ "versao": 35,
  "id": "2695323",
  "data": "2026-12-12",
  "url": "https://mediaserver.almg.gov.br/acervo/695/323/2695323.pdf",
  "obs": "",
  "paginas": 95,
- "extraido_em": "2026-12-16T19:42:43.739Z",
+ "extraido_em": "2026-12-17T21:05:39.093Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI COMPLEMENTAR",
@@ -92,6 +92,12 @@
      "mate": ""
     },
     {
+     "prop": "PL 1903/2023",
+     "pag": 14,
+     "status": "pendente",
+     "mate": ""
+    },
+    {
      "prop": "PL 4745/2025",
      "pag": 16,
      "status": "pendente",
@@ -100,6 +106,12 @@
     {
      "prop": "PL 6208/2026",
      "pag": 20,
+     "status": "pendente",
+     "mate": ""
+    },
+    {
+     "prop": "PL 6208/2026",
+     "pag": 22,
      "status": "pendente",
      "mate": ""
     },
@@ -136,8 +148,8 @@
     {
      "prop": "PL 2648/2024",
      "pag": 33,
-     "status": "ok",
-     "mate": "publicada no DL em 12 12 2026, pág 8"
+     "status": "pendente",
+     "mate": ""
     },
     {
      "prop": "PL 2521/2021",
@@ -202,6 +214,12 @@
     {
      "prop": "PL 4367/2025",
      "pag": 53,
+     "status": "pendente",
+     "mate": ""
+    },
+    {
+     "prop": "PL 4367/2025",
+     "pag": 54,
      "status": "pendente",
      "mate": ""
     },
@@ -658,5 +676,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-17T20:10:24.132Z"
+ "conferido_em": "2026-12-17T21:11:59.038Z"
 }
