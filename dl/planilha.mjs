@@ -183,8 +183,7 @@ export function planilhaDL(linhas){
     }
     // VOTAÇÕES NOMINAIS (mesma regra do extrator: manual GGA 4.12)
     { const vn = (gruposDL || []).find(g => g.desc === "VOTAÇÕES NOMINAIS");
-      // cada votação é um lançamento; a 2ª votação da mesma proposição vai numa linha própria,
-      // porque a busca de processos do Silegis conta cada proposição uma vez só
+      // cada votação é um lançamento, mesmo que seja da mesma proposição
       if (vn && vn.props.length) { const txts = (() => { const dv = maiores.find(x => /^Discuss[aã]o e Vota[cç][aã]o de Proposi/i.test(x.t)); const T = flat(full.slice(dv ? dv.pos : a0, b0)); let de = 0; const NOMES = { PL: "Projeto de Lei", PLC: "Projeto de Lei Complementar", PRE: "Projeto de Resolu[cç][aã]o", PEC: "Proposta de Emenda [àa] Constitui[cç][aã]o", VET: "Veto" };
           const ja = new Map();   // proposição já vista: posição do item e quantas votações já usadas
           return vn.props.map(x => { const [, t, n, y] = x.prop.match(/^(\w+) (\d+)\/(\d{4})$/);
@@ -233,11 +232,9 @@ export function planilhaDL(linhas){
       for (const r of f.matchAll(/((?:Em seguida, )?é aprovado o relatório da visita (?:a|ao|à|aos|às) .*?realizada em (\d{1,2})\/(\d{1,2})\/(\d{4})\.)/gi))
         add({ b: faixa([pg, pagDe(ini + m.index + m[0].length - 2)]), c: `REQUERIMENTOS DE COMISSÃO: ${sg}, ${dt} - RELATÓRIO`, e: 1, j: "{VISITA}", h: "{VISITA}", nb: cabTxt + "\n(...)\n" + r[1], visita: { sigla: sg, data: `${r[4]}-${r[3].padStart(2, "0")}-${r[2].padStart(2, "0")}` } });
     } }
-  if (vnBest) { const { vn, txts, pos } = vnBest, vistos = new Set(), grupos = [[], []], novas = [];
-    vn.props.forEach((x, i) => { grupos[vistos.has(x.prop) ? 1 : 0].push([x, txts[i]]); vistos.add(x.prop); });
-    grupos.forEach((g, i) => { if (g.length) novas.push(Object.assign({ d: "", e: 0, h: "", nb: "" }, { b: faixa(g.map(([x]) => x.pag)), c: i ? "VOTAÇÕES NOMINAIS (2ª VOTAÇÃO)" : "VOTAÇÕES NOMINAIS", e: g.length,
-      j: g.map(([x]) => `${ano4(x.prop)} e pág ${x.pag}`).join(" ou "), h: g.map(([x]) => `${ano4(x.prop)} – pág ${x.pag}`).join("\n"), nb: g.map(([, t]) => t).join("\n\n") })); });
-    out.splice(pos, 0, ...novas); }
+  if (vnBest) { const { vn, txts, pos } = vnBest;   // uma linha só; cada votação conta (a 2ª da mesma proposição entra com a sua página)
+    out.splice(pos, 0, Object.assign({ d: "", e: 0, h: "", nb: "" }, { b: faixa(vn.props.map(x => x.pag)), c: "VOTAÇÕES NOMINAIS", e: vn.props.length,
+      j: vn.props.map(x => `${ano4(x.prop)} e pág ${x.pag}`).join(" ou "), h: vn.props.map(x => `${ano4(x.prop)} – pág ${x.pag}`).join("\n"), nb: txts.join("\n\n") })); }
   // 4b. DECISÃO DA PRESIDÊNCIA publicada solta (fora da ata de Plenário): título em maiúsculas, em negrito
   { const vistos = new Set();
     for (const m of full.matchAll(/^DECISÃO DA PRESIDÊNCIA\n/gm)) {
