@@ -292,7 +292,28 @@ async function rodarDL(){
         }
     }
   }
+  // erratas que corrigem o número de uma proposição ("onde se lê: “... nº 2.630/2026 ...”, leia-se: “... nº 20.630/2026 ...”"):
+  // a pendência sai do dia que saiu errado (dá baixa) e passa para a errata, lançada no número certo no dia dela.
+  // Até a errata sair, o número errado fica aguardando/pendente, como deve. Ex.: RQN 2630/2026, DL 17/12 pág 172
+  const corrigidas = new Map();   // "AAAA-MM-DD" -> Map("2630/2026" -> texto da baixa)
+  for (const [ee, , ed] of edsLidas) for (const g of ed.grupos) for (const er of g.erratas || []) {
+    const tx = String(er.texto || "").replace(/\s+/g, " ");
+    for (const m of tx.matchAll(/edi[cç][aã]o de (\d{1,2})\/(\d{1,2})\/(\d{4})(.*?)(?=edi[cç][aã]o de \d|$)/gi)) {
+      const data = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+      if (data >= ee.data) continue;
+      for (const c of m[4].matchAll(/onde se l[eê]\s*:?\s*[“"]([^”"]*)[”"]\s*,?\s*leia-se\s*:?\s*[“"]([^”"]*)[”"]/gi)) {
+        const nums = t => [...t.matchAll(/n[º°o]\s*([\d.]+)\/(\d{4})/gi)].map(x => x[1].replace(/\./g, "") + "/" + x[2]);
+        const errados = nums(c[1]), certos = nums(c[2]);
+        const so1 = errados.filter(n => !certos.includes(n)), so2 = certos.filter(n => !errados.includes(n));
+        if (so1.length !== 1 || so2.length !== 1) continue;
+        if (!corrigidas.has(data)) corrigidas.set(data, new Map());
+        corrigidas.get(data).set(so1[0], `Errata no DL de ${ee.data.split("-").reverse().join("/")}, pág ${er.pag}: o número certo é ${so2[0]}`);
+      }
+    }
+  }
   for (const [e, f, ed] of edsLidas) {
+    const cor = corrigidas.get(e.data);
+    if (cor) for (const g of ed.grupos) for (const p of g.props) { const t = cor.get(p.prop.split(" ")[1]); if (t && p.status !== "ok") { p.status = "ok"; p.mate = t; } }
     const sup = suprimidas.get(e.data);
     if (sup) for (const g of ed.grupos) {
       const fora = g.props.filter(p => sup.has(p.prop.split(" ")[1]));
