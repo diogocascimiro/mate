@@ -1,11 +1,11 @@
 {
- "versao": 35,
+ "versao": 36,
  "id": "2695323",
  "data": "2026-12-12",
  "url": "https://mediaserver.almg.gov.br/acervo/695/323/2695323.pdf",
  "obs": "",
  "paginas": 95,
- "extraido_em": "2026-12-17T21:05:39.093Z",
+ "extraido_em": "2026-12-18T12:08:02.563Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI COMPLEMENTAR",
@@ -676,5 +676,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-17T21:11:59.038Z"
+ "conferido_em": "2026-12-18T12:13:47.418Z"
 }

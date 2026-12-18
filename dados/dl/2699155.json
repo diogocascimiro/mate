@@ -1,11 +1,11 @@
 {
- "versao": 35,
+ "versao": 36,
  "id": "2699155",
  "data": "2026-12-17",
  "url": "https://mediaserver.almg.gov.br/acervo/699/155/2699155.pdf",
  "obs": "",
  "paginas": 175,
- "extraido_em": "2026-12-17T21:07:25.246Z",
+ "extraido_em": "2026-12-18T12:09:38.069Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -1826,26 +1826,26 @@
     {
      "prop": "RQN 19892/2026",
      "pag": 59,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Republicação; já lançado: Decisão publicada no DL em 2 12 2026, pág 49"
     },
     {
      "prop": "RQN 19985/2026",
      "pag": 59,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Republicação; já lançado: Decisão publicada no DL em 2 12 2026, pág 49"
     },
     {
      "prop": "RQN 19986/2026",
      "pag": 59,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Republicação; já lançado: Decisão publicada no DL em 2 12 2026, pág 49"
     },
     {
      "prop": "RQN 19987/2026",
      "pag": 59,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Republicação; já lançado: Decisão publicada no DL em 2 12 2026, pág 49"
     },
     {
      "prop": "RQN 20477/2026",
@@ -2072,8 +2072,8 @@
     {
      "prop": "RQN 20585/2026",
      "pag": 60,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 17 12 2026, pág 60"
     },
     {
      "prop": "RQN 20586/2026",
@@ -2876,5 +2876,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-17T21:13:49.397Z"
+ "conferido_em": "2026-12-18T12:15:31.159Z"
 }
