@@ -2,11 +2,29 @@
  "data": "2026-12-18",
  "edicoes": [
   {
+   "id": "2700587",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/587/2700587.pdf",
+   "obs": "",
+   "versao": 21,
+   "gerado_em": "2026-12-21T19:49:37.857Z",
+   "linhas": [
+    {
+     "d": "",
+     "e": 2,
+     "h": "RQC 5979 2019\nRQC 5979 2019",
+     "nb": "ATA DA 14ª REUNIÃO EXTRAORDINÁRIA DA COMISSÃO DE CULTURA NA 1ª SESSÃO LEGISLATIVA ORDINÁRIA DA 19ª LEGISLATURA, EM 10/12/2019* Na publicação da matéria em epígr\n(...)\nÉ recebido pela presidência, submetido a votação e aprovado o Requerimento nº 5979/2019, do deputado Mauro Tramonte”, leia-se: “Submetido a votação, é aprovado o Requerimento nº 4.305/2019. Passa-se à 3ª Fase da 2ª Parte (Ordem do Dia), que compreende o recebimento, a discussão e a votação de proposições da comissão.\nÉ recebido pela presidência, submetido a votação e aprovado o Requerimento nº 5.979/2019, do deputado Mauro Tramonte”. * – Errata publicada na edição de 19/12/2026, na pág. 247. ERRATAS",
+     "b": "1",
+     "c": "REQUERIMENTOS DE COMISSÃO: CTA, 10/12 - RECEBIDOS E APROVADOS",
+     "j": "RQC 5979 2019 ou RQC 5979 2019"
+    }
+   ]
+  },
+  {
    "id": "2699521",
    "url": "https://mediaserver.almg.gov.br/acervo/699/521/2699521.pdf",
    "obs": "",
    "versao": 21,
-   "gerado_em": "2026-12-21T19:49:36.446Z",
+   "gerado_em": "2026-12-21T20:10:42.749Z",
    "linhas": [
     {
      "d": "",
@@ -124,24 +142,6 @@
      "b": "238",
      "c": "ERRATAS",
      "j": "RQN 2630 2026 e pág 238"
-    }
-   ]
-  },
-  {
-   "id": "2700587",
-   "url": "https://mediaserver.almg.gov.br/acervo/700/587/2700587.pdf",
-   "obs": "",
-   "versao": 21,
-   "gerado_em": "2026-12-21T19:49:37.857Z",
-   "linhas": [
-    {
-     "d": "",
-     "e": 2,
-     "h": "RQC 5979 2019\nRQC 5979 2019",
-     "nb": "ATA DA 14ª REUNIÃO EXTRAORDINÁRIA DA COMISSÃO DE CULTURA NA 1ª SESSÃO LEGISLATIVA ORDINÁRIA DA 19ª LEGISLATURA, EM 10/12/2019* Na publicação da matéria em epígr\n(...)\nÉ recebido pela presidência, submetido a votação e aprovado o Requerimento nº 5979/2019, do deputado Mauro Tramonte”, leia-se: “Submetido a votação, é aprovado o Requerimento nº 4.305/2019. Passa-se à 3ª Fase da 2ª Parte (Ordem do Dia), que compreende o recebimento, a discussão e a votação de proposições da comissão.\nÉ recebido pela presidência, submetido a votação e aprovado o Requerimento nº 5.979/2019, do deputado Mauro Tramonte”. * – Errata publicada na edição de 19/12/2026, na pág. 247. ERRATAS",
-     "b": "1",
-     "c": "REQUERIMENTOS DE COMISSÃO: CTA, 10/12 - RECEBIDOS E APROVADOS",
-     "j": "RQC 5979 2019 ou RQC 5979 2019"
     }
    ]
   }
