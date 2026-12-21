@@ -991,8 +991,8 @@
     {
      "prop": "RQC 5979/2019",
      "pag": 221,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Publicado no DL em 18 12 2026, pág 221"
     }
    ]
   },
@@ -1627,5 +1627,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-18T21:55:13.665Z"
+ "conferido_em": "2026-12-21T19:51:39.245Z"
 }

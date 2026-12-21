@@ -1,0 +1,379 @@
+{
+ "versao": 36,
+ "id": "2700586",
+ "data": "2026-12-19",
+ "url": "https://mediaserver.almg.gov.br/acervo/700/586/2700586.pdf",
+ "obs": "",
+ "paginas": 247,
+ "extraido_em": "2026-12-21T19:49:41.794Z",
+ "grupos": [
+  {
+   "desc": "LEIS PROMULGADAS",
+   "pag": "1 - 2",
+   "props": [
+    {
+     "prop": "PL 5048/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 1",
+     "origem": "Lei 26114"
+    },
+    {
+     "prop": "PL 5498/2026",
+     "pag": 2,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 2",
+     "origem": "Lei 26115"
+    },
+    {
+     "prop": "LEIPROM 26116",
+     "pag": 2,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "PL 5134/2026",
+     "pag": 2,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 2",
+     "origem": "Lei 26117"
+    }
+   ]
+  },
+  {
+   "desc": "PROPOSIÇÕES DE LEI COMPLEMENTAR",
+   "pag": "3",
+   "props": [
+    {
+     "prop": "PLC 25/2015",
+     "pag": 3,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 3",
+     "origem": "Proposição de Lei Complementar 201"
+    }
+   ]
+  },
+  {
+   "desc": "PROPOSIÇÕES DE LEI",
+   "pag": "4 - 22",
+   "props": [
+    {
+     "prop": "PL 3274/2021",
+     "pag": 4,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 4",
+     "origem": "Proposição de Lei 27228"
+    },
+    {
+     "prop": "PL 1480/2023",
+     "pag": 5,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 5",
+     "origem": "Proposição de Lei 27229"
+    },
+    {
+     "prop": "PL 1589/2023",
+     "pag": 6,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 6",
+     "origem": "Proposição de Lei 27230"
+    },
+    {
+     "prop": "PL 1903/2023",
+     "pag": 7,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 7",
+     "origem": "Proposição de Lei 27231"
+    },
+    {
+     "prop": "PL 3153/2024",
+     "pag": 7,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 7",
+     "origem": "Proposição de Lei 27232"
+    },
+    {
+     "prop": "PL 3772/2025",
+     "pag": 8,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 8",
+     "origem": "Proposição de Lei 27233"
+    },
+    {
+     "prop": "PL 4069/2025",
+     "pag": 9,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 9",
+     "origem": "Proposição de Lei 27234"
+    },
+    {
+     "prop": "PL 4451/2025",
+     "pag": 9,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 9",
+     "origem": "Proposição de Lei 27235"
+    },
+    {
+     "prop": "PL 4664/2025",
+     "pag": 10,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 10",
+     "origem": "Proposição de Lei 27236"
+    },
+    {
+     "prop": "PL 4745/2025",
+     "pag": 10,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 10",
+     "origem": "Proposição de Lei 27237"
+    },
+    {
+     "prop": "PL 5153/2026",
+     "pag": 10,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 10",
+     "origem": "Proposição de Lei 27238"
+    },
+    {
+     "prop": "PL 5549/2026",
+     "pag": 11,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 11",
+     "origem": "Proposição de Lei 27239"
+    },
+    {
+     "prop": "PL 6232/2026",
+     "pag": 12,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 12",
+     "origem": "Proposição de Lei 27240"
+    },
+    {
+     "prop": "PL 6329/2026",
+     "pag": 12,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 12",
+     "origem": "Proposição de Lei 27241"
+    },
+    {
+     "prop": "PL 6219/2026",
+     "pag": 15,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 15",
+     "origem": "Proposição de Lei 27242"
+    },
+    {
+     "prop": "PL 5234/2026",
+     "pag": 22,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 22",
+     "origem": "Proposição de Lei 27243"
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: ASSUNTOS MUNICIPAIS E REGIONALIZAÇÃO, 01/12",
+   "pag": "38",
+   "props": [
+    {
+     "prop": "RQC 24178/2026",
+     "pag": 38,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 37"
+    },
+    {
+     "prop": "RQC 24179/2026",
+     "pag": 38,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 37"
+    },
+    {
+     "prop": "RQC 24180/2026",
+     "pag": 38,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 37"
+    },
+    {
+     "prop": "RQC 24181/2026",
+     "pag": 38,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 37"
+    },
+    {
+     "prop": "RQC 24182/2026",
+     "pag": 38,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 37"
+    },
+    {
+     "prop": "RQC 24183/2026",
+     "pag": 38,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 37"
+    },
+    {
+     "prop": "RQC 24184/2026",
+     "pag": 38,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 37"
+    },
+    {
+     "prop": "RQC 24185/2026",
+     "pag": 38,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 37"
+    },
+    {
+     "prop": "RQC 24186/2026",
+     "pag": 38,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 37"
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: DEFESA DO CONSUMIDOR E DO CONTRIBUINTE, 09/12",
+   "pag": "40",
+   "props": [
+    {
+     "prop": "RQC 24197/2026",
+     "pag": 40,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 39"
+    },
+    {
+     "prop": "RQC 24205/2026",
+     "pag": 40,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 39"
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: PARTICIPAÇÃO POPULAR, 09/12",
+   "pag": "42",
+   "props": [
+    {
+     "prop": "RQC 24175/2026",
+     "pag": 42,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 41"
+    },
+    {
+     "prop": "RQC 24177/2026",
+     "pag": 42,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 41"
+    },
+    {
+     "prop": "RQC 24245/2026",
+     "pag": 42,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 41"
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: SEGURANÇA PÚBLICA, 15/12",
+   "pag": "45 - 46",
+   "props": [
+    {
+     "prop": "RQC 24415/2026",
+     "pag": 45,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 45"
+    },
+    {
+     "prop": "RQC 24422/2026",
+     "pag": 46,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 45"
+    },
+    {
+     "prop": "RQC 24423/2026",
+     "pag": 46,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 45"
+    },
+    {
+     "prop": "RQC 24424/2026",
+     "pag": 46,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 45"
+    },
+    {
+     "prop": "RQC 24425/2026",
+     "pag": 46,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 45"
+    },
+    {
+     "prop": "RQC 24426/2026",
+     "pag": 46,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 45"
+    }
+   ]
+  },
+  {
+   "desc": "PARECERES",
+   "pag": "47 - 99",
+   "props": [
+    {
+     "prop": "PL 6186/2026",
+     "pag": 47,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 47"
+    },
+    {
+     "prop": "PL 6187/2026",
+     "pag": 99,
+     "status": "ok",
+     "mate": "Publicado no DL em 19 12 2026, pág 99"
+    }
+   ]
+  },
+  {
+   "desc": "ERRATAS",
+   "pag": "247",
+   "props": [
+    {
+     "prop": "RQN 20998/2026",
+     "pag": 247,
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 247, "
+    },
+    {
+     "prop": "RQN 4305/2019",
+     "pag": 247,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 5979/2019",
+     "pag": 247,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ],
+   "erratas": [
+    {
+     "titulo": "REQUERIMENTOS",
+     "texto": "Na publicação da matéria em epígrafe, na edição de 17/12/2026, na pág. 40, suprima-se o resumo do Requerimento nº 20.998/2026.",
+     "pag": 247
+    },
+    {
+     "titulo": "ATA DA 45ª REUNIÃO ORDINÁRIA DA 4ª SESSÃO LEGISLATIVA ORDINÁRIA DA 20ª LEGISLATURA, EM 16/12/2026",
+     "texto": "Na publicação da matéria em epígrafe, na edição de 18/12/2026, na pág. 65, no Sumário, onde se lê: “20.993 a 20.998”, leia-se: “20.993 a 20.997”; e na pág. 211, sob o título “Requerimentos”, onde se lê: “20.993 a 20.998”, leia-se: “20.993 a 20.997”.",
+     "pag": 247
+    },
+    {
+     "titulo": "ATA DA 14ª REUNIÃO EXTRAORDINÁRIA DA COMISSÃO DE CULTURA NA 1ª SESSÃO LEGISLATIVA ORDINÁRIA DA 19ª LEGISLATURA, EM 10/12/2019",
+     "texto": "Na publicação da matéria em epígrafe, na edição de 18/12/2026, na pág. 221, onde se lê: “Submetido a votação, é aprovado o Requerimento nº 4.305/2019. É recebido pela presidência, submetido a votação e aprovado o Requerimento nº 5979/2019, do deputado Mauro Tramonte”, leia-se: “Submetido a votação, é aprovado o Requerimento nº 4.305/2019. Passa-se à 3ª Fase da 2ª Parte (Ordem do Dia), que compreende o recebimento, a discussão e a votação de proposições da comissão. É recebido pela presidência, submetido a votação e aprovado o Requerimento nº 5.979/2019, do deputado Mauro Tramonte”.",
+     "pag": 247
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-21T19:52:37.881Z"
+}

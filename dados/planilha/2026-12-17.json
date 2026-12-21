@@ -2,11 +2,19 @@
  "data": "2026-12-17",
  "edicoes": [
   {
+   "id": "2700577",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/577/2700577.pdf",
+   "obs": "",
+   "versao": 21,
+   "gerado_em": "2026-12-18T21:53:06.251Z",
+   "linhas": []
+  },
+  {
    "id": "2699155",
    "url": "https://mediaserver.almg.gov.br/acervo/699/155/2699155.pdf",
    "obs": "",
    "versao": 21,
-   "gerado_em": "2026-12-18T21:53:04.841Z",
+   "gerado_em": "2026-12-21T19:49:06.148Z",
    "linhas": [
     {
      "d": "",
@@ -198,14 +206,6 @@
      "j": "RQC 20358 2026"
     }
    ]
-  },
-  {
-   "id": "2700577",
-   "url": "https://mediaserver.almg.gov.br/acervo/700/577/2700577.pdf",
-   "obs": "",
-   "versao": 21,
-   "gerado_em": "2026-12-18T21:53:06.251Z",
-   "linhas": []
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-18T21:55:17.501Z",
+ "atualizado_em": "2026-12-21T19:52:44.758Z",
  "edicoes": [
   {
    "fonte": "PRAZO",
@@ -12,14 +12,34 @@
   },
   {
    "fonte": "DL",
+   "id": "2700586",
+   "data": "2026-12-19",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/586/2700586.pdf",
+   "obs": "",
+   "arquivo": "dados/dl/2700586.json",
+   "contagem": {
+    "ok": 43,
+    "aguardando": 3
+   }
+  },
+  {
+   "fonte": "DE",
+   "data": "2026-12-19",
+   "arquivo": "dados/de/2026-12-19.json",
+   "contagem": {
+    "ok": 1
+   }
+  },
+  {
+   "fonte": "DL",
    "id": "2699521",
    "data": "2026-12-18",
    "url": "https://mediaserver.almg.gov.br/acervo/699/521/2699521.pdf",
    "obs": "",
    "arquivo": "dados/dl/2699521.json",
    "contagem": {
-    "ok": 219,
-    "aguardando": 29
+    "ok": 220,
+    "aguardando": 28
    }
   },
   {
@@ -29,6 +49,15 @@
    "contagem": {
     "ok": 1
    }
+  },
+  {
+   "fonte": "DL",
+   "id": "2700587",
+   "data": "2026-12-18",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/587/2700587.pdf",
+   "obs": "",
+   "arquivo": "dados/dl/2700587.json",
+   "contagem": {}
   },
   {
    "fonte": "DL",
@@ -119,8 +148,8 @@
    "obs": "",
    "arquivo": "dados/dl/2694792.json",
    "contagem": {
-    "ok": 260,
-    "pendente": 28
+    "ok": 266,
+    "pendente": 22
    }
   },
   {
@@ -764,26 +793,6 @@
    "contagem": {
     "ok": 449
    }
-  },
-  {
-   "fonte": "DL",
-   "id": "2657560",
-   "data": "2026-10-21",
-   "url": "https://mediaserver.almg.gov.br/acervo/657/560/2657560.pdf",
-   "obs": "",
-   "arquivo": "dados/dl/2657560.json",
-   "contagem": {
-    "ok": 9
-   }
-  },
-  {
-   "fonte": "DL",
-   "id": "2657188",
-   "data": "2026-10-20",
-   "url": "https://mediaserver.almg.gov.br/acervo/657/188/2657188.pdf",
-   "obs": "Nomeação de candidata da especialidade de Consultor Legislativo - Área II - Meio Ambiente e Desenvolvimento Agrário - Cód. 212",
-   "arquivo": "dados/dl/2657188.json",
-   "contagem": {}
   }
  ]
 }
