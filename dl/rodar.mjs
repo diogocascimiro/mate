@@ -152,9 +152,13 @@ async function propsErrata(g){
 }
 
 // ---------- preclusão de prazo (art. 104): requerimentos aprovados conclusivamente na Comunicação da Presidência ----------
-function somaUteis(data, n){ const d = new Date(data + "T12:00:00Z"); while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); if (ehUtil(d)) n--; } return ymd(d); }
-// Diário publicado em dia sem expediente (feriado, recesso, fim de semana): o prazo conta a partir do dia útil seguinte.
-function inicioUtil(data){ const d = new Date(data + "T12:00:00Z"); while (!ehUtil(d)) d.setUTCDate(d.getUTCDate() + 1); return ymd(d); }
+// Recesso parlamentar (Constituição Estadual, art. 53: sessão legislativa de 1º/2 a 18/7 e de 1º/8 a 20/12):
+// prazo regimental não corre no recesso, mesmo com expediente na Casa.
+const emSessao = d => { const md = ymd(d).slice(5); return (md >= "02-01" && md <= "07-18") || (md >= "08-01" && md <= "12-20"); };
+const contaPrazo = d => ehUtil(d) && emSessao(d);
+function somaUteis(data, n){ const d = new Date(data + "T12:00:00Z"); while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); if (contaPrazo(d)) n--; } return ymd(d); }
+// Diário publicado em dia sem expediente ou no recesso: o prazo conta a partir do dia útil seguinte dentro da sessão legislativa.
+function inicioUtil(data){ const d = new Date(data + "T12:00:00Z"); while (!contaPrazo(d)) d.setUTCDate(d.getUTCDate() + 1); return ymd(d); }
 async function rodarPrazos(){
   const resumo = [];
   for (const f of fs.readdirSync(DIR_DL)) {
