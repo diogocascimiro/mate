@@ -2828,7 +2828,7 @@
     {
      "prop": "RQN 2630/2026",
      "pag": 172,
-     "status": "aguardando",
+     "status": "nao_cadastrada",
      "mate": ""
     },
     {
@@ -2876,5 +2876,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-21T20:11:49.182Z"
+ "conferido_em": "2026-12-22T12:11:59.633Z"
 }
