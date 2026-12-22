@@ -388,16 +388,24 @@ export function planilhaDL(linhas){
         nb: L.map(x => x.nb).join("\n\n") });
     }
   } }
-  // 10. RELATÓRIOS DE VISITA
+  // 10. RELATÓRIOS DE VISITA: uma linha por relatório (o DL pode trazer vários da mesma comissão, DL 23/12/2026).
+  //     J = todos os RQC de origem ("Atendendo aos Requerimentos de Comissão nº 23.983/2026, 23.984/2026 e 23.985/2026";
+  //     às vezes só "Requerimento nº 12.530/2025", que também é RQC); E = quantidade de RQC.
+  //     Título com a data de aprovação ("Sala das Comissões, 10 de dezembro de 2026") em dd/mm/aaaa; páginas até o início do próximo.
   { const s = secao("RELATÓRIOS DE VISITA"); if (s) {
-    for (const m of s.txt.matchAll(/RELATÓRIO DE VISITA\n(Comissão [^\n]*)\n[\s\S]*?Requerimento de Comissão nº ([\d.]+)\/(\d{4})[\s\S]*?(?:visitou|realizou),? em (\d{1,2})\/(\d{1,2})\/\d{4}/g)) {
-      const a = s.a + m.index;
-      // data do lançamento = data de conclusão do relatório ("Sala das Comissões, 1º de dezembro de 2026."), não a da visita
-      const resto = s.txt.slice(m.index + 20), prox = resto.search(/RELATÓRIO DE VISITA\n/), corpo = prox < 0 ? resto : resto.slice(0, prox);
+    const ini = [...s.txt.matchAll(/RELATÓRIO DE VISITA\n(Comissão [^\n]*)\n/g)];
+    ini.forEach((m, k) => {
+      const fim = k + 1 < ini.length ? ini[k + 1].index : s.txt.length, corpo = s.txt.slice(m.index, fim);
+      const at = corpo.match(/Atendendo\s+a[os]{0,2}\s+Requerimentos?\s+(?:de\s+Comissão\s+)?n[º°o]s?\s*((?:[\d.]+\/\d{4}(?:\s*,\s*|\s+e\s+)?)+)/i);
+      const rqs = at ? [...at[1].matchAll(/([\d.]+)\/(\d{4})/g)].map(x => `RQC ${num(x[1])} ${x[2]}`) : [];
       const fe = corpo.match(/Sala das (?:Comissões|Reuniões)[^,\n]*,\s*(\d{1,2})\s*º?\s+de\s+([a-zç]+)\s+de\s+(\d{4})/i);
-      const dia = fe && MESES[fe[2].toLowerCase()] ? `${+fe[1]}/${MESES[fe[2].toLowerCase()]}` : `${+m[4]}/${+m[5]}`;
-      add({ b: faixa([pagDe(a), pagDe(s.b - 2)]), c: `RELATÓRIO DE VISITA: ${sigla(m[1])}, ${dia}`, e: 1, j: `RQC ${num(m[2])} ${m[3]}`, h: `RQC ${num(m[2])} ${m[3]}`, nb: s.txt.slice(m.index, m.index + 900).trim() + "\n(...)" });
-    }
+      const vis = corpo.match(/(?:visitou|realizou),? em (\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      const dd = (d, mm, a) => `${String(d).padStart(2, "0")}/${String(mm).padStart(2, "0")}/${a}`;
+      const dia = fe && MESES[fe[2].toLowerCase()] ? dd(+fe[1], MESES[fe[2].toLowerCase()], fe[3]) : vis ? dd(+vis[1], +vis[2], vis[3]) : "?";
+      if (!rqs.length) rqs.push("?");   // RQC de origem não citado: fica "?" para preencher à mão
+      add({ b: faixa([pagDe(s.a + m.index), pagDe(s.a + Math.max(m.index, fim - 2))]), c: `RELATÓRIO DE VISITA: ${sigla(m[1])}, ${dia}`, e: rqs.length,
+        j: rqs.join(" ou "), h: rqs.join("\n"), nb: corpo.slice(0, 900).trim() + "\n(...)" + (fe ? "\n" + fe[0] + "." : "") });
+    });
   } }
   // 11. ERRATAS: uma por matéria ("PROJETO DE RESOLUÇÃO Nº 148/2026", "MENSAGEM Nº 304/2026"...)
   { const s = secao("ERRATAS"); if (s) {
