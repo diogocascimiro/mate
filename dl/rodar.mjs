@@ -16,7 +16,7 @@ const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIR_DL = path.join(RAIZ, "dados", "dl"), DIR_DE = path.join(RAIZ, "dados", "de"), DIR_PZ = path.join(RAIZ, "dados", "prazo"), DIR_PL = path.join(RAIZ, "dados", "planilha");
-const VERSAO_PLANILHA = 22;         // muda quando a montagem das linhas da planilha muda: refaz
+const VERSAO_PLANILHA = 23;         // muda quando a montagem das linhas da planilha muda: refaz
 for (const d of [DIR_DL, DIR_DE, DIR_PZ, DIR_PL]) fs.mkdirSync(d, { recursive: true });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -236,6 +236,30 @@ async function gerarPlanilha(e){
     for (const n of arqs.slice(0, Math.max(0, arqs.length - 12))) fs.unlinkSync(path.join(DT, n));
   } catch {}
   const plan = planilhaDL(linhas);
+  // erratas sem número no título (ex.: "RECEBIMENTO DE SUBSTITUTIVOS", DL 18/12/2026 pág 238 -> PLC 25/2015 e PL 5234/2026):
+  // as proposições estão na matéria corrigida (edição/página citadas), que só se acha lendo a edição anterior.
+  // Errata que só corrige texto que não é lançado não traz proposição e fica de fora.
+  try {
+    const ge = extrairDL(linhas).find(g => g.desc === "ERRATAS");
+    const sem = ((ge && ge.erratas) || []).filter(er => !refs(er.titulo || "").length);
+    if (sem.length) {
+      const g = { erratas: sem, props: [] }; await propsErrata(g);
+      if (g.props.length) {
+        const k = p => p.prop.replace("/", " "), it = g.props.map(p => ({ k: k(p), p: p.pag }));
+        let l = plan.linhas.find(x => x.c === "ERRATAS");
+        if (!l) { l = { b: "", c: "ERRATAS", e: 0, j: "", h: "", nb: sem.map(er => [er.titulo, er.texto].join("\n")).join("\n\n") }; plan.linhas.push(l); }
+        const ja = new Set(l.j ? l.j.split(" ou ").map(x => x.replace(/ e pág \d+$/, "")) : []);
+        const novos = it.filter(x => !ja.has(x.k));
+        if (novos.length) {
+          l.j = [l.j, ...novos.map(x => `${x.k} e pág ${x.p}`)].filter(Boolean).join(" ou ");
+          l.h = [l.h, ...novos.map(x => `${x.k} – pág ${x.p}`)].filter(Boolean).join("\n");
+          l.e = l.j.split(" ou ").length;
+          const ps = l.j.split(" ou ").map(x => +x.match(/pág (\d+)$/)[1]); const a = Math.min(...ps), b = Math.max(...ps);
+          l.b = a === b ? String(a) : a + " - " + b;
+        }
+      }
+    }
+  } catch (err) { console.log("erratas da planilha:", err.message); }
   const mapa = {};
   for (const p of plan.pendentes) {
     let achado = null;

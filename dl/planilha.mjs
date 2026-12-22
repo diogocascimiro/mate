@@ -414,7 +414,11 @@ export function planilhaDL(linhas){
     const RE_TIT = /^(PROJETO DE LEI COMPLEMENTAR|PROJETO DE LEI|PROJETO DE RESOLUÇÃO|PROPOSTA DE EMENDA À CONSTITUIÇÃO|REQUERIMENTO DE COMISSÃO|REQUERIMENTO|MENSAGEM|VETO) Nº ([\d.]+)\/(\d{4})$/gm;
     const tits = [...s.txt.matchAll(RE_TIT)];
     tits.forEach((m, i) => {
-      const p = pagDe(s.a + m.index), k = `${TPE[m[1]]} ${num(m[2])} ${m[3]}`;
+      const p = pagDe(s.a + m.index);
+      // errata do próprio número ("onde se lê: “2.630/2026”, leia-se: “20.630/2026”", DL 18/12/2026): lança no número certo
+      const cp = s.txt.slice(m.index + m[0].length, i + 1 < tits.length ? tits[i + 1].index : undefined)
+        .match(/onde se l[eê]\s*:?\s*[“"]\s*(?:n[º°o]\s*)?([\d.]+)\/(\d{4})\s*[”"]\s*,?\s*leia-se\s*:?\s*[“"]\s*(?:n[º°o]\s*)?([\d.]+)\/(\d{4})\s*[”"]/i);
+      const k = cp && num(cp[1]) === num(m[2]) && cp[2] === m[3] ? `${TPE[m[1]]} ${num(cp[3])} ${cp[4]}` : `${TPE[m[1]]} ${num(m[2])} ${m[3]}`;
       // errata de mensagem: a mensagem não é processo no Silegis, tramita dentro da proposição a que foi anexada.
       // O lançamento vai na proposição citada no "leia-se" (a do "onde se lê" fica de fora)
       if (TPE[m[1]] === "MSG") {
