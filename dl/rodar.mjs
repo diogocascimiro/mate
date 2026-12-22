@@ -11,7 +11,7 @@ import { extrairDL, refs, refsErrata } from "./extrair.js";
 import { planilhaDL } from "./planilha.mjs";
 
 const API = "https://dadosabertos.almg.gov.br/api/v2";
-const VERSAO = 36;                 // muda quando a extração muda: reprocessa as edições
+const VERSAO = 37;                 // muda quando a extração muda: reprocessa as edições
 const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -128,6 +128,28 @@ async function propsErrata(g){
     // errata de ata que só acrescenta/corrige texto sem número de proposição (ex.: comunicado da presidência acrescentado à ata):
     // não há proposição a lançar; ir à página corrigida pegaria todas as proposições da reunião
     if (/^ATA D/.test(chave) && /[“"][^”"]{5,}[”"]/.test(e.texto)) continue;
+    // errata de "RECEBIMENTO DE SUBSTITUTIVOS/EMENDAS" (ex.: só a reunião estava errada, DL 18/12/2026 pág 238): o lançamento vai em cada
+    // proposição que recebeu substitutivo/emenda naquele bloco, que pode seguir por várias páginas (texto do substitutivo),
+    // com acordo de líderes e decisão da presidência no meio. Aspas do texto do substitutivo não são o trecho corrigido.
+    if (/^RECEBIMENTO DE (SUBSTITUTIVOS?|EMENDAS?)/.test(chave)) {
+      for (const m of e.texto.matchAll(/edi[cç][aã]o de (\d{1,2})\/(\d{1,2})\/(\d{4}),?\s*(?:na\s+)?p[áa]gs?\.?\s*(\d+)/gi)) {
+        const data = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`, pag = +m[4];
+        await paginasEdicao(data, pag);
+        const ls = cachePDF.get(data).filter(l => l.p >= pag && l.p <= pag + 30);
+        const i0 = ls.findIndex(l => l.b > 0.8 && normT(l.t).startsWith(chave.slice(0, 22)));
+        if (i0 < 0) continue;
+        for (let j = i0 + 1; j < ls.length; j++) {
+          const l = ls[j]; if (!(l.b > 0.8)) continue;
+          const t = normT(l.t);
+          const sm = t.match(/^(SUBSTITUTIVO|EMENDA)S?\b.*?\b(?:AO|A|À)\s+(PROJETO DE LEI COMPLEMENTAR|PROJETO DE LEI|PROJETO DE RESOLUCAO|PROPOSTA DE EMENDA A CONSTITUICAO)\s+N[º°O]?\s*([\d.]+)\/(\d{4})/);
+          if (sm) { for (const r of refs(l.t)) achados.add(r); continue; }
+          if (/^(ACORDO DE LIDERES|DECISAO DA PRESIDENCIA|CAPITULO|SECAO|SUBSECAO|TITULO|ANEXO|ART\.|“?ACORDO)/.test(t) || !/^[A-Z0-9ºª ,–\-“”".\/]{4,}$/.test(t)) continue;
+          if (/^RECEBIMENTO DE (SUBSTITUTIVOS?|EMENDAS?)/.test(t) || t.length > 3) break;   // outra matéria: o bloco acabou
+        }
+      }
+      for (const r of achados) if (!g.props.some(p => p.prop === r)) g.props.push({ prop: r, pag: e.pag });
+      continue;
+    }
     for (const m of e.texto.matchAll(/edi[cç][aã]o de (\d{1,2})\/(\d{1,2})\/(\d{4}),?\s*(?:na\s+)?p[áa]gs?\.?\s*(\d+)/gi)) {
       const data = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
       const ls = await paginasEdicao(data, +m[4]);
