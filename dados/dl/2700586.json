@@ -26,10 +26,11 @@
      "origem": "Lei 26115"
     },
     {
-     "prop": "LEIPROM 26116",
+     "prop": "PL 5134/2026",
      "pag": 2,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 19 12 2026, pág 2",
+     "origem": "Lei 26116"
     },
     {
      "prop": "PL 5134/2026",
@@ -375,5 +376,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-22T18:11:11.575Z"
+ "conferido_em": "2026-12-22T20:13:29.005Z"
 }
