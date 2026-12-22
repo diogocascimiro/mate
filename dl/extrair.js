@@ -106,7 +106,10 @@ const IGNORA_SUB2 = /^(Discuss[aã]o e Vota[cç][aã]o d|Mat[eé]ria Votada|Home
 export function refsErrata(e){
   // errata de ordem do dia, edital, contrato e outras matérias sem tramitação: não gera lançamento (DL 2/12/2026, pág. 202)
   if (/^\s*(ORDEM DO DIA|ORDENS DO DIA|EDITA(L|IS)|TERMOS? D|EXTRATOS?|CONTRATOS?|AVISOS?|ATOS?\b|PORTARIAS?|DELIBERA|LICITA|PREG[AÃ]O)/i.test(e.titulo)) return [];
-  const tit = refs(e.titulo);
+  let tit = refs(e.titulo);
+  // errata do próprio número ("onde se lê: “2.630/2026”, leia-se: “20.630/2026”"): o lançamento vai no número certo
+  const cor = String(e.texto).match(/onde se l[eê]\s*:?\s*[“"]\s*(?:n[º°o]\s*)?([\d.]+)\/(\d{4})\s*[”"]\s*,?\s*leia-se\s*:?\s*[“"]\s*(?:n[º°o]\s*)?([\d.]+)\/(\d{4})\s*[”"]/i);
+  if (cor) { const errado = cor[1].replace(/\./g, "") + "/" + cor[2], certo = cor[3].replace(/\./g, "") + "/" + cor[4]; tit = tit.map(r => r.endsWith(" " + errado) ? r.replace(errado, certo) : r); }
   if (tit.length) {
     // "onde se lê: “Anexe-se ao Projeto de Lei nº 2.864/2024”, leia-se: “Anexe-se ao Projeto de Lei nº 2.865/2024”": o principal correto também recebe lançamento
     const ls = [...String(e.texto).matchAll(/leia-se\s*:?\s*[“"]([^”"]*anexe-se[^”"]*)[”"]/gi)].map(x => x[1]).join(" ; ");

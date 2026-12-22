@@ -306,7 +306,7 @@ async function rodarDL(){
       const data = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
       if (data >= ee.data) continue;
       for (const c of m[4].matchAll(/onde se l[eê]\s*:?\s*[“"]([^”"]*)[”"]\s*,?\s*leia-se\s*:?\s*[“"]([^”"]*)[”"]/gi)) {
-        const nums = t => [...t.matchAll(/n[º°o]\s*([\d.]+)\/(\d{4})/gi)].map(x => x[1].replace(/\./g, "") + "/" + x[2]);
+        const nums = t => [...t.matchAll(/(?:n[º°o]\s*)?\b(\d{1,3}(?:\.\d{3})+|\d+)\/(\d{4})\b/gi)].map(x => x[1].replace(/\./g, "") + "/" + x[2]);
         const errados = nums(c[1]), certos = nums(c[2]);
         const so1 = errados.filter(n => !certos.includes(n)), so2 = certos.filter(n => !errados.includes(n));
         if (so1.length !== 1 || so2.length !== 1) continue;
