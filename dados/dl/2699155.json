@@ -2828,8 +2828,8 @@
     {
      "prop": "RQN 2630/2026",
      "pag": 172,
-     "status": "nao_cadastrada",
-     "mate": ""
+     "status": "ok",
+     "mate": "Errata no DL de 18/12/2026, pág 238: o número certo é 20630/2026"
     },
     {
      "prop": "RQN 20632/2026",
@@ -2876,5 +2876,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-22T16:45:27.111Z"
+ "conferido_em": "2026-12-22T17:10:17.593Z"
 }
