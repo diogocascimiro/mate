@@ -1,11 +1,11 @@
 {
- "versao": 38,
+ "versao": 39,
  "id": "2700586",
  "data": "2026-12-19",
  "url": "https://mediaserver.almg.gov.br/acervo/700/586/2700586.pdf",
  "obs": "",
  "paginas": 247,
- "extraido_em": "2026-12-23T14:53:30.530Z",
+ "extraido_em": "2026-12-23T17:44:35.201Z",
  "grupos": [
   {
    "desc": "LEIS PROMULGADAS",
@@ -343,18 +343,6 @@
      "pag": 247,
      "status": "ok",
      "mate": "publicada no DL em 19 12 2026, pág 247, "
-    },
-    {
-     "prop": "RQN 4305/2019",
-     "pag": 247,
-     "status": "pendente",
-     "mate": ""
-    },
-    {
-     "prop": "RQC 5979/2019",
-     "pag": 247,
-     "status": "pendente",
-     "mate": ""
     }
    ],
    "erratas": [
@@ -376,5 +364,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-23T17:14:58.248Z"
+ "conferido_em": "2026-12-23T17:49:50.588Z"
 }

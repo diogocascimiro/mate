@@ -1,11 +1,11 @@
 {
- "versao": 38,
+ "versao": 39,
  "id": "2694792",
  "data": "2026-12-11",
  "url": "https://mediaserver.almg.gov.br/acervo/694/792/2694792.pdf",
  "obs": "",
  "paginas": 220,
- "extraido_em": "2026-12-23T14:50:35.845Z",
+ "extraido_em": "2026-12-23T17:42:00.470Z",
  "grupos": [
   {
    "desc": "RESOLUÇÃO",
@@ -1870,5 +1870,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-23T17:14:03.753Z"
+ "conferido_em": "2026-12-23T17:46:21.481Z"
 }

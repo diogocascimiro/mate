@@ -1,11 +1,11 @@
 {
- "versao": 38,
+ "versao": 39,
  "id": "2693823",
  "data": "2026-12-10",
  "url": "https://mediaserver.almg.gov.br/acervo/693/823/2693823.pdf",
  "obs": "",
  "paginas": 2,
- "extraido_em": "2026-12-23T14:50:28.171Z",
+ "extraido_em": "2026-12-23T17:41:56.539Z",
  "grupos": [
   {
    "desc": "PARECERES",
@@ -39,5 +39,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-23T17:13:34.936Z"
+ "conferido_em": "2026-12-23T17:45:50.184Z"
 }

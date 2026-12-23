@@ -1,11 +1,11 @@
 {
- "versao": 38,
+ "versao": 39,
  "id": "2699155",
  "data": "2026-12-17",
  "url": "https://mediaserver.almg.gov.br/acervo/699/155/2699155.pdf",
  "obs": "",
  "paginas": 175,
- "extraido_em": "2026-12-23T14:51:34.700Z",
+ "extraido_em": "2026-12-23T17:42:48.528Z",
  "grupos": [
   {
    "desc": "PROPOSIÇÕES DE LEI",
@@ -2876,5 +2876,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-23T17:14:35.398Z"
+ "conferido_em": "2026-12-23T17:48:38.836Z"
 }

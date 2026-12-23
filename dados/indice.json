@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T17:15:02.211Z",
+ "atualizado_em": "2026-12-23T17:49:58.549Z",
  "edicoes": [
   {
    "fonte": "PRAZO",
@@ -40,8 +40,7 @@
    "obs": "",
    "arquivo": "dados/dl/2700586.json",
    "contagem": {
-    "ok": 44,
-    "pendente": 2
+    "ok": 44
    }
   },
   {

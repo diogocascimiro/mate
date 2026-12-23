@@ -1,11 +1,11 @@
 {
- "versao": 38,
+ "versao": 39,
  "id": "2700577",
  "data": "2026-12-17",
  "url": "https://mediaserver.almg.gov.br/acervo/700/577/2700577.pdf",
  "obs": "",
  "paginas": 1,
- "extraido_em": "2026-12-23T14:52:35.365Z",
+ "extraido_em": "2026-12-23T17:43:47.497Z",
  "grupos": [
   {
    "desc": "ERRATAS",
@@ -20,5 +20,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-23T17:14:35.399Z"
+ "conferido_em": "2026-12-23T17:48:38.837Z"
 }

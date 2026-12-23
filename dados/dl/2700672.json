@@ -1,11 +1,11 @@
 {
- "versao": 38,
+ "versao": 39,
  "id": "2700672",
  "data": "2026-12-23",
  "url": "https://mediaserver.almg.gov.br/acervo/700/672/2700672.pdf",
  "obs": "",
  "paginas": 48,
- "extraido_em": "2026-12-23T14:54:39.950Z",
+ "extraido_em": "2026-12-23T17:45:33.932Z",
  "grupos": [
   {
    "desc": "RELATÓRIOS DE VISITA",
@@ -68,5 +68,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-23T17:14:58.249Z"
+ "conferido_em": "2026-12-23T17:49:54.514Z"
 }
