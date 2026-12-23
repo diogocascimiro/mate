@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T14:11:14.175Z",
+ "atualizado_em": "2026-12-23T14:59:21.125Z",
  "edicoes": [
   {
    "fonte": "PRAZO",
@@ -18,8 +18,7 @@
    "obs": "",
    "arquivo": "dados/dl/2700672.json",
    "contagem": {
-    "ok": 6,
-    "aguardando": 1
+    "ok": 7
    }
   },
   {
@@ -61,8 +60,7 @@
    "obs": "",
    "arquivo": "dados/dl/2699521.json",
    "contagem": {
-    "ok": 222,
-    "pendente": 27
+    "ok": 249
    }
   },
   {
@@ -150,8 +148,7 @@
    "obs": "",
    "arquivo": "dados/dl/2695323.json",
    "contagem": {
-    "ok": 91,
-    "pendente": 13
+    "ok": 104
    }
   },
   {

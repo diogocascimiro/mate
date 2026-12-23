@@ -1,11 +1,11 @@
 {
- "versao": 37,
+ "versao": 38,
  "id": "2694792",
  "data": "2026-12-11",
  "url": "https://mediaserver.almg.gov.br/acervo/694/792/2694792.pdf",
  "obs": "",
  "paginas": 220,
- "extraido_em": "2026-12-23T12:07:42.516Z",
+ "extraido_em": "2026-12-23T14:50:35.845Z",
  "grupos": [
   {
    "desc": "RESOLUÇÃO",
@@ -501,7 +501,7 @@
     },
     {
      "prop": "PRE 148/2026",
-     "pag": 81,
+     "pag": 82,
      "status": "ok",
      "mate": "Votação nominal publicada no DL em 11 12 2026, pág 82"
     },
@@ -1870,5 +1870,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-23T14:10:12.702Z"
+ "conferido_em": "2026-12-23T14:55:30.163Z"
 }

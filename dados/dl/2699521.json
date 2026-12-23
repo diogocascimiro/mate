@@ -1,11 +1,11 @@
 {
- "versao": 37,
+ "versao": 38,
  "id": "2699521",
  "data": "2026-12-18",
  "url": "https://mediaserver.almg.gov.br/acervo/699/521/2699521.pdf",
  "obs": "",
  "paginas": 238,
- "extraido_em": "2026-12-23T12:09:37.030Z",
+ "extraido_em": "2026-12-23T14:52:49.750Z",
  "grupos": [
   {
    "desc": "RESOLUÇÃO",
@@ -15,14 +15,14 @@
      "prop": "PRE 116/2026",
      "pag": 1,
      "status": "ok",
-     "mate": "Publicada no DL em 18 12 2026, pág 1",
+     "mate": "publicada no DL em 18 12 2026, pág 20",
      "origem": "Resolução 5680"
     },
     {
      "prop": "PRE 147/2026",
      "pag": 2,
      "status": "ok",
-     "mate": "Publicada no DL em 18 12 2026, pág 2",
+     "mate": "publicada no DL em 18 12 2026, pág 22",
      "origem": "Resolução 5681"
     }
    ]
@@ -181,164 +181,164 @@
     {
      "prop": "PL 1480/2023",
      "pag": 13,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 13"
     },
     {
      "prop": "PL 1589/2023",
      "pag": 14,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 14"
     },
     {
      "prop": "PL 6219/2026",
      "pag": 17,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 17"
     },
     {
      "prop": "PL 6219/2026",
      "pag": 18,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 18"
     },
     {
      "prop": "PRE 116/2026",
      "pag": 20,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 20"
     },
     {
      "prop": "PRE 147/2026",
      "pag": 22,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 22"
     },
     {
      "prop": "PLC 25/2015",
      "pag": 24,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 24"
     },
     {
      "prop": "PL 3274/2021",
      "pag": 25,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 25"
     },
     {
      "prop": "PL 1903/2023",
      "pag": 27,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 27"
     },
     {
      "prop": "PL 3153/2024",
      "pag": 29,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 29"
     },
     {
      "prop": "PL 3772/2025",
      "pag": 31,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 31"
     },
     {
      "prop": "PL 4069/2025",
      "pag": 33,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 33"
     },
     {
      "prop": "PL 4451/2025",
-     "pag": 34,
-     "status": "pendente",
-     "mate": ""
+     "pag": 35,
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 35"
     },
     {
      "prop": "PL 4664/2025",
      "pag": 36,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 36"
     },
     {
      "prop": "PL 4745/2025",
      "pag": 38,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 38"
     },
     {
      "prop": "PL 5153/2026",
      "pag": 40,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 40"
     },
     {
      "prop": "PL 6232/2026",
      "pag": 42,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 42"
     },
     {
      "prop": "PL 6329/2026",
      "pag": 43,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 43"
     },
     {
      "prop": "PL 5251/2026",
      "pag": 45,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 45"
     },
     {
      "prop": "PL 5549/2026",
      "pag": 47,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 47"
     },
     {
      "prop": "PL 5234/2026",
      "pag": 52,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 52"
     },
     {
      "prop": "PL 6186/2026",
      "pag": 54,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 54"
     },
     {
      "prop": "PL 6186/2026",
-     "pag": 56,
-     "status": "pendente",
-     "mate": ""
+     "pag": 57,
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 57"
     },
     {
      "prop": "PL 6186/2026",
-     "pag": 58,
-     "status": "pendente",
-     "mate": ""
+     "pag": 59,
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 59"
     },
     {
      "prop": "PL 6187/2026",
      "pag": 61,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 61"
     },
     {
      "prop": "PL 6187/2026",
      "pag": 63,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 63"
     },
     {
      "prop": "PL 6187/2026",
      "pag": 64,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação nominal publicada no DL em 18 12 2026, pág 64"
     }
    ]
   },
@@ -1633,5 +1633,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-23T14:11:06.175Z"
+ "conferido_em": "2026-12-23T14:58:39.988Z"
 }

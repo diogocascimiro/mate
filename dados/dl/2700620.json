@@ -1,11 +1,11 @@
 {
- "versao": 37,
+ "versao": 38,
  "id": "2700620",
  "data": "2026-12-22",
  "url": "https://mediaserver.almg.gov.br/acervo/700/620/2700620.pdf",
  "obs": "",
  "paginas": 317,
- "extraido_em": "2026-12-23T12:10:44.146Z",
+ "extraido_em": "2026-12-23T14:54:13.519Z",
  "grupos": [
   {
    "desc": "LEIS PROMULGADAS",
@@ -312,16 +312,16 @@
   },
   {
    "desc": "RELATÓRIOS DE VISITA",
-   "pag": "263",
+   "pag": "226",
    "props": [
     {
      "prop": "RQC 20543/2026",
-     "pag": 263,
+     "pag": 226,
      "status": "ok",
      "mate": "publicado no DL em 22 12 2026, pág 226"
     }
    ]
   }
  ],
- "conferido_em": "2026-12-23T14:11:08.777Z"
+ "conferido_em": "2026-12-23T14:59:15.558Z"
 }

@@ -1,11 +1,11 @@
 {
- "versao": 37,
+ "versao": 38,
  "id": "2700672",
  "data": "2026-12-23",
  "url": "https://mediaserver.almg.gov.br/acervo/700/672/2700672.pdf",
  "obs": "",
  "paginas": 48,
- "extraido_em": "2026-12-23T12:11:02.419Z",
+ "extraido_em": "2026-12-23T14:54:39.950Z",
  "grupos": [
   {
    "desc": "RELATÓRIOS DE VISITA",
@@ -30,10 +30,10 @@
      "mate": "publicado no DL em 23 12 2026, pág 27"
     },
     {
-     "prop": "RQC 22704/2026",
-     "pag": 29,
-     "status": "aguardando",
-     "mate": ""
+     "prop": "RQC 12530/2025",
+     "pag": 32,
+     "status": "ok",
+     "mate": "publicado no DL em 23 12 2026, pág 32"
     },
     {
      "prop": "RQC 23983/2026",
@@ -68,5 +68,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-23T14:11:10.076Z"
+ "conferido_em": "2026-12-23T14:59:16.908Z"
 }
