@@ -106,6 +106,12 @@ const IGNORA_SUB2 = /^(Discuss[aã]o e Vota[cç][aã]o d|Mat[eé]ria Votada|Home
 export function refsErrata(e){
   // errata de ordem do dia, edital, contrato e outras matérias sem tramitação: não gera lançamento (DL 2/12/2026, pág. 202)
   if (/^\s*(ORDEM DO DIA|ORDENS DO DIA|EDITA(L|IS)|TERMOS? D|EXTRATOS?|CONTRATOS?|AVISOS?|ATOS?\b|PORTARIAS?|DELIBERA|LICITA|PREG[AÃ]O)/i.test(e.titulo)) return [];
+  // errata que só muda texto que não se lança (regra da GGA, 22/12/2026): toda troca "onde se lê … leia-se …" fica igual depois de tirar
+  // a pontuação dos números e as frases de passagem de fase da ata ("Passa-se à 3ª Fase da 2ª Parte…") – ex.: DL 19/12/2026, pág. 247,
+  // ata da CTU de 10/12/2019 (RQN 4.305/2019 e RQC 5.979/2019 continuam iguais)
+  const pares = [...String(e.texto).matchAll(/onde se l[eê]\s*:?\s*[“"]([^”"]*)[”"]\s*[,;]?\s*leia-se\s*:?\s*[“"]([^”"]*)[”"]/gi)];
+  const so = t => t.replace(/Passa-se\s+[àa]\s+[^.]*?\bFase\b[^.]*\./gi, " ").replace(/(\d)\.(?=\d{3}\b)/g, "$1").replace(/[\s.,;:]+/g, " ").trim().toLowerCase();
+  if (pares.length && pares.every(m => so(m[1]) === so(m[2]))) return [];
   let tit = refs(e.titulo);
   // errata do próprio número ("onde se lê: “2.630/2026”, leia-se: “20.630/2026”"): o lançamento vai no número certo
   const cor = String(e.texto).match(/onde se l[eê]\s*:?\s*[“"]\s*(?:n[º°o]\s*)?([\d.]+)\/(\d{4})\s*[”"]\s*,?\s*leia-se\s*:?\s*[“"]\s*(?:n[º°o]\s*)?([\d.]+)\/(\d{4})\s*[”"]/i);
