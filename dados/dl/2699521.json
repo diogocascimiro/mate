@@ -1,11 +1,11 @@
 {
- "versao": 36,
+ "versao": 37,
  "id": "2699521",
  "data": "2026-12-18",
  "url": "https://mediaserver.almg.gov.br/acervo/699/521/2699521.pdf",
  "obs": "",
  "paginas": 238,
- "extraido_em": "2026-12-18T12:10:49.276Z",
+ "extraido_em": "2026-12-23T12:09:37.030Z",
  "grupos": [
   {
    "desc": "RESOLUÇÃO",
@@ -181,163 +181,163 @@
     {
      "prop": "PL 1480/2023",
      "pag": 13,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 1589/2023",
      "pag": 14,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 6219/2026",
      "pag": 17,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 6219/2026",
      "pag": 18,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PRE 116/2026",
      "pag": 20,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PRE 147/2026",
      "pag": 22,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PLC 25/2015",
      "pag": 24,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 3274/2021",
      "pag": 25,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 1903/2023",
      "pag": 27,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 3153/2024",
      "pag": 29,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 3772/2025",
      "pag": 31,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 4069/2025",
      "pag": 33,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 4451/2025",
      "pag": 34,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 4664/2025",
      "pag": 36,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 4745/2025",
      "pag": 38,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 5153/2026",
      "pag": 40,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 6232/2026",
      "pag": 42,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 6329/2026",
      "pag": 43,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 5251/2026",
      "pag": 45,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 5549/2026",
      "pag": 47,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 5234/2026",
      "pag": 52,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 6186/2026",
      "pag": 54,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 6186/2026",
      "pag": 56,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 6186/2026",
      "pag": 58,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 6187/2026",
      "pag": 61,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 6187/2026",
      "pag": 63,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     },
     {
      "prop": "PL 6187/2026",
      "pag": 64,
-     "status": "aguardando",
+     "status": "pendente",
      "mate": ""
     }
    ]
@@ -1607,10 +1607,16 @@
    "pag": "238",
    "props": [
     {
-     "prop": "RQN 2630/2026",
+     "prop": "RQN 20630/2026",
      "pag": 238,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicada no DL em 18 12 2026, pág 238, "
+    },
+    {
+     "prop": "PLC 25/2015",
+     "pag": 238,
+     "status": "ok",
+     "mate": "publicada no DL em 18 12 2026, pág 238, "
     }
    ],
    "erratas": [
@@ -1627,5 +1633,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-22T20:13:25.030Z"
+ "conferido_em": "2026-12-23T12:14:49.058Z"
 }

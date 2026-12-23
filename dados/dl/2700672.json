@@ -1,0 +1,72 @@
+{
+ "versao": 37,
+ "id": "2700672",
+ "data": "2026-12-23",
+ "url": "https://mediaserver.almg.gov.br/acervo/700/672/2700672.pdf",
+ "obs": "",
+ "paginas": 48,
+ "extraido_em": "2026-12-23T12:11:02.419Z",
+ "grupos": [
+  {
+   "desc": "RELATÓRIOS DE VISITA",
+   "pag": "1 - 36",
+   "props": [
+    {
+     "prop": "RQC 20865/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicado no DL em 23 12 2026, pág 1"
+    },
+    {
+     "prop": "RQC 20921/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicado no DL em 23 12 2026, pág 1"
+    },
+    {
+     "prop": "RQC 22702/2026",
+     "pag": 27,
+     "status": "ok",
+     "mate": "publicado no DL em 23 12 2026, pág 27"
+    },
+    {
+     "prop": "RQC 22704/2026",
+     "pag": 29,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 23983/2026",
+     "pag": 36,
+     "status": "ok",
+     "mate": "publicado no DL em 23 12 2026, pág 36"
+    },
+    {
+     "prop": "RQC 23984/2026",
+     "pag": 36,
+     "status": "ok",
+     "mate": "publicado no DL em 23 12 2026, pág 36"
+    },
+    {
+     "prop": "RQC 23985/2026",
+     "pag": 36,
+     "status": "ok",
+     "mate": "publicado no DL em 23 12 2026, pág 36"
+    }
+   ]
+  },
+  {
+   "desc": "ERRATAS",
+   "pag": "47",
+   "props": [],
+   "erratas": [
+    {
+     "titulo": "RELATÓRIO DE VISITA Comissão de Meio Ambiente e Desenvolvimento Sustentável",
+     "texto": "Na publicação da matéria em epígrafe, na edição de 22/12/2026, na pág. 228, no parágrafo subsequente à Figura 1, onde se lê: “Desde o rompimento da barragem da Mina Córrego do Feijão, dessa mesma empresa, em Brumadinho, em 2019, a população de Antônio Pereira vive sob o risco de rompimento dessa estrutura”, leia-se: “Desde o rompimento da barragem da Mina Córrego do Feijão, dessa mesma empresa, em Brumadinho, em 2019, a população de Antônio Pereira vive sob o risco de rompimento da Barragem Doutor”.",
+     "pag": 47
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-23T12:15:32.725Z"
+}

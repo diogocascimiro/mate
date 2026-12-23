@@ -1,11 +1,11 @@
 {
- "versao": 36,
+ "versao": 37,
  "id": "2694792",
  "data": "2026-12-11",
  "url": "https://mediaserver.almg.gov.br/acervo/694/792/2694792.pdf",
  "obs": "",
  "paginas": 220,
- "extraido_em": "2026-12-18T12:07:52.862Z",
+ "extraido_em": "2026-12-23T12:07:42.516Z",
  "grupos": [
   {
    "desc": "RESOLUÇÃO",
@@ -15,7 +15,7 @@
      "prop": "PRE 148/2026",
      "pag": 1,
      "status": "ok",
-     "mate": "Publicado no DL em 11 12 2026, pág 184",
+     "mate": "publicada no DL em 11 12 2026, pág 82",
      "origem": "Resolução 5676"
     }
    ]
@@ -1870,5 +1870,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-22T20:12:29.943Z"
+ "conferido_em": "2026-12-23T12:11:48.867Z"
 }
