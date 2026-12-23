@@ -490,14 +490,14 @@
     {
      "prop": "PL 6209/2026",
      "pag": 77,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 77"
     },
     {
      "prop": "PL 6209/2026",
      "pag": 79,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 79"
     },
     {
      "prop": "PRE 148/2026",
@@ -562,62 +562,62 @@
     {
      "prop": "PL 5367/2026",
      "pag": 101,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 101"
     },
     {
      "prop": "PL 2898/2024",
      "pag": 103,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 103"
     },
     {
      "prop": "PL 3843/2025",
      "pag": 104,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 104"
     },
     {
      "prop": "PL 4069/2025",
      "pag": 106,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 106"
     },
     {
      "prop": "PL 4069/2025",
      "pag": 108,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 108"
     },
     {
      "prop": "PL 4562/2025",
      "pag": 110,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 110"
     },
     {
      "prop": "PL 5433/2026",
      "pag": 112,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 112"
     },
     {
      "prop": "PL 6015/2026",
      "pag": 114,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 114"
     },
     {
      "prop": "PL 6027/2026",
      "pag": 116,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 116"
     },
     {
      "prop": "PL 6232/2026",
      "pag": 118,
-     "status": "pendente",
-     "mate": ""
+     "status": "ok",
+     "mate": "Votação Nominal publicada no DL em 11 12 2026, pág 118"
     }
    ]
   },
@@ -1870,5 +1870,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-23T12:11:48.867Z"
+ "conferido_em": "2026-12-23T14:10:12.702Z"
 }
