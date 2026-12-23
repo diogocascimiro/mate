@@ -14,6 +14,7 @@ const API = "https://dadosabertos.almg.gov.br/api/v2";
 const VERSAO = 37;                 // muda quando a extração muda: reprocessa as edições
 const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
+const CARENCIA_VN = 0;            // votação nominal publicada no DL: lança no mesmo dia (depois disso é pendente)
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIR_DL = path.join(RAIZ, "dados", "dl"), DIR_DE = path.join(RAIZ, "dados", "de"), DIR_PZ = path.join(RAIZ, "dados", "prazo"), DIR_PL = path.join(RAIZ, "dados", "planilha");
 const VERSAO_PLANILHA = 23;         // muda quando a montagem das linhas da planilha muda: refaz
@@ -384,7 +385,7 @@ async function rodarDL(){
         for (const it of itens) {
           const a = pegar(it);
           if (a) { it.status = "ok"; it.mate = a.txt; }
-          else { it.status = h === null ? (uteisDesde(e.data) <= CARENCIA ? "aguardando" : "nao_cadastrada") : uteisDesde(e.data) <= CARENCIA ? "aguardando" : "pendente"; it.mate = ""; }
+          else { it.status = uteisDesde(e.data) <= CARENCIA_VN ? "aguardando" : h === null ? "nao_cadastrada" : "pendente"; it.mate = ""; }
         }
       }
     }
