@@ -142,8 +142,12 @@ function votacoesNominais(plen, add){
     const antes = txt.slice(it.idx, m.index);
     if (/requerimento\s+[^.]{0,120}(retirada de pauta|adiamento|invers[ãa]o|prefer[êe]ncia)[^.]{0,200}\.\s*[^.]*Em vota[cç][aã]o,\s+o\s+requerimento/i.test(antes)) continue;
     const ev = antes.lastIndexOf("Em votação");
-    // página: onde começa o "Votaram..." (resultado), não o "Em votação" (pode estar na página anterior)
-    const vt = txt.slice(m.index).search(/[Vv]ota(ram|u)\s+[“"]/);
+    // página: onde está o "– Registraram “sim”:" (lista de votantes; manual GGA 4.12), não o "Em votação" nem o "votaram “sim” N"
+    // (a lista pode cair na página seguinte). Só vale dentro desta votação (antes do próximo "Procede-se"). Sem a lista: "Votaram".
+    rx.lastIndex = m.index + 1; const prox = rx.exec(txt); rx.lastIndex = m.index + 1;
+    const bloco = txt.slice(m.index, prox ? prox.index : txt.length);
+    let vt = bloco.search(/Registra(ram|ou)\s+[“"](sim|n[ãa]o)[”"]/);
+    if (vt < 0) vt = bloco.search(/[Vv]ota(ram|u)\s+[“"]/);
     add("VOTAÇÕES NOMINAIS", it.prop, pagDe(vt >= 0 ? m.index + vt : m.index), true);   // cada votação nominal é um lançamento, mesmo que seja da mesma proposição
   }
 }
@@ -209,6 +213,7 @@ export function extrairDL(lines){
     }
     buf = ""; mapa = []; bdesc = null; bRQC = false; bFiltro = null; bTipo = null;
   };
+  let visAt = 0, visFeito = false;   // relatório de visita: linhas que ainda pertencem à frase "Atendendo ao Requerimento ..."
   const push = (desc, t, p, rqc, filtro, tipoBase) => {
     if (desc !== bdesc || String(filtro || "") !== String(bFiltro || "") || !!rqc !== bRQC || (tipoBase || null) !== bTipo) flush();
     bdesc = desc; bRQC = !!rqc; bFiltro = filtro || null; bTipo = tipoBase || null;
@@ -362,7 +367,18 @@ export function extrairDL(lines){
     else desc = topoTxt;
     if (/^REQUERIMENTOS APROVADOS/.test(topo) && !bold) continue;   // só o título "REQUERIMENTO Nº ..."; o texto cita outros requerimentos
     // relatório de visita: só o RQC da visita; o texto do relatório cita projetos de lei debatidos (DL 2/12/2026, págs. 182-189; DL 3/12/2026, pág. 251)
-    if (/^RELATORIOS? DE VISITA/.test(topo)) { push(desc, t, l.p, false, /^RQC /, doc ? TIPO_TITULO(doc) : null); continue; }
+    // e só o RQC da visita: a 1ª frase de cada relatório que cita requerimento ("Atendendo ao Requerimento de Comissão nº ...",
+    // "solicitada por meio de requerimento de comissão (RQC 20.543/2026)"), que pode quebrar na linha seguinte. O relato cita outros RQC
+    // aprovados para outras visitas (DL 23/12/2026, pág. 29: "aprovou ainda visita ... por meio do Requerimento de Comissão nº 22.704/2026")
+    if (/^RELATORIOS? DE VISITA/.test(topo)) {
+      if (/^RELAT[ÓO]RIO DE VISITA$/i.test(t)) { visAt = 0; visFeito = false; continue; }
+      if (!visFeito && /(requerimentos?|RQC)\b/i.test(t) && /\d\/\d{4}|n[º°o]s?\s*$|requerimentos?(\s+de\s+comiss[aã]o)?\s*$/i.test(t)) {
+        visFeito = true; const r = t.slice(t.search(/requerimentos?|RQC/i));
+        visAt = /autoria|,\s+a\s+Comiss|\)/i.test(r) ? 1 : 2;
+      }
+      if (visAt > 0) { visAt--; push(desc, t.replace(/\bpor\s+meio\s+d[eoa]s?\s+(?=requerimento)/gi, "pelo ").replace(/\bRQC\s+(?=\d)/g, "Requerimento de Comissão nº "), l.p, true, /^RQC /, doc ? TIPO_TITULO(doc) : null); }
+      continue;
+    }
     push(desc, t, l.p, false, null, doc ? TIPO_TITULO(doc) : null);
   }
   flush();
