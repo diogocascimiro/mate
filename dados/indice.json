@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T20:10:55.557Z",
+ "atualizado_em": "2026-12-24T17:17:02.893Z",
  "edicoes": [
   {
    "fonte": "PRAZO",
@@ -8,6 +8,17 @@
    "arquivo": "dados/prazo/2699155.json",
    "contagem": {
     "aguardando": 101
+   }
+  },
+  {
+   "fonte": "DL",
+   "id": "2700692",
+   "data": "2026-12-24",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/692/2700692.pdf",
+   "obs": "",
+   "arquivo": "dados/dl/2700692.json",
+   "contagem": {
+    "aguardando": 68
    }
   },
   {
@@ -770,24 +781,6 @@
    "contagem": {
     "ok": 270
    }
-  },
-  {
-   "fonte": "DL",
-   "id": "2659175",
-   "data": "2026-10-24",
-   "url": "https://mediaserver.almg.gov.br/acervo/659/175/2659175.pdf",
-   "obs": "Nomeação de candidato da especialidade de Técnico de Apoio Legislativo - Cód. 101",
-   "arquivo": "dados/dl/2659175.json",
-   "contagem": {}
-  },
-  {
-   "fonte": "DL",
-   "id": "2659906",
-   "data": "2026-10-24",
-   "url": "https://mediaserver.almg.gov.br/acervo/659/906/2659906.pdf",
-   "obs": "",
-   "arquivo": "dados/dl/2659906.json",
-   "contagem": {}
   }
  ]
 }
