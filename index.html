@@ -668,9 +668,9 @@ function renderTab(){
 // dia de implantar o RQC: 2 dias úteis depois da reunião; vence quando hoje já passou desse dia
 const somaUteis = (d, n) => { let s = d; while (n > 0) { s = new Date(new Date(s + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10); if (ehUtil(s)) n--; } return s; };
 // relatório aprovado em reunião de comissão: aguarda solução de outro setor (na planilha a linha "RQC: ... - RELATÓRIO" fica laranja), então não vence
-const rqcVencido = i => !/relat[oó]rio/i.test(i.acao || "") && hoje > somaUteis(i.data, 2);
+const rqcVencido = i => !!i.data && !/relat[oó]rio/i.test(i.acao || "") && hoje > somaUteis(i.data, 2);   // item de diário não tem data de reunião
 const ausentes = new Set();   // proposição que ainda não aparece na base pública do portal
-const obsPortal = i => i.mate ? "" : /^RQC /.test(i.prop) ? (rqcVencido(i) ? (ausentes.has(i.prop) ? "Prazo de implantação vencido — provável ementa não revisada" : "Prazo de implantação vencido") : /relat[oó]rio/i.test(i.acao || "") && hoje > somaUteis(i.data, 2) ? "Relatório: aguardando outro setor" : "") : ausentes.has(i.prop) ? "Ainda não aparece no portal" : "";
+const obsPortal = i => i.mate ? "" : /^RQC /.test(i.prop) ? (rqcVencido(i) ? (ausentes.has(i.prop) ? "Prazo de implantação vencido — provável ementa não revisada" : "Prazo de implantação vencido") : i.data && /relat[oó]rio/i.test(i.acao || "") && hoje > somaUteis(i.data, 2) ? "Relatório: aguardando outro setor" : "") : ausentes.has(i.prop) ? "Ainda não aparece no portal" : "";
 const normC = s => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
 function reconferir(i){
   if (!i._de) i._de = i.status;
