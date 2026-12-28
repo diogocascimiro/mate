@@ -42,9 +42,11 @@ const brHoje = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10
 const ymd = d => d.toISOString().slice(0, 10);
 const compact = s => s.replace(/-/g, "");
 // Feriados e recessos da ALMG (calendário oficial, o mesmo do ponto.almg.digital): não contam como dia útil.
+// 2027: feriados + emendas e pontos facultativos deduzidos do padrão de 2026 (o calendário oficial ainda não saiu; o mais incerto é 29/10, Dia do Servidor).
 // Ano sem calendário aqui: valem só sábado e domingo.
 const SEM_EXPEDIENTE = {
-  2026: ["01-01", "01-02", "02-16", "02-17", "02-18", "04-02", "04-03", "04-20", "04-21", "05-01", "06-04", "06-05", "09-07", "10-12", "10-30", "11-02", "11-20", "12-07", "12-08", "12-24", "12-25", "12-31"]
+  2026: ["01-01", "01-02", "02-16", "02-17", "02-18", "04-02", "04-03", "04-20", "04-21", "05-01", "06-04", "06-05", "09-07", "10-12", "10-30", "11-02", "11-20", "12-07", "12-08", "12-24", "12-25", "12-31"],
+  2027: ["01-01", "02-08", "02-09", "02-10", "03-25", "03-26", "04-21", "05-27", "05-28", "09-06", "09-07", "10-11", "10-12", "10-29", "11-01", "11-02", "11-15", "12-08", "12-24", "12-31"]
 };
 const ehUtil = d => { const w = d.getUTCDay(); if (w === 0 || w === 6) return false; const s = ymd(d); return !(SEM_EXPEDIENTE[s.slice(0, 4)] || []).includes(s.slice(5)); };
 function uteisDesde(data){
