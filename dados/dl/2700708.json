@@ -1,0 +1,42 @@
+{
+ "versao": 39,
+ "id": "2700708",
+ "data": "2026-12-29",
+ "url": "https://mediaserver.almg.gov.br/acervo/700/708/2700708.pdf",
+ "obs": "",
+ "paginas": 40,
+ "extraido_em": "2026-12-29T12:08:41.599Z",
+ "grupos": [
+  {
+   "desc": "RELATÓRIOS DE VISITA",
+   "pag": "3",
+   "props": [
+    {
+     "prop": "RQC 20922/2026",
+     "pag": 3,
+     "status": "aguardando",
+     "mate": ""
+    },
+    {
+     "prop": "RQC 20923/2026",
+     "pag": 3,
+     "status": "ok",
+     "mate": "publicado no DL em 29 12 2026, pág 3"
+    },
+    {
+     "prop": "RQC 23388/2026",
+     "pag": 3,
+     "status": "ok",
+     "mate": "publicado no DL em 29 12 2026, pág 3"
+    },
+    {
+     "prop": "RQC 20389/2026",
+     "pag": 3,
+     "status": "aguardando",
+     "mate": ""
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-29T12:09:17.694Z"
+}
