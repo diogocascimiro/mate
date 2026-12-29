@@ -14,8 +14,8 @@
     {
      "prop": "RQC 20922/2026",
      "pag": 3,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "publicado no DL em 29 12 2026, pág 3"
     },
     {
      "prop": "RQC 20923/2026",
@@ -38,5 +38,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-29T14:06:16.680Z"
+ "conferido_em": "2026-12-29T16:03:10.074Z"
 }
