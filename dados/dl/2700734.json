@@ -1,0 +1,295 @@
+{
+ "versao": 40,
+ "id": "2700734",
+ "data": "2026-12-30",
+ "url": "https://mediaserver.almg.gov.br/acervo/700/734/2700734.pdf",
+ "obs": "",
+ "paginas": 24,
+ "extraido_em": "2026-12-30T18:56:15.024Z",
+ "grupos": [
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: SAÚDE, 04/02",
+   "pag": "1",
+   "props": [
+    {
+     "prop": "RQC 19400/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicada no DL em 30 12 2026, pág 1"
+    },
+    {
+     "prop": "RQC 19411/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicada no DL em 30 12 2026, pág 1"
+    },
+    {
+     "prop": "RQC 19415/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicada no DL em 30 12 2026, pág 1"
+    },
+    {
+     "prop": "RQC 19451/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicada no DL em 30 12 2026, pág 1"
+    },
+    {
+     "prop": "RQC 19452/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicada no DL em 30 12 2026, pág 1"
+    },
+    {
+     "prop": "RQC 19453/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicada no DL em 30 12 2026, pág 1"
+    },
+    {
+     "prop": "RQC 19504/2026",
+     "pag": 1,
+     "status": "ok",
+     "mate": "publicada no DL em 30 12 2026, pág 1"
+    }
+   ]
+  },
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: SAÚDE, 09/12",
+   "pag": "4",
+   "props": [
+    {
+     "prop": "RQC 24275/2026",
+     "pag": 4,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 4"
+    }
+   ]
+  },
+  {
+   "desc": "RELATÓRIOS DE VISITA",
+   "pag": "4",
+   "props": [
+    {
+     "prop": "RQC 20920/2026",
+     "pag": 4,
+     "status": "ok",
+     "mate": "publicado no DL em 30 12 2026, pág 4"
+    }
+   ]
+  },
+  {
+   "desc": "CORRESPONDÊNCIA: OFÍCIOS - PROJETOS DE LEI",
+   "pag": "19",
+   "props": [
+    {
+     "prop": "PL 5425/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    }
+   ]
+  },
+  {
+   "desc": "CORRESPONDÊNCIA: OFÍCIOS - REQUERIMENTOS",
+   "pag": "19 - 20",
+   "props": [
+    {
+     "prop": "RQN 11160/2025",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 18949/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 19274/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 19479/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 19560/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 19752/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 19970/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 20086/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 20100/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 20150/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 20151/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 20152/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 20154/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 20161/2026",
+     "pag": 19,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 19"
+    },
+    {
+     "prop": "RQN 20164/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20168/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20173/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20221/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20233/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20234/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20264/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20297/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20308/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20318/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20466/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20467/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20507/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20697/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    },
+    {
+     "prop": "RQN 20744/2026",
+     "pag": 20,
+     "status": "ok",
+     "mate": "Publicado no DL em 30 12 2026, pág 20"
+    }
+   ]
+  },
+  {
+   "desc": "ERRATAS",
+   "pag": "24",
+   "props": [
+    {
+     "prop": "RQC 23389/2026",
+     "pag": 24,
+     "status": "ok",
+     "mate": "publicada no DL em 30 12 2026, pág 24, "
+    }
+   ],
+   "erratas": [
+    {
+     "titulo": "RELATÓRIO DE VISITA Comissão de Educação, Ciência e Tecnologia",
+     "texto": "Na publicação da matéria em epígrafe, na edição de 29/12/2026, na pág. 3, sob o título “Apresentação”, onde se lê: “Atendendo aos Requerimentos de Comissão nºs 20.922, 20.923, 23.388 e 20.389/2026”, leia-se: “Atendendo aos Requerimentos em Comissão nºs 20.922, 20.923, 23.388 e 23.389/2026”.",
+     "pag": 24
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-30T18:59:12.368Z"
+}

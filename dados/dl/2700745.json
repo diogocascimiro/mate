@@ -1,0 +1,24 @@
+{
+ "versao": 40,
+ "id": "2700745",
+ "data": "2026-12-29",
+ "url": "https://mediaserver.almg.gov.br/acervo/700/745/2700745.pdf",
+ "obs": "",
+ "paginas": 1,
+ "extraido_em": "2026-12-30T18:56:12.611Z",
+ "grupos": [
+  {
+   "desc": "ERRATAS",
+   "pag": "1",
+   "props": [],
+   "erratas": [
+    {
+     "titulo": "",
+     "texto": "",
+     "pag": 1
+    }
+   ]
+  }
+ ],
+ "conferido_em": "2026-12-30T18:59:03.106Z"
+}

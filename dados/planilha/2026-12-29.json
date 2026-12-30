@@ -5,9 +5,18 @@
    "id": "2700708",
    "url": "https://mediaserver.almg.gov.br/acervo/700/708/2700708.pdf",
    "obs": "",
-   "versao": 25,
-   "gerado_em": "2026-12-29T20:06:19.243Z",
+   "versao": 26,
+   "gerado_em": "2026-12-30T18:56:12.509Z",
    "linhas": [
+    {
+     "d": "",
+     "e": 1,
+     "h": "RQC 22620 2026",
+     "nb": "ATA DA 2ª REUNIÃO CONJUNTA DAS COMISSÕES DO TRABALHO, DA PREVIDÊNCIA E DA ASSISTÊNCIA SOCIAL E DE DIREITOS HUMANOS NA 4ª SESSÃO LEGISLATIVA ORDINÁRIA DA 20ª LEGISLATURA, EM 1º/7/2026\n(...)\nÉ recebido pela presidência, submetido a votação e aprovado o Requerimento nº nº 22.620/2026, da deputada Bella Gonçalves e dos deputados Betão e Leleco Pimentel, em que requerem seja realizada audiência de convidados conjunta com a Comissão de Direitos Humanos, para a qual seja convocado o secretário de Estado de Justiça e Segurança Pública e convidadas as chefias das Polícias Civil e Militar, a fim de debater as medidas adotadas pelo Estado para enfrentamento da violência no campo.",
+     "b": "3",
+     "c": "REQUERIMENTOS DE COMISSÃO: TPA, 1/7 - RECEBIDOS E APROVADOS",
+     "j": "RQC 22620 2026"
+    },
     {
      "d": "",
      "e": 1,
@@ -18,6 +27,14 @@
      "j": "?"
     }
    ]
+  },
+  {
+   "id": "2700745",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/745/2700745.pdf",
+   "obs": "",
+   "versao": 26,
+   "gerado_em": "2026-12-30T18:56:12.692Z",
+   "linhas": []
   }
  ]
 }

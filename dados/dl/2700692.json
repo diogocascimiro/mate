@@ -1,11 +1,11 @@
 {
- "versao": 39,
+ "versao": 40,
  "id": "2700692",
  "data": "2026-12-24",
  "url": "https://mediaserver.almg.gov.br/acervo/700/692/2700692.pdf",
  "obs": "",
  "paginas": 6,
- "extraido_em": "2026-12-24T17:14:04.019Z",
+ "extraido_em": "2026-12-30T18:56:07.607Z",
  "grupos": [
   {
    "desc": "REQUERIMENTOS DE COMISSÃO: TRABALHO, DA PREVIDÊNCIA E DA ASSISTÊNCIA SOCIAL, 16/12",
@@ -434,5 +434,5 @@
    ]
   }
  ],
- "conferido_em": "2026-12-29T20:06:45.433Z"
+ "conferido_em": "2026-12-30T18:59:01.786Z"
 }

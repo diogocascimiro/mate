@@ -47,7 +47,11 @@ export function refs(texto, forcarRQC, comPos, tipoBase){
     if (forcarRQC && /\b(por\s+meio|atrav[ée]s|objeto|nos\s+termos|aprovad[oa]s?\s+por\s+meio)\s+d[oa]s?\s+requerimentos?(\s+de\s+comiss[aã]o)?\s*$/i.test(antes)) { tipo = null; continue; }
     // "Submetido a votação, é aprovado o Requerimento nº 19.572/2026" (2ª Fase, dispensa o Plenário): é RQN, como no plural
     const rqnVotado = /(?:^|\s)(é|foi)\s+aprovad[oa]\s+o\s+requerimento\s*$/i.test(antes);
-    let t = tipo; if (t === "RQN" && forcarRQC && !rqnVotado && !(kw && /^requerimentos$/i.test(kw[1].trim()) && /n[º°]s/i.test(texto.slice(ini, i)))) t = "RQC";   // "aprovados os Requerimentos nºs 19.294, ... e 19.401/2026" na ata de comissão: são RQN (dispensam o Plenário)
+    // a fase da ata decide (DL 30/12/2026, pág. 1): proposições da comissão (3ª Fase da 2ª Parte ou 2ª Fase da 3ª Parte) são RQC, mesmo em
+    // "são aprovados os Requerimentos nºs 19.400, ..."; proposições que dispensam o Plenário (2ª Fase da 2ª Parte) são RQN
+    const fase = forcarRQC ? [...texto.slice(0, ini).matchAll(/([123])ª\s+Fase\s+da\s+([123])ª\s+Parte/gi)].pop() : null;
+    const faseRQC = !!fase && /^(32|23)$/.test(fase[1] + fase[2]);
+    let t = tipo; if (t === "RQN" && forcarRQC && faseRQC) t = "RQC"; else if (t === "RQN" && forcarRQC && !rqnVotado && !(kw && /^requerimentos$/i.test(kw[1].trim()) && /n[º°]s/i.test(texto.slice(ini, i)))) t = "RQC";   // "aprovados os Requerimentos nºs 19.294, ... e 19.401/2026" na ata de comissão: são RQN (dispensam o Plenário)
     const prox = q + 1 < pos.length ? pos[q + 1][0] : texto.length;
     // "O Requerimento nº 20.059/2026 é retirado de pauta" (2ª Fase, pauta da reunião): é RQN, não RQC recebido (DL 10/12/2026, pág. 16)
     if (t === "RQC" && forcarRQC && /^\s*[\d.]+\/\d{4}\s*,?\s*(é|foi)\s+(retirad|rejeitad|prejudicad|adiad|aprovad)/i.test(texto.slice(i, prox))) t = "RQN";
@@ -94,6 +98,7 @@ function classeRQ(item){
   return "SEM DESPACHO, COM COMUNICAÇÃO";
 }
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/\s+/g, " ").trim();
+const NOMES_COM = ["ADMINISTRAÇÃO PÚBLICA", "AGROPECUÁRIA E AGROINDÚSTRIA", "ASSUNTOS MUNICIPAIS E REGIONALIZAÇÃO", "CONSTITUIÇÃO E JUSTIÇA", "CULTURA", "DEFESA DO CONSUMIDOR E DO CONTRIBUINTE", "DEFESA DOS DIREITOS DA MULHER", "DEFESA DOS DIREITOS DA PESSOA COM DEFICIÊNCIA", "DESENVOLVIMENTO ECONÔMICO", "DIREITOS HUMANOS", "EDUCAÇÃO, CIÊNCIA E TECNOLOGIA", "ESPORTE, LAZER E JUVENTUDE", "FISCALIZAÇÃO FINANCEIRA E ORÇAMENTÁRIA", "MEIO AMBIENTE E DESENVOLVIMENTO SUSTENTÁVEL", "MINAS E ENERGIA", "PARTICIPAÇÃO POPULAR", "PREVENÇÃO E COMBATE AO USO DE CRACK E OUTRAS DROGAS", "REDAÇÃO", "SAÚDE", "SEGURANÇA PÚBLICA", "TRABALHO, DA PREVIDÊNCIA E DA ASSISTÊNCIA SOCIAL", "TRANSPORTE, COMUNICAÇÃO E OBRAS PÚBLICAS"];
 const TOPO = /^(ATAS|MAT[EÉ]RIA DE REUNI[AÃ]O D[OE] PLEN[AÁ]RIO|PARECERES|PARECERES SOBRE VETOS?|TRAMITA[CÇ][AÃ]O DE PROPOSI[CÇ][OÕ]ES|CORRESPOND[EÊ]NCIA DESPACHADA PELO 1[ºo°]-SECRET[AÁ]RIO|ERRATAS?|MAT[EÉ]RIA ADMINISTRATIVA|EDITAIS DE CONVOCA[CÇ][AÃ]O|ORDENS? DO DIA|LEIS PROMULGADAS|PROPOSI[CÇ][OÕ]ES DE LEI|RESOLU[CÇ][AÃ]O|RESOLU[CÇ][OÕ]ES|MANIFESTA[CÇ][OÕ]ES|PRONUNCIAMENTOS|COMUNICA[CÇ][OÕ]ES DESPACHADAS PELO PRESIDENTE|DECIS[AÃ]O DA PRESID[EÊ]NCIA|ACORDO DE L[IÍ]DERES|COMUNICA[CÇ][AÃ]O DA PRESID[EÊ]NCIA|EMENDAS? OU SUBSTITUTIVOS? PUBLICADOS|EMENDAS N[AÃ]O RECEBIDAS PUBLICADAS|VOTA[CÇ][OÕ]ES NOMINAIS|PROPOSI[CÇ][OÕ]ES N[AÃ]O RECEBIDAS|ORDEM DO DIA|LEIS)$/;
 const IGNORA_TOPO = /^(MAT[EÉ]RIA ADMINISTRATIVA|MAT[EÉ]RIA VOTADA|ASSEMBLEIA FISCALIZA|EDITAIS DE CONVOCA|ORDENS? DO DIA|ORDEM DO DIA|PRONUNCIAMENTOS|MESA DA ASSEMBLEIA|SUM[AÁ]RIO)/;
 const IGNORA_SUB = /^(Comparecimento|Abertura|Reabertura|Atas|Encerramento|Quest(ão|ões) de Ordem|Falta de Qu[oó]rum|Abertura de Inscri|1ª Parte|2ª Parte|1ª Fase|2ª Fase|3ª Fase|Presid[eê]ncia d|Oradores Inscritos|Registro de Presen|Interrup|Suspens|Inexist[eê]ncia de Qu[oó]rum|Comunica[cç][oõ]es$|Discuss[aã]o e Vota[cç][aã]o de Pareceres$)/i;
@@ -113,6 +118,13 @@ export function refsErrata(e){
   const so = t => t.replace(/Passa-se\s+[àa]\s+[^.]*?\bFase\b[^.]*\./gi, " ").replace(/(\d)\.(?=\d{3}\b)/g, "$1").replace(/[\s.,;:]+/g, " ").trim().toLowerCase();
   if (pares.length && pares.every(m => so(m[1]) === so(m[2]))) return [];
   let tit = refs(e.titulo);
+  // errata que troca um número dentro de uma lista ("onde se lê: “… 23.388 e 20.389/2026”, leia-se: “… 23.388 e 23.389/2026”"): o lançamento vai só
+  // no número que entrou, não nos que continuam iguais (DL 30/12/2026, pág. 24)
+  if (!tit.length) {
+    const novos = [];
+    for (const m of pares) { const de = refs(m[1]), para = refs(m[2]), nums = new Set(de.map(r => r.split(" ")[1])); if (de.length > 1 && para.length > 1) for (const r of para) if (!nums.has(r.split(" ")[1]) && !novos.includes(r)) novos.push(r); }
+    if (novos.length) return novos;
+  }
   // errata do próprio número ("onde se lê: “2.630/2026”, leia-se: “20.630/2026”"): o lançamento vai no número certo
   const cor = String(e.texto).match(/onde se l[eê]\s*:?\s*[“"]\s*(?:n[º°o]\s*)?([\d.]+)\/(\d{4})\s*[”"]\s*,?\s*leia-se\s*:?\s*[“"]\s*(?:n[º°o]\s*)?([\d.]+)\/(\d{4})\s*[”"]/i);
   if (cor) { const errado = cor[1].replace(/\./g, "") + "/" + cor[2], certo = cor[3].replace(/\./g, "") + "/" + cor[4]; tit = tit.map(r => r.endsWith(" " + errado) ? r.replace(errado, certo) : r); }
@@ -246,11 +258,15 @@ export function extrairDL(lines){
     }
     if (bold && /^ATA DA /.test(t)) {
       flush();
-      let titulo = t; if (lines[li + 1] && lines[li + 1].b > 0.8 && !/^Presid/.test(lines[li + 1].t)) titulo += " " + lines[li + 1].t;
-      const c = titulo.match(/COMISS[AÃ]O (?:DE |DO |DA |DOS |DAS )?(.+?) NA \d/);
+      // o título pode ocupar 2 ou 3 linhas em negrito (reunião conjunta): junta até a data
+      let titulo = t, extra = 0; while (extra < 4 && lines[li + extra + 1] && lines[li + extra + 1].b > 0.8 && !/^Presid/.test(lines[li + extra + 1].t) && (extra === 0 || !/EM \d{1,2}[º°]?\/\d{1,2}\/\d{4}/.test(titulo))) { extra++; titulo += " " + lines[li + extra].t; }
+      let c = titulo.match(/COMISS[AÃ]O (?:DE |DO |DA |DOS |DAS )?(.+?) NA \d/);
+      // "REUNIÃO CONJUNTA DAS COMISSÕES DO TRABALHO, ... E DE DIREITOS HUMANOS": vale a primeira comissão, como na planilha (DL 29/12/2026, pág. 3)
+      const cj = titulo.match(/CONJUNTA DAS COMISS[OÕ]ES (?:DE |DO |DA |DOS |DAS )?(.+?) NA \d/);
+      if (cj) c = [cj[0], NOMES_COM.find(n => norm(cj[1]).startsWith(norm(n))) || cj[1]];
       const d = titulo.match(/EM (\d{1,2})[º°]?\/(\d{1,2})\/(\d{4})/);   // "EM 1º/12/2026"
       ata = { comissao: c ? c[1] : null, data: d ? d[1].padStart(2, "0") + "/" + d[2].padStart(2, "0") : "" };
-      sub = null; doc = null; sumario = !ata.comissao; if (ata.comissao && lines[li + 1] && lines[li + 1].b > 0.8) li++; continue;
+      sub = null; doc = null; sumario = !ata.comissao; if (ata.comissao) li += extra; continue;
     }
     if (sumario) { if (bold && /^(Comparecimento|Abertura)/.test(t)) sumario = false; else continue; }
     if (topo === "ATAS" && ata && !ata.comissao) plen.push(l);   // ata de Plenário: guardada para as votações nominais (abaixo)

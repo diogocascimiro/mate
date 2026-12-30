@@ -11,13 +11,13 @@ import { extrairDL, refs, refsErrata } from "./extrair.js";
 import { planilhaDL } from "./planilha.mjs";
 
 const API = "https://dadosabertos.almg.gov.br/api/v2";
-const VERSAO = 39;                 // muda quando a extração muda: reprocessa as edições
+const VERSAO = 40;                 // muda quando a extração muda: reprocessa as edições
 const JANELA = 14;                // dias para trás
 const CARENCIA = 2;               // dias úteis
 const CARENCIA_VN = 0;            // votação nominal publicada no DL: lança no mesmo dia (depois disso é pendente)
 const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIR_DL = path.join(RAIZ, "dados", "dl"), DIR_DE = path.join(RAIZ, "dados", "de"), DIR_PZ = path.join(RAIZ, "dados", "prazo"), DIR_PL = path.join(RAIZ, "dados", "planilha");
-const VERSAO_PLANILHA = 25;         // muda quando a montagem das linhas da planilha muda: refaz
+const VERSAO_PLANILHA = 26;         // muda quando a montagem das linhas da planilha muda: refaz
 for (const d of [DIR_DL, DIR_DE, DIR_PZ, DIR_PL]) fs.mkdirSync(d, { recursive: true });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -85,12 +85,19 @@ async function linhasPDF(url){
 }
 
 // ---------- histórico no MATE (cache por rodada) ----------
-const cacheHist = new Map();
+const cacheHist = new Map(), cacheAnex = new Map();
+// proposições anexadas à principal, inclusive as anexadas às anexadas
+async function anexadas(prop, vistos = new Set([prop])){
+  const out = [];
+  if (await historico(prop) === undefined) return null;
+  for (const a of cacheAnex.get(prop) || []) { if (vistos.has(a)) continue; vistos.add(a); out.push(a); const f = await anexadas(a, vistos); if (f === null) return null; out.push(...f); }
+  return out;
+}
 async function historico(prop){
   if (cacheHist.has(prop)) return cacheHist.get(prop);
   const [tipo, na] = prop.split(" "); const [num, ano] = na.split("/");
   let h = null;
-  try { const j = await api(`/proposicoes/${encodeURIComponent(tipo)}/${num}/${ano}`); const o = j && j.resultado && j.resultado.listaItem && j.resultado.listaItem[0]; h = o ? (o.listaHistoricoTramitacoes || []) : null; }
+  try { const j = await api(`/proposicoes/${encodeURIComponent(tipo)}/${num}/${ano}`); const o = j && j.resultado && j.resultado.listaItem && j.resultado.listaItem[0]; h = o ? (o.listaHistoricoTramitacoes || []) : null; if (o) cacheAnex.set(prop, (o.linksProposicoesAnexadas || []).map(a => String(a.descricao || "").replace(/[.\s]+/g, " ").trim().replace(/^(\S+) (\d+) (\d{4})$/, "$1 $2/$3")).filter(x => /^[A-Z]{2,4} \d+\/\d{4}$/.test(x))); }
   catch (e) { h = undefined; }
   cacheHist.set(prop, h); return h;
 }
@@ -443,7 +450,7 @@ async function rodarDE(){
   for (const [data, g] of porData) {
     const f = path.join(DIR_DE, data + ".json");
     const ant = lerJSON(f, { grupos: [] }); const antigo = new Map(); for (const gg of ant.grupos) for (const p of gg.props) antigo.set(p.prop, p);
-    const grupos = [...g.values()].map(gg => { const ps = [...gg.pags].sort((a, b) => a - b); return { desc: gg.desc, pag: ps.length ? (ps[0] === ps[ps.length - 1] ? String(ps[0]) : ps[0] + " - " + ps[ps.length - 1]) : "", props: gg.props.map(p => antigo.get(p.prop) && antigo.get(p.prop).status === "ok" ? antigo.get(p.prop) : { ...p, status: "novo", mate: "", origem: (antigo.get(p.prop) || {}).origem || "" }) }; });
+    let grupos = [...g.values()].map(gg => { const ps = [...gg.pags].sort((a, b) => a - b); return { desc: gg.desc, pag: ps.length ? (ps[0] === ps[ps.length - 1] ? String(ps[0]) : ps[0] + " - " + ps[ps.length - 1]) : "", props: gg.props.map(p => antigo.get(p.prop) && antigo.get(p.prop).status === "ok" ? antigo.get(p.prop) : { ...p, status: "novo", mate: "", origem: (antigo.get(p.prop) || {}).origem || "" }) }; });
     for (const gg of grupos) for (const p of gg.props) {
       if (p.status === "ok") continue;
       const [tp, na] = p.prop.split(" "); const [num, ano] = na.split("/");
@@ -470,10 +477,38 @@ async function rodarDE(){
       p.status = achou ? "ok" : uteisDesde(data) <= CARENCIA ? "aguardando" : "pendente";
       p.mate = achou || "";
     }
+    grupos = await separarAnexadas(grupos, data, ant);
     gravar(f, { data, grupos, conferido_em: new Date().toISOString() });
     resumo.push({ fonte: "DE", data, arquivo: "dados/de/" + data + ".json", contagem: contar(grupos) });
   }
   return resumo;
+}
+
+// Lei cuja proposição tem anexadas: linha própria, "LEI, COM PROPOSIÇÃO ANEXADA", como na planilha. Cada anexada também recebe lançamento
+// ("Arquivado em função do encerramento da tramitação da proposição à qual estava anexado"), então conta na quantidade.
+const RX_ANEX = /arquivad[oa] em fun[cç][aã]o do encerramento da tramita[cç][aã]o da proposi[cç][aã]o [àa] qual estava anexad[oa][^.]*\.?/i;
+async function separarAnexadas(grupos, data, ant){
+  const NOME = "LEI, COM PROPOSIÇÃO ANEXADA", leis = grupos.find(g => g.desc === "LEIS"); if (!leis) return grupos;
+  const antes = new Map(); for (const g of ant.grupos || []) if (g.desc === NOME) for (const p of g.props) antes.set(p.prop, p);
+  const novo = { desc: NOME, pag: "", props: [] };
+  for (const p of [...leis.props]) {
+    if (!p.origem) continue;
+    const an = await anexadas(p.origem); if (!an || !an.length) continue;
+    leis.props.splice(leis.props.indexOf(p), 1); novo.props.push(p);
+    for (const a of an) {
+      let st = antes.get(a);
+      if (!st || st.status !== "ok") {
+        const h = await historico(a), x = (h || []).map(y => String(y.historico || "").replace(/\s+/g, " ").match(RX_ANEX)).find(Boolean);
+        // anexada que saiu por outro motivo (arquivada, retirada ou desanexada antes da sanção) não tem lançamento a fazer
+        st = { prop: a, pag: p.pag, status: x ? "ok" : uteisDesde(data) <= CARENCIA ? "aguardando" : "pendente", mate: x ? x[0] : "", origem: "anexado ao " + p.origem };
+      }
+      novo.props.push(st);
+    }
+  }
+  if (!novo.props.length) return grupos;
+  const pag = ps => { const v = [...new Set(ps.map(p => p.pag).filter(Boolean))].sort((a, b) => a - b); return v.length ? (v.length === 1 ? String(v[0]) : v[0] + " - " + v[v.length - 1]) : ""; };
+  leis.pag = pag(leis.props); novo.pag = pag(novo.props);
+  const out = grupos.filter(g => g !== leis || g.props.length); out.splice(out.indexOf(leis) + 1, 0, novo); return out;
 }
 
 function contar(grupos){ const c = {}; for (const g of grupos) for (const p of g.props) c[p.status] = (c[p.status] || 0) + 1; return c; }

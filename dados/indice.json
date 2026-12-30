@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-29T20:06:50.549Z",
+ "atualizado_em": "2026-12-30T19:00:10.149Z",
  "edicoes": [
   {
    "fonte": "PRAZO",
@@ -12,14 +12,32 @@
   },
   {
    "fonte": "DL",
+   "id": "2700734",
+   "data": "2026-12-30",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/734/2700734.pdf",
+   "obs": "",
+   "arquivo": "dados/dl/2700734.json",
+   "contagem": {
+    "ok": 40
+   }
+  },
+  {
+   "fonte": "DE",
+   "data": "2026-12-30",
+   "arquivo": "dados/de/2026-12-30.json",
+   "contagem": {
+    "ok": 39
+   }
+  },
+  {
+   "fonte": "DL",
    "id": "2700708",
    "data": "2026-12-29",
    "url": "https://mediaserver.almg.gov.br/acervo/700/708/2700708.pdf",
    "obs": "",
    "arquivo": "dados/dl/2700708.json",
    "contagem": {
-    "ok": 3,
-    "aguardando": 1
+    "ok": 5
    }
   },
   {
@@ -29,6 +47,15 @@
    "contagem": {
     "ok": 1
    }
+  },
+  {
+   "fonte": "DL",
+   "id": "2700745",
+   "data": "2026-12-29",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/745/2700745.pdf",
+   "obs": "",
+   "arquivo": "dados/dl/2700745.json",
+   "contagem": {}
   },
   {
    "fonte": "DL",
@@ -65,6 +92,15 @@
   },
   {
    "fonte": "DL",
+   "id": "2700747",
+   "data": "2026-12-22",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/747/2700747.pdf",
+   "obs": "",
+   "arquivo": "dados/dl/2700747.json",
+   "contagem": {}
+  },
+  {
+   "fonte": "DL",
    "id": "2700586",
    "data": "2026-12-19",
    "url": "https://mediaserver.almg.gov.br/acervo/700/586/2700586.pdf",
@@ -90,7 +126,7 @@
    "obs": "",
    "arquivo": "dados/dl/2699521.json",
    "contagem": {
-    "ok": 249
+    "ok": 252
    }
   },
   {
@@ -712,26 +748,6 @@
    "contagem": {
     "ok": 61
    }
-  },
-  {
-   "fonte": "DL",
-   "id": "2663066",
-   "data": "2026-10-30",
-   "url": "https://mediaserver.almg.gov.br/acervo/663/66/2663066.pdf",
-   "obs": "",
-   "arquivo": "dados/dl/2663066.json",
-   "contagem": {
-    "ok": 170
-   }
-  },
-  {
-   "fonte": "DL",
-   "id": "2664487",
-   "data": "2026-10-30",
-   "url": "https://mediaserver.almg.gov.br/acervo/664/487/2664487.pdf",
-   "obs": "",
-   "arquivo": "dados/dl/2664487.json",
-   "contagem": {}
   }
  ]
 }

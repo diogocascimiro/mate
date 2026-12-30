@@ -1,12 +1,24 @@
 {
- "versao": 39,
+ "versao": 40,
  "id": "2700708",
  "data": "2026-12-29",
  "url": "https://mediaserver.almg.gov.br/acervo/700/708/2700708.pdf",
  "obs": "",
  "paginas": 40,
- "extraido_em": "2026-12-29T12:08:41.599Z",
+ "extraido_em": "2026-12-30T18:56:10.185Z",
  "grupos": [
+  {
+   "desc": "REQUERIMENTOS DE COMISSÃO: TRABALHO, DA PREVIDÊNCIA E DA ASSISTÊNCIA SOCIAL, 01/07",
+   "pag": "3",
+   "props": [
+    {
+     "prop": "RQC 22620/2026",
+     "pag": 3,
+     "status": "ok",
+     "mate": "Publicado no DL em 29 12 2026, pág 3"
+    }
+   ]
+  },
   {
    "desc": "RELATÓRIOS DE VISITA",
    "pag": "3",
@@ -32,11 +44,11 @@
     {
      "prop": "RQC 20389/2026",
      "pag": 3,
-     "status": "aguardando",
-     "mate": ""
+     "status": "ok",
+     "mate": "Errata no DL de 30/12/2026, pág 24: o número certo é 23389/2026"
     }
    ]
   }
  ],
- "conferido_em": "2026-12-29T20:06:46.670Z"
+ "conferido_em": "2026-12-30T18:59:03.105Z"
 }

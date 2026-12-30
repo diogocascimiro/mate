@@ -18,6 +18,7 @@ const SIGLAS = [
   [/turismo e gastronomia/i, "CTG"], [/participa[cç][aã]o popular/i, "PPO"], [/reda[cç][aã]o/i, "RED"],
 ];
 const sigla = nome => { for (const [rx, s] of SIGLAS) if (rx.test(nome)) return s; return "?"; };
+const siglaPrimeira = nome => { let b = null; for (const [rx, s] of SIGLAS) { const m = nome.match(rx); if (m && (!b || m.index < b.i)) b = { i: m.index, s }; } return b ? b.s : "?"; };   // reunião conjunta: vale a primeira comissão
 const STOP = new Set(["de", "da", "do", "das", "dos", "e"]);
 const comCurta = c => c.replace(/,/g, "").split(/\s+/).filter(w => !STOP.has(w.toLowerCase())).join(" ");
 const flat = s => String(s).replace(/\s+/g, " ").trim();
@@ -211,16 +212,26 @@ export function planilhaDL(linhas){
     const atas = [...txt.matchAll(/ATA DA \d+ª REUNIÃO [\s\S]*?(?=ATA DA \d+ª REUNIÃO|$)/g)];
     for (const m of atas) {
       const a = ini + m.index, f = flat(m[0]);
-      const cab = f.match(/^ATA DA \d+ª REUNIÃO (?:ORDINÁRIA|EXTRAORDINÁRIA|ESPECIAL|CONJUNTA)?\s*D[AO] (COMISSÃO .*?) NA \d+ª SESSÃO.*?EM (\d{1,2})º?\/(\d{1,2})\/\d{4}/);
+      const cab = f.match(/^ATA DA \d+ª REUNIÃO (?:ORDINÁRIA|EXTRAORDINÁRIA|ESPECIAL|CONJUNTA)?\s*D(?:A|O|AS) (COMISS(?:ÃO|ÕES) .*?) NA \d+ª SESSÃO.*?EM (\d{1,2})º?\/(\d{1,2})\/\d{4}/);
       if (!cab) { if (/^ATA DA \d+ª REUNIÃO (ORDINÁRIA|EXTRAORDINÁRIA) DA \d+ª SESSÃO/.test(f)) ataPlenario(a, a + m[0].length); continue; }
-      const sg = sigla(cab[1]), dt = `${+cab[2]}/${+cab[3]}`, pg = pagDe(a), cabTxt = f.slice(0, f.indexOf(" Às ") > 0 ? f.indexOf(" Às ") : 160);
+      const sg = /^COMISSÕES/.test(cab[1]) ? siglaPrimeira(cab[1]) : sigla(cab[1]), dt = `${+cab[2]}/${+cab[3]}`, pg = pagDe(a), cabTxt = f.slice(0, f.indexOf(" Às ") > 0 ? f.indexOf(" Às ") : 160);
       const rec = [];
-      for (const r of f.matchAll(/(É recebido pela presidência, submetido a votação e aprovado o Requerimento(?: em Comissão)? nº ([\d.]+)\/(\d{4}).*?)(?= Cumprida| É recebido| São recebidos| Em seguida|$)/g)) rec.push({ trecho: r[1], ns: [[num(r[2]), r[3]]] });
+      for (const r of f.matchAll(/(É recebido pela presidência, submetido a votação e aprovado o Requerimento(?: em Comissão)? (?:nº )?nº ([\d.]+)\/(\d{4}).*?)(?= Cumprida| É recebido| São recebidos| Em seguida|$)/g)) rec.push({ trecho: r[1], ns: [[num(r[2]), r[3]]] });
       for (const r of f.matchAll(/(São recebidos pela presidência, submetidos a votação, cada um por sua vez, e aprovados os seguintes requerimentos:.*?)(?= Cumprida| Em seguida| É recebido| São recebidos|$)/g))
         rec.push({ trecho: r[1], ns: [...r[1].matchAll(/[:;]\s*nº (\d{1,3}(?:\.\d{3})*)\/(\d{4})/g)].map(x => [num(x[1]), x[2]]) });
       const ns = rec.flatMap(r => r.ns);
       if (ns.length) add({ b: faixa([pg, pagDe(ini + m.index + m[0].length - 2)]), c: `REQUERIMENTOS DE COMISSÃO: ${sg}, ${dt} - RECEBIDOS E APROVADOS`, e: ns.length,
         j: ns.map(([n, y]) => `RQC ${n} ${y}`).join(" ou "), h: ns.map(([n, y]) => `RQC ${n} ${y}`).join("\n"), nb: cabTxt + "\n(...)\n" + rec.map(r => r.trecho).join("\n") });
+      // "Submetidos a votação, são aprovados os Requerimentos nºs 19.400, ... 19.451 a 19.453 e 19.504/2026", na fase das proposições da comissão
+      // (3ª Fase da 2ª Parte ou 2ª Fase da 3ª Parte): RQC recebidos em reunião anterior
+      const recA = [];
+      for (const r of f.matchAll(/(Submetidos? a votação[^.]{0,40}? aprovados? os? Requerimentos? n[º]s? .*?\/\d{4}\.)/g)) {
+        const fs = [...f.slice(0, r.index).matchAll(/([123])ª Fase da ([123])ª Parte/g)].pop(); if (!fs || !/^(32|23)$/.test(fs[1] + fs[2])) continue;
+        const L = refs(r[1]).map(x => x.match(/(\d+)\/(\d{4})$/)).filter(Boolean).map(x => [x[1], x[2]]); if (L.length) recA.push({ trecho: r[1], ns: L });
+      }
+      const nsA = recA.flatMap(r => r.ns);
+      if (nsA.length) add({ b: String(pg), c: `REQUERIMENTOS DE COMISSÃO: ${sg}, ${dt} - APROVADOS`, e: nsA.length,
+        j: nsA.map(([n, y]) => `RQC ${n} ${y}`).join(" ou "), h: nsA.map(([n, y]) => `RQC ${n} ${y}`).join("\n"), nb: cabTxt + "\n(...)\n" + recA.map(r => r.trecho).join("\n") });
       // recebidos para posterior apreciação (sem votação na reunião)
       const recP = [];
       for (const r of f.matchAll(/(É recebido pela presidência, para posterior apreciação, o Requerimento(?: em Comissão)? nº ([\d.]+)\/(\d{4}).*?)(?= Cumprida| É recebido| São recebidos| Em seguida|$)/g)) recP.push({ trecho: r[1], ns: [[num(r[2]), r[3]]] });
