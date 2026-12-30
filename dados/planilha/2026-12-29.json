@@ -2,11 +2,19 @@
  "data": "2026-12-29",
  "edicoes": [
   {
+   "id": "2700745",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/745/2700745.pdf",
+   "obs": "",
+   "versao": 26,
+   "gerado_em": "2026-12-30T18:56:12.692Z",
+   "linhas": []
+  },
+  {
    "id": "2700708",
    "url": "https://mediaserver.almg.gov.br/acervo/700/708/2700708.pdf",
    "obs": "",
    "versao": 26,
-   "gerado_em": "2026-12-30T18:56:12.509Z",
+   "gerado_em": "2026-12-30T19:41:11.197Z",
    "linhas": [
     {
      "d": "",
@@ -27,14 +35,6 @@
      "j": "?"
     }
    ]
-  },
-  {
-   "id": "2700745",
-   "url": "https://mediaserver.almg.gov.br/acervo/700/745/2700745.pdf",
-   "obs": "",
-   "versao": 26,
-   "gerado_em": "2026-12-30T18:56:12.692Z",
-   "linhas": []
   }
  ]
 }
