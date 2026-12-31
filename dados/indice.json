@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T20:08:55.226Z",
+ "atualizado_em": "2026-12-31T17:50:50.920Z",
  "edicoes": [
   {
    "fonte": "PRAZO",
@@ -9,6 +9,15 @@
    "contagem": {
     "aguardando": 101
    }
+  },
+  {
+   "fonte": "DL",
+   "id": "2700762",
+   "data": "2026-12-31",
+   "url": "https://mediaserver.almg.gov.br/acervo/700/762/2700762.pdf",
+   "obs": "",
+   "arquivo": "dados/dl/2700762.json",
+   "contagem": {}
   },
   {
    "fonte": "DL",
